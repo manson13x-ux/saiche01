@@ -1,4 +1,4 @@
-const CACHE_NAME = "moonrally-v1.3-mp13";
+const CACHE_NAME = "moonrally-v1.4-mp14";
 const CORE_SHELL = [
   "./",
   "./index.html",
