@@ -6071,10 +6071,10 @@ async setVehicle(mode){
           return (await loader.parseAsync(buf,"")).scene;
         };
         const [bodyScene, wheelScene, wheelLScene, cockpitScene] = await Promise.all([
-          loadGzGlb("assets/raptor_body.bin?v=mp7"),
-          loadGzGlb("assets/raptor_wheel.bin?v=mp7"),
-          loadGzGlb("assets/raptor_wheel_l.bin?v=mp7"),
-          loadGzGlb("assets/raptor_cockpit.bin?v=mp7")
+          loadGzGlb("assets/raptor_body.bin?v=mp8"),
+          loadGzGlb("assets/raptor_wheel.bin?v=mp8"),
+          loadGzGlb("assets/raptor_wheel_l.bin?v=mp8"),
+          loadGzGlb("assets/raptor_cockpit.bin?v=mp8")
         ]);
         const rGroup = new ge;
         rGroup.name = "raptor_root";
@@ -6160,6 +6160,37 @@ async setVehicle(mode){
           }
         });
         const rSteer = cockpitScene.getObjectByName("raptor_steering_wheel") || null;
+        // v0.8 Live Dynamic Dashboard Cluster (aligned to Cockpit__readable_gauges plane)
+        let rGaugeCanvas = null, rGaugeCtx = null, rGaugeTex = null, rGaugeMesh = null;
+        if(typeof document !== "undefined"){
+          rGaugeCanvas = document.createElement("canvas");
+          rGaugeCanvas.width = 512;
+          rGaugeCanvas.height = 192;
+          rGaugeCtx = rGaugeCanvas.getContext("2d");
+          rGaugeTex = new ln(rGaugeCanvas);
+          rGaugeTex.colorSpace = Re;
+          rGaugeTex.anisotropy = 4;
+          const gMat = new qe({
+            map: rGaugeTex,
+            emissiveMap: rGaugeTex,
+            emissive: new It(0xffffff),
+            emissiveIntensity: 0.62,
+            color: new It(0x182026),
+            roughness: 0.85,
+            metalness: 0.05,
+            polygonOffset: !0,
+            polygonOffsetFactor: -2,
+            polygonOffsetUnits: -2
+          });
+          rGaugeMesh = new Yt(new cn(0.258, 0.086), gMat);
+          rGaugeMesh.name = "raptor_live_gauges";
+          rGaugeMesh.position.set(-0.3525, 1.0955, -0.819);
+          rGaugeMesh.rotation.x = -0.306;
+          rGaugeMesh.layers.set(wd);
+          rGaugeMesh.layers.enable(fs);
+          cockpitScene.add(rGaugeMesh);
+        }
+        this.raptorGauge = rGaugeCanvas ? { canvas: rGaugeCanvas, ctx: rGaugeCtx, tex: rGaugeTex, mesh: rGaugeMesh, acc: 1 } : null;
         rGroup.add(cockpitScene);
         const applyWheelDust = (wScene) => {
           const seen = new Set();
@@ -6615,7 +6646,7 @@ const pages344={
  credits344:['X','BILIBILI']
 }
 const dials344={
- display344:[0,1,15,16,4,11,12,13,14,17,18],
+ display344:[0,1,15,16,4,11,12,13,14,17,18,20],
  controls344:[2,3,9,10],
  tuning344:[19,5,6,7,8]
 }
@@ -6626,7 +6657,7 @@ const social344=[
  {name:'Bilibili',text:'b23.tv/Ji1wYEm',url:'https://b23.tv/Ji1wYEm'}
 ]
 Object.assign(lex134,{
- 'ASPECT RATIO':['画面比例','画面比率'],'MINIMAP':['小地图','ミニマップ'],'POLE LIGHT':['路标灯光','ポール灯'],'VEHICLE':['车辆','車両'],'LUNAR RALLY':['月球拉力车','月面ラリー車'],'RAPTOR BAJA':['福特猛禽','フォード・ラプター'],'WHITE':['白色','白'],'ORANGE-RED':['橙红色','オレンジレッド'],'BLUE':['蓝色','青'],'ON':['开','オン'],'OFF':['关','オフ'],
+ 'ASPECT RATIO':['画面比例','画面比率'],'MINIMAP':['小地图','ミニマップ'],'ENG MENU':['工程菜单','開発メニュー'],'CINEMATIC CAM':['电影镜头','シネマティック'],'CAMERA FREE':['视角可自由切换','カメラ自由切替'],'POLE LIGHT':['路标灯光','ポール灯'],'VEHICLE':['车辆','車両'],'LUNAR RALLY':['月球拉力车','月面ラリー車'],'RAPTOR BAJA':['福特猛禽','フォード・ラプター'],'WHITE':['白色','白'],'ORANGE-RED':['橙红色','オレンジレッド'],'BLUE':['蓝色','青'],'ON':['开','オン'],'OFF':['关','オフ'],
  'FULLSCREEN':['全屏显示','全画面表示'],
  'LANGUAGE':['语言','言語'],
  'GLOBAL RANKING':['全球排行榜','世界ランキング'],'Rankings':['全球排行榜','世界ランキング'],
@@ -7215,7 +7246,7 @@ function moved360(){
 var Ia=new URLSearchParams(location.search).has("manual"),p_=i=>document.getElementById(i),Xr=p_("game-canvas"),Un=new xp({canvas:Xr,antialias:!1,powerPreference:MR348.safe?"default":"high-performance"}),k0=[.35,.6,1,1.8,1/0],w0=2,Va=quality343;try{let i=Number(localStorage.getItem("moon-rally-size")??quality343);k0[i]&&(Va=i)}catch{}if(MR348.safe)Va=0;var w3=()=>devicePixelRatio||1,a_=()=>Math.min(w3(),Va===k0.length-1?1/0:1.5,Math.sqrt(k0[Va]*1e6/(width345()*height345()))),s4=15e5,l_=!0,La=!1,Ka=1,v3=()=>shot390?1:La?Math.min(1,360/height345()):l_?Math.min(w3(),2,Math.sqrt((MR348.safe?35e4:mobile343&&quality343===0?78e4:s4)/(width345()*height345()))):a_()*Ka,ih=v3();Un.setPixelRatio(ih);Un.setSize(width345(),height345());Un.shadowMap.enabled=!0;Un.shadowMap.type=kf;Un.shadowMap.autoUpdate=!1;Un.info.autoReset=!1;Un.toneMapping=bl;var ks=new Lc;ks.background=new It(0);var hn=new Dn(63,width345()/height345(),.12,12e3);fk(hn,!1);
 // A first drive starts on the road of the tutorial, so that is the ground to make.
 {const course=Ws[first360?Ws.findIndex(t=>t.into):0];await pieces360(ry(course),.02,.38);laid360=true}
-var To=new qp(Kt),u0=Kt;laid360=false;await MR348.breathe(.42);var d3=i=>i===u0||i.points===u0.points||i.points===u0.into?.points;ks.add(To.group);var Li=new ad(To.soil.material({track:!0})),Yr=new id(To.soil);ks.add(Li.group);var _0=new Yt(new cn(8e3*.093,8e3*.093),new we({transparent:!0,depthWrite:!1,blending:Xo,vertexShader:"varying vec2 q;void main(){q=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"varying vec2 q;void main(){float r=length(q)*10.;gl_FragColor=vec4(vec3(1.,.98,.94)*(3.*(1.-smoothstep(.75,1.35,r))+.95*exp(-r*.75)*(1.-smoothstep(5.,10.,r))),1.);}"}));_0.frustumCulled=!1;var v0=new t0;v0.hang(Kt.earth);ks.add(_0,v0.mesh);var c_=[1024,1536,2048][quality343],oh=32,rh=700,Vn=new pa(16775922,12);Vn.castShadow=!0;Vn.shadow.mapSize.set(c_,c_);Vn.shadow.bias=-.17/(rh+219);Vn.shadow.normalBias=.03;Object.assign(Vn.shadow.camera,{left:-oh,right:oh,top:oh,bottom:-oh,near:1,far:rh+220});ks.add(Vn,Vn.target,new su(329482,2828324,.75));var Je=new Ul,to=new Wd,hc=null;try{to.level=Math.min(2,Math.max(0,Number(localStorage.getItem("moon-rally-level")??1)))||0}catch{}await MR348.breathe(.46);var De=new Dp(ks);await MR348.breathe(.5);ks.add(De.group);De.lighting.setUseTrueVolumetrics(!0);De.lighting.headlightMode!=="off"&&De.lighting.togglePower();u3(De,ks);p3(De.group);ks.add(Yr.mesh);await MR348.breathe(.52);var rs=new vd(De),fh=new Od(De.group),m3=co.settings,fo=new Cd,ds=(i,t,e,n,o,s,r)=>({name:i,min:t,max:e,step:n,unit:o,get:s,set:r}),z3=["ORIGINAL","R.I.P","WARM MOON","COLD MOON","LOW SUN"],x0=3,Ae=new Kd({resume:()=>W3(Ae.begun?1.5:2.6),recover:()=>b0(),leave:()=>S3(),courses:Ws,trained:()=>O3,best:(i,t=to.level)=>Ce.book.best(i,t),levels:Ow,level:()=>to.level,pickLevel:i=>{to.level=i;try{localStorage.setItem("moon-rally-level",String(i))}catch{}},book:()=>Ce.book,drive:(i,t)=>{C3(i,t)},cameras:z3,camera:()=>x0,pickCamera:i=>k_(i),tap:i=>$o?.tap(i),hear:i=>$o?.hear(i),dials:[{...ds("GRAPHICS",0,2,1,"",()=>quality343,applyQuality343),text:qualityName343},{...ds("RESOLUTION",0,k0.length-1,1,"",()=>Va,_3),text:()=>`${Math.round(width345()*a_())}X${Math.round(height345()*a_())}`},ds("VOLUME",0,1.5,.05,"",()=>fe.volume,i=>{fe.volume=i}),{...ds("PAD VIBRATION",0,2,1,"",()=>ne.strength,i=>{ne.strength=i;try{localStorage.setItem("moon-rally-pad",String(i))}catch{}ne.sample()}),text:()=>Rw[ne.strength]},{...ds("DRIVER",0,1,1,"",()=>+Io.on,i=>{Io.on=i>.5;try{localStorage.setItem("moon-rally-driver",String(+Io.on))}catch{}}),text:()=>Io.on?"ON":"OFF"},ds("GRAVITY",.8,9.8,.02," M/S2",()=>fe.gravity,i=>{fe.gravity=i}),ds("TYRE GRIP",.4,2,.05,"",()=>fe.grip,i=>{fe.grip=i}),ds("ANTI-ROLL JETS",0,15,.5,"",()=>fe.upright,i=>{fe.upright=i}),ds("ENGINE POWER",.5,2,.05,"",()=>fe.power,i=>{fe.power=i}),ds("HELMET MOVEMENT",0,2,.05,"",()=>fe.helmet,i=>{fe.helmet=i}),ds("CABIN VIBRATION",0,2,.05,"",()=>m3.cabinVibration,i=>co.update("cabinVibration",i)),ds("DUST",0,2,.1,"",()=>fe.dust,i=>{fe.dust=i}),ds("BLOOM",0,1.5,.02,"",()=>m3.bloomStrength,i=>co.update("bloomStrength",i)),ds("SUN HEIGHT",3,60,1," DEG",()=>fe.sunElevation,i=>{fe.sunElevation=i}),ds("SUN DIRECTION",-180,180,2," DEG",()=>fe.sunAzimuth,i=>{fe.sunAzimuth=i}),{...ds("ASPECT RATIO",0,2,1,"",aspect347,setAspect347),text:label347},ds("FULLSCREEN",0,1,1,"",()=>0,()=>{}) ,ds("MINIMAP",0,1,1,"",()=>window.__mr399Minimap?1:0,v=>{window.__mr399SetMinimap&&window.__mr399SetMinimap(!!v)}),ds("POLE LIGHT",0,2,1,"",()=>window.__mr399PoleMode??0,v=>{window.__mr399SetPole&&window.__mr399SetPole(v)}),ds("VEHICLE",0,1,1,"",()=>window.__mr399Vehicle==="raptor"?1:0,v=>{window.__mr399SetVehicle&&window.__mr399SetVehicle(v?"raptor":"rally")})],reset:()=>{mobileSystem350.reset();window.__mr399SetVehicle&&window.__mr399SetVehicle("rally");setAspect347(null);Object.assign(fe,ql),A3(),co.reset(),applyQuality343(default343),ne.strength=2,Io.on=!0}});try{ne.strength=Math.min(2,Math.max(0,Number(localStorage.getItem("moon-rally-pad")??2)))}catch{}var u_=p_("test"),h0=0;function Hs(i,t){i=tr134(touch343?hint343(i):i);u_.textContent!==i&&(u_.textContent=i),h0=t}var ts=(i,t=[],e=1.8,n=!1)=>{Ae.say(i,t,e,n),Hs([i,...t.map(o=>ne.cue(o))].join("   "),e)};Ia&&!location.search.includes("power")&&Ae.open(location.search.includes("menu")?"boot":"menu");rs.ready.then(()=>{hc=new Sd(rs.parts,rs.finish),ks.add(...hc.parts),window.__mp399&&window.__mp399.initCar(Sd,rs,ks)});await MR348.breathe(.56);var Ce=new $d(De,Ae),cc=new Yd;for(let[i,t]of[["STEERING WHEEL",fh],["CAR BODY",rs],["COCKPIT",Ce]])t.ready.catch(e=>{console.error(e),MR348.fail(i),document.title=`LOAD ERROR: ${i}`,ts("LOAD ERROR",[i,e.message.toUpperCase()],30,!0)});Ce.book.tell=ts;Ce.book.begin();;(()=>{
+var To=new qp(Kt),u0=Kt;laid360=false;await MR348.breathe(.42);var d3=i=>i===u0||i.points===u0.points||i.points===u0.into?.points;ks.add(To.group);var Li=new ad(To.soil.material({track:!0})),Yr=new id(To.soil);ks.add(Li.group);var _0=new Yt(new cn(8e3*.093,8e3*.093),new we({transparent:!0,depthWrite:!1,blending:Xo,vertexShader:"varying vec2 q;void main(){q=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"varying vec2 q;void main(){float r=length(q)*10.;gl_FragColor=vec4(vec3(1.,.98,.94)*(3.*(1.-smoothstep(.75,1.35,r))+.95*exp(-r*.75)*(1.-smoothstep(5.,10.,r))),1.);}"}));_0.frustumCulled=!1;var v0=new t0;v0.hang(Kt.earth);ks.add(_0,v0.mesh);var c_=[1024,1536,2048][quality343],oh=32,rh=700,Vn=new pa(16775922,12);Vn.castShadow=!0;Vn.shadow.mapSize.set(c_,c_);Vn.shadow.bias=-.17/(rh+219);Vn.shadow.normalBias=.03;Object.assign(Vn.shadow.camera,{left:-oh,right:oh,top:oh,bottom:-oh,near:1,far:rh+220});ks.add(Vn,Vn.target,new su(329482,2828324,.75));var Je=new Ul,to=new Wd,hc=null;try{to.level=Math.min(2,Math.max(0,Number(localStorage.getItem("moon-rally-level")??1)))||0}catch{}await MR348.breathe(.46);var De=new Dp(ks);await MR348.breathe(.5);ks.add(De.group);De.lighting.setUseTrueVolumetrics(!0);De.lighting.headlightMode!=="off"&&De.lighting.togglePower();u3(De,ks);p3(De.group);ks.add(Yr.mesh);await MR348.breathe(.52);var rs=new vd(De),fh=new Od(De.group),m3=co.settings,fo=new Cd,ds=(i,t,e,n,o,s,r)=>({name:i,min:t,max:e,step:n,unit:o,get:s,set:r}),z3=["ORIGINAL","R.I.P","WARM MOON","COLD MOON","LOW SUN"],x0=3,Ae=new Kd({resume:()=>W3(Ae.begun?1.5:2.6),recover:()=>b0(),leave:()=>S3(),courses:Ws,trained:()=>O3,best:(i,t=to.level)=>Ce.book.best(i,t),levels:Ow,level:()=>to.level,pickLevel:i=>{to.level=i;try{localStorage.setItem("moon-rally-level",String(i))}catch{}},book:()=>Ce.book,drive:(i,t)=>{C3(i,t)},cameras:z3,camera:()=>x0,pickCamera:i=>k_(i),tap:i=>$o?.tap(i),hear:i=>$o?.hear(i),dials:[{...ds("GRAPHICS",0,2,1,"",()=>quality343,applyQuality343),text:qualityName343},{...ds("RESOLUTION",0,k0.length-1,1,"",()=>Va,_3),text:()=>`${Math.round(width345()*a_())}X${Math.round(height345()*a_())}`},ds("VOLUME",0,1.5,.05,"",()=>fe.volume,i=>{fe.volume=i}),{...ds("PAD VIBRATION",0,2,1,"",()=>ne.strength,i=>{ne.strength=i;try{localStorage.setItem("moon-rally-pad",String(i))}catch{}ne.sample()}),text:()=>Rw[ne.strength]},{...ds("DRIVER",0,1,1,"",()=>+Io.on,i=>{Io.on=i>.5;try{localStorage.setItem("moon-rally-driver",String(+Io.on))}catch{}}),text:()=>Io.on?"ON":"OFF"},ds("GRAVITY",.8,9.8,.02," M/S2",()=>fe.gravity,i=>{fe.gravity=i}),ds("TYRE GRIP",.4,2,.05,"",()=>fe.grip,i=>{fe.grip=i}),ds("ANTI-ROLL JETS",0,15,.5,"",()=>fe.upright,i=>{fe.upright=i}),ds("ENGINE POWER",.5,2,.05,"",()=>fe.power,i=>{fe.power=i}),ds("HELMET MOVEMENT",0,2,.05,"",()=>fe.helmet,i=>{fe.helmet=i}),ds("CABIN VIBRATION",0,2,.05,"",()=>m3.cabinVibration,i=>co.update("cabinVibration",i)),ds("DUST",0,2,.1,"",()=>fe.dust,i=>{fe.dust=i}),ds("BLOOM",0,1.5,.02,"",()=>m3.bloomStrength,i=>co.update("bloomStrength",i)),ds("SUN HEIGHT",3,60,1," DEG",()=>fe.sunElevation,i=>{fe.sunElevation=i}),ds("SUN DIRECTION",-180,180,2," DEG",()=>fe.sunAzimuth,i=>{fe.sunAzimuth=i}),{...ds("ASPECT RATIO",0,2,1,"",aspect347,setAspect347),text:label347},ds("FULLSCREEN",0,1,1,"",()=>0,()=>{}) ,ds("MINIMAP",0,1,1,"",()=>window.__mr399Minimap?1:0,v=>{window.__mr399SetMinimap&&window.__mr399SetMinimap(!!v)}),ds("POLE LIGHT",0,2,1,"",()=>window.__mr399PoleMode??0,v=>{window.__mr399SetPole&&window.__mr399SetPole(v)}),ds("VEHICLE",0,1,1,"",()=>window.__mr399Vehicle==="raptor"?1:0,v=>{window.__mr399SetVehicle&&window.__mr399SetVehicle(v?"raptor":"rally")}),ds("ENG MENU",0,1,1,"",()=>window.__mr399EngMenu?1:0,v=>{window.__mr399SetEngMenu&&window.__mr399SetEngMenu(!!v)})],reset:()=>{mobileSystem350.reset();window.__mr399SetVehicle&&window.__mr399SetVehicle("rally");setAspect347(null);Object.assign(fe,ql),A3(),co.reset(),applyQuality343(default343),ne.strength=2,Io.on=!0}});try{ne.strength=Math.min(2,Math.max(0,Number(localStorage.getItem("moon-rally-pad")??2)))}catch{}var u_=p_("test"),h0=0;function Hs(i,t){i=tr134(touch343?hint343(i):i);u_.textContent!==i&&(u_.textContent=i),h0=t}var ts=(i,t=[],e=1.8,n=!1)=>{Ae.say(i,t,e,n),Hs([i,...t.map(o=>ne.cue(o))].join("   "),e)};Ia&&!location.search.includes("power")&&Ae.open(location.search.includes("menu")?"boot":"menu");rs.ready.then(()=>{hc=new Sd(rs.parts,rs.finish),ks.add(...hc.parts),window.__mp399&&window.__mp399.initCar(Sd,rs,ks)});await MR348.breathe(.56);var Ce=new $d(De,Ae),cc=new Yd;for(let[i,t]of[["STEERING WHEEL",fh],["CAR BODY",rs],["COCKPIT",Ce]])t.ready.catch(e=>{console.error(e),MR348.fail(i),document.title=`LOAD ERROR: ${i}`,ts("LOAD ERROR",[i,e.message.toUpperCase()],30,!0)});Ce.book.tell=ts;Ce.book.begin();;(()=>{
   window.__mr399Rs = rs;
   window.__mr399Fe = fe;
   window.__mr399Ae = Ae;
@@ -7279,14 +7310,14 @@ var To=new qp(Kt),u0=Kt;laid360=false;await MR348.breathe(.42);var d3=i=>i===u0|
     syncStageNav();
   }
 
-  // ==================== v0.7 RAPTOR COCKPIT SYNC + DAKAR AUTOPILOT + CINEMATIC CAM ====================
+  // ==================== v0.8 RAPTOR INTERIOR + LIVE GAUGES + RALLY DRIFT AP + CINE CAM + ENG MENU ====================
   const fsMask399 = 1 << fs;
   let lastRaptorCockpitState = null;
 
   function applyRaptorCockpitVisibility(wantRaptorCockpit){
     window.__mr399InRaptorCockpit = !!wantRaptorCockpit;
     if(rs.raptorGroup && rs.raptorCockpit){
-      rs.raptorCockpit.visible = !!(rs.raptorGroup.visible && Ae.page === "road" && fo.at <= 0.05 && (wantRaptorCockpit || $n.mode === "chase" || $n.mode === "nose" || window.__mr399AutoOn));
+      rs.raptorCockpit.visible = !!(rs.raptorGroup.visible && Ae.page === "road" && fo.at <= 0.05 && (wantRaptorCockpit || $n.mode === "chase" || $n.mode === "nose" || $n.mode === "cine"));
     }
     if(lastRaptorCockpitState === wantRaptorCockpit) return;
     lastRaptorCockpitState = wantRaptorCockpit;
@@ -7308,7 +7339,7 @@ var To=new qp(Kt),u0=Kt;laid360=false;await MR348.breathe(.42);var d3=i=>i===u0|
       }
     }
     if(rs.raptorGroup){
-      if(rs.raptorCockpit) rs.raptorCockpit.visible = !!(rs.raptorGroup.visible && Ae.page === "road" && fo.at <= 0.05 && (wantRaptorCockpit || $n.mode === "chase" || $n.mode === "nose" || window.__mr399AutoOn));
+      if(rs.raptorCockpit) rs.raptorCockpit.visible = !!(rs.raptorGroup.visible && Ae.page === "road" && fo.at <= 0.05 && (wantRaptorCockpit || $n.mode === "chase" || $n.mode === "nose" || $n.mode === "cine"));
       rs.raptorGroup.traverse(o=>{
         if(!o.isMesh) return;
         if(wantRaptorCockpit) o.layers.enable(fs);
@@ -7322,14 +7353,111 @@ var To=new qp(Kt),u0=Kt;laid360=false;await MR348.breathe(.42);var d3=i=>i===u0|
   }
 
   window.__mr399ResetCockpitState = () => { lastRaptorCockpitState = null; };
-  window.__mr399SyncRaptorMenu = () => {
-    applyRaptorCockpitVisibility(!1);
-  };
+  window.__mr399SyncRaptorMenu = () => { applyRaptorCockpitVisibility(!1); };
 
-  // --- Dakar Rally Aggressive Autopilot State ---
+  // --- Live Dynamic Raptor Dashboard Renderer (~18 Hz, matched to original dash brightness) ---
+  function updateRaptorGauges399(dt){
+    const rg = rs && rs.raptorGauge;
+    if(!rg || !rg.ctx) return;
+    rg.acc += (dt || 0.016);
+    if(rg.acc < 0.055) return;
+    rg.acc = 0;
+    const ctx = rg.ctx, W = 512, H = 192;
+    const f = Je.state;
+    const kmh = Math.min(240, Math.max(0, Math.round(Math.abs(f.forwardSpeed) * 3.6)));
+    const rpm = Rn.running ? Math.max(800, Math.min(8000, Math.round(Rn.rpm || f.engineRpm || 900))) : 0;
+    const rpmFrac = Math.min(1, rpm / 8000);
+    const spdFrac = Math.min(1, kmh / 220);
+    const gear = !Rn.running ? "P" : (Rn.selector === "R" || Rn.gear < 0 ? "R" : Rn.selector === "P" ? "P" : Rn.gear === 0 ? "N" : String(Rn.gear));
+    const boost = Math.max(0, Math.min(1, Je.gas ?? 1));
+    const turboBoost = Math.max(0, Math.min(1, ($o && $o.raptorAudio ? $o.raptorAudio.boost : 0)));
+
+    // Deep matte dark instrument background (restrained brightness matching original dash)
+    ctx.fillStyle = "#06090c";
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(90,130,145,0.22)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(4, 4, W - 8, H - 8);
+
+    const drawDial = (cx, cy, r, frac, redFrom, label, valTxt) => {
+      const a0 = Math.PI * 0.78, a1 = Math.PI * 2.22, span = a1 - a0;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, a0, a1);
+      ctx.strokeStyle = "rgba(65,92,102,0.34)";
+      ctx.lineWidth = 10;
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      if(redFrom < 1){
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, a0 + span * redFrom, a1);
+        ctx.strokeStyle = "rgba(195,58,48,0.45)";
+        ctx.lineWidth = 10;
+        ctx.stroke();
+      }
+      if(frac > 0.005){
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, a0, a0 + span * Math.min(1, frac));
+        ctx.strokeStyle = frac > redFrom ? "#d94e3f" : "#56b8b0";
+        ctx.lineWidth = 10;
+        ctx.lineCap = "round";
+        ctx.stroke();
+      }
+      ctx.fillStyle = "#b8d0cc";
+      ctx.font = "600 22px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(valTxt, cx, cy + 8);
+      ctx.fillStyle = "#5f7f82";
+      ctx.font = "600 11px monospace";
+      ctx.fillText(label, cx, cy + 28);
+    };
+
+    // Left: Tachometer
+    drawDial(96, 102, 64, rpmFrac, 0.80, "RPM x1000", (rpm / 1000).toFixed(1));
+    // Right: Speedometer
+    drawDial(416, 102, 64, spdFrac, 0.92, "KM/H", String(kmh));
+
+    // Center digital cluster
+    ctx.fillStyle = "#dce8e5";
+    ctx.font = "700 48px monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(String(kmh).padStart(3, " "), 256, 76);
+
+    ctx.fillStyle = "#6e8e90";
+    ctx.font = "600 12px monospace";
+    ctx.fillText("KM/H  ·  RAPTOR BAJA", 256, 95);
+
+    // Gear badge
+    ctx.fillStyle = "rgba(220,160,65,0.14)";
+    ctx.fillRect(232, 106, 48, 30);
+    ctx.strokeStyle = "rgba(220,160,65,0.48)";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(232, 106, 48, 30);
+    ctx.fillStyle = "#e6b055";
+    ctx.font = "700 22px monospace";
+    ctx.fillText(gear, 256, 129);
+
+    // Bottom bars: Turbo Boost (left) & Thruster Gas (right)
+    const drawBar = (x, y, w, h, frac, col, title) => {
+      ctx.fillStyle = "#638085";
+      ctx.font = "600 10px monospace";
+      ctx.textAlign = "left";
+      ctx.fillText(title, x, y - 4);
+      ctx.fillStyle = "rgba(55,80,88,0.38)";
+      ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = col;
+      ctx.fillRect(x, y, Math.round(w * frac), h);
+    };
+    drawBar(184, 156, 66, 9, turboBoost, "#d69445", "TURBO");
+    drawBar(262, 156, 66, 9, boost, "#4db3c7", "BOOST");
+
+    rg.tex.needsUpdate = !0;
+    window.__mr399GaugeUpdates = (window.__mr399GaugeUpdates || 0) + 1;
+  }
+
+  // --- Dakar Rally Real-Physics Drift Autopilot State ---
   const AP = {
     on: !1,
-    savedMode: "cockpit",
     idx: 0,
     lastCourse: null,
     stuck: 0,
@@ -7337,13 +7465,19 @@ var To=new qp(Kt),u0=Kt;laid360=false;await MR348.breathe(.42);var d3=i=>i===u0|
     rolled: 0,
     fresh: !0,
     lane: 0,
-    startCd: 0
+    startCd: 0,
+    hbTimer: 0,
+    brakeTap: 0,
+    driftCd: 0,
+    driftDir: 0
   };
   window.__mr399AutoOn = !1;
+  window.__mr399MaxSlipDeg = 0;
+  window.__mr399DriftEvents = 0;
 
-  // --- Racing Cinematic Camera State ---
+  // --- Racing Cinematic Camera State (4 shots, car-bbox collision safe) ---
   const CINE = {
-    shot: 0,        // 0: Heli Sweep, 1: Trackside Telephoto Flyby, 2: Low Fender Wheel-Arch, 3: Dynamic Bumper/Hood Rush
+    shot: 0,        // 0: Heli Sweep, 1: Trackside Telephoto Flyby, 2: Low Fender Wheel-Arch, 3: Front-3/4 Rush
     timer: 0,
     dur: 5.5,
     side: 1,
@@ -7353,6 +7487,8 @@ var To=new qp(Kt),u0=Kt;laid360=false;await MR348.breathe(.42);var d3=i=>i===u0|
     ready: !1,
     orbitPhase: 0
   };
+  const cineInv399 = new Zt();
+  const cineLoc399 = new G();
 
   function clampAboveGround(p, cx, cy, cz, minClear){
     let fl = mn(p.x, p.z) + minClear;
@@ -7364,6 +7500,24 @@ var To=new qp(Kt),u0=Kt;laid360=false;await MR348.breathe(.42);var d3=i=>i===u0|
     if(p.y < fl) p.y = fl;
   }
 
+  function keepOutsideCarShell(p, group, preferSide){
+    cineInv399.copy(group.matrixWorld).invert();
+    cineLoc399.copy(p).applyMatrix4(cineInv399);
+    // Safe envelope covering BOTH original Lunar Rally car and Ford Raptor with generous margin
+    const safeX = 1.68, safeZ = 3.05, safeYMax = 2.08, safeYMin = -0.35;
+    if(Math.abs(cineLoc399.x) < safeX && Math.abs(cineLoc399.z) < safeZ && cineLoc399.y < safeYMax && cineLoc399.y > safeYMin){
+      const dx = safeX - Math.abs(cineLoc399.x);
+      const dz = safeZ - Math.abs(cineLoc399.z);
+      if(dx <= dz){
+        const sgn = Math.abs(cineLoc399.x) > 0.05 ? Math.sign(cineLoc399.x) : (preferSide || 1);
+        cineLoc399.x = sgn * (safeX + 0.18);
+      } else {
+        cineLoc399.z = (cineLoc399.z >= 0 ? 1 : -1) * (safeZ + 0.25);
+      }
+      p.copy(cineLoc399).applyMatrix4(group.matrixWorld);
+    }
+  }
+
   function pickCineShot(nextShot, group){
     CINE.shot = nextShot % 4;
     CINE.timer = 0;
@@ -7372,14 +7526,15 @@ var To=new qp(Kt),u0=Kt;laid360=false;await MR348.breathe(.42);var d3=i=>i===u0|
     CINE.ready = !1;
     if(CINE.shot === 1 && typeof Mn === "function" && typeof Go === "function"){
       const f = Je.state;
+      const baseIdx = uo(f.x, f.z);
       const aheadPts = Math.round(Math.max(26, Math.min(68, f.speed * 1.9 + 22)));
-      const tidx = AP.idx + aheadPts;
+      const tidx = baseIdx + aheadPts;
       const pt = Mn(tidx);
       const hd = Go(tidx);
-      const lat = CINE.side * (6.0 + Math.random()*2.5);
+      const lat = CINE.side * (6.2 + Math.random()*2.5);
       const tx = pt.x + Math.cos(hd)*lat;
       const tz = pt.z - Math.sin(hd)*lat;
-      const ty = mn(tx, tz) + 2.0 + Math.random()*1.3;
+      const ty = mn(tx, tz) + 2.1 + Math.random()*1.3;
       CINE.fixedPos.set(tx, ty, tz);
     }
     window.__mr399CineShot = CINE.shot;
@@ -7391,18 +7546,17 @@ var To=new qp(Kt),u0=Kt;laid360=false;await MR348.breathe(.42);var d3=i=>i===u0|
     let fx = -g[8], fz = -g[10];
     const fl = Math.hypot(fx, fz);
     if(fl > 1e-4){ fx /= fl; fz /= fl; } else { fx = 0; fz = -1; }
-    const rx = fz, rz = -fx; // right vector in XZ
+    const rx = fz, rz = -fx;
     const cx = g[12], cy = g[13], cz = g[14];
     CINE.timer += step;
     CINE.orbitPhase += step * 0.42;
 
-    // Early cut if trackside camera is far behind the car
     if(CINE.shot === 1 && CINE.timer > 1.2){
       const dx = cx - CINE.fixedPos.x, dz = cz - CINE.fixedPos.z;
       const along = dx*fx + dz*fz;
       if(along > 22 || Math.hypot(dx, dz) > 110) pickCineShot(CINE.shot + 1, group);
     }
-    if(CINE.timer >= CINE.dur){
+    if(step > 0 && CINE.timer >= CINE.dur){
       pickCineShot(CINE.shot + 1, group);
     }
 
@@ -7410,10 +7564,10 @@ var To=new qp(Kt),u0=Kt;laid360=false;await MR348.breathe(.42);var d3=i=>i===u0|
     if(CINE.shot === 0){
       // 0: Dakar Helicopter Low-Altitude Sweeping Chase
       const ang = Math.sin(CINE.orbitPhase) * 0.95 + CINE.side * 0.55;
-      const dist = 11.2 + Math.sin(CINE.orbitPhase * 0.7) * 1.8;
+      const dist = 11.4 + Math.sin(CINE.orbitPhase * 0.7) * 1.8;
       const bx = -fx * Math.cos(ang) + rx * Math.sin(ang);
       const bz = -fz * Math.cos(ang) + rz * Math.sin(ang);
-      want.set(cx + bx * dist, cy + 4.8 + Math.cos(CINE.orbitPhase * 0.6) * 0.9, cz + bz * dist);
+      want.set(cx + bx * dist, cy + 4.9 + Math.cos(CINE.orbitPhase * 0.6) * 0.9, cz + bz * dist);
       wantLook.set(cx + fx * 3.2, cy + 0.9, cz + fz * 3.2);
       wantFov = 56;
     } else if(CINE.shot === 1){
@@ -7423,28 +7577,29 @@ var To=new qp(Kt),u0=Kt;laid360=false;await MR348.breathe(.42);var d3=i=>i===u0|
       const d = Math.hypot(cx - want.x, cz - want.z);
       wantFov = Math.max(32, Math.min(54, 58 - d * 0.35));
     } else if(CINE.shot === 2){
-      // 2: Low Fender / Wheel-Arch Suspension Action Cam
-      want.set(cx + rx * (CINE.side * 1.55) - fx * 1.65, cy + 0.62, cz + rz * (CINE.side * 1.55) - fz * 1.65);
-      wantLook.set(cx + rx * (CINE.side * 0.4) + fx * 6.5, cy + 0.55, cz + rz * (CINE.side * 0.4) + fz * 6.5);
-      wantFov = 64;
-    } else {
-      // 3: Dramatic Low Front-3/4 Rush Cam
-      want.set(cx + fx * 5.6 + rx * (CINE.side * 2.4), cy + 1.35, cz + fz * 5.6 + rz * (CINE.side * 2.4));
-      wantLook.set(cx, cy + 0.85, cz);
+      // 2: Low Side-Rear Wheel-Arch Suspension Action Cam (generous clearance outside both cars)
+      want.set(cx + rx * (CINE.side * 2.20) - fx * 2.45, cy + 0.92, cz + rz * (CINE.side * 2.20) - fz * 2.45);
+      wantLook.set(cx + rx * (CINE.side * 0.20) + fx * 4.8, cy + 0.68, cz + rz * (CINE.side * 0.20) + fz * 4.8);
       wantFov = 60;
+    } else {
+      // 3: Dramatic Low Front-3/4 Rush Cam (wide & ahead so high-speed car never catches camera)
+      want.set(cx + fx * 6.9 + rx * (CINE.side * 3.15), cy + 1.55, cz + fz * 6.9 + rz * (CINE.side * 3.15));
+      wantLook.set(cx, cy + 0.88, cz);
+      wantFov = 56;
     }
 
-    if(!CINE.ready || CINE.shot === 1 || CINE.shot === 2){
+    if(!CINE.ready || CINE.shot === 1 || CINE.shot === 2 || step === 0){
       CINE.pos.copy(want);
       CINE.look.copy(wantLook);
       CINE.ready = !0;
     } else {
-      const kp = 1 - Math.exp(-step * 5.2);
-      const kl = 1 - Math.exp(-step * 8.5);
+      const kp = 1 - Math.exp(-step * (CINE.shot === 3 ? 13.0 : 6.0));
+      const kl = 1 - Math.exp(-step * 10.0);
       CINE.pos.lerp(want, kp);
       CINE.look.lerp(wantLook, kl);
     }
 
+    keepOutsideCarShell(CINE.pos, group, CINE.side);
     clampAboveGround(CINE.pos, cx, cy, cz, 0.85);
     cam.position.copy(CINE.pos);
     cam.up.set(0, 1, 0);
@@ -7456,29 +7611,31 @@ var To=new qp(Kt),u0=Kt;laid360=false;await MR348.breathe(.42);var d3=i=>i===u0|
     cam.updateMatrixWorld();
   }
 
+  window.__mr399EnterCine = () => {
+    pickCineShot(0, De.group);
+  };
+  window.__mr399SetCineShot = (shotIdx) => {
+    pickCineShot(shotIdx | 0, De.group);
+  };
+  window.__mr399CineCam = cineCam399;
+
+  // --- Dakar Real-Physics Rally Drift Autopilot ---
   window.__mr399AutoDrive = (dt) => {
     if(!AP.on) return;
     if(Ae.page !== "road" || fo.at > 0.05) return;
-    // Auto-start engine if off
     if(!Rn.running && Rn.engine === "off"){
       AP.startCd -= dt;
-      if(AP.startCd <= 0){
-        AP.startCd = 1.0;
-        G3();
-      }
+      if(AP.startCd <= 0){ AP.startCd = 1.0; G3(); }
     }
     const f = Je.state;
-    // Handle start grid countdown (hold throttle + handbrake until GO)
     if(Ce.book.phase === "grid" && !Gi()){
       ah = !0;
       kn.running = Rn.running;
       kn.throttle = Rn.running;
       kn.brake = !1;
       kn.handbrake = !0;
-      kn.steerLeft = !1;
-      kn.steerRight = !1;
+      kn.steerLeft = kn.steerRight = kn.jets = !1;
       kn.steer = 0;
-      kn.jets = !1;
       return;
     }
     if(Ce.book.phase === "done"){
@@ -7490,32 +7647,44 @@ var To=new qp(Kt),u0=Kt;laid360=false;await MR348.breathe(.42);var d3=i=>i===u0|
       return;
     }
 
-    // Track road spline index cleanly across all 10 tracks
     if(AP.lastCourse !== Kt){
       AP.lastCourse = Kt;
       AP.idx = uo(f.x, f.z);
-      AP.stuck = AP.backing = AP.rolled = AP.lane = 0;
+      AP.stuck = AP.backing = AP.rolled = AP.lane = AP.hbTimer = AP.brakeTap = AP.driftCd = 0;
     } else {
       AP.idx = uo(f.x, f.z, AP.idx, 60);
     }
 
     const r = AP.idx;
     const c = f.speed;
-    // Dakar aggressive corner-cutting lane
+    AP.hbTimer = Math.max(0, AP.hbTimer - dt);
+    AP.brakeTap = Math.max(0, AP.brakeTap - dt);
+    AP.driftCd = Math.max(0, AP.driftCd - dt);
+
+    // 1. Corner Anticipation: scan curvature 18..35 m ahead & 5..16 m near
+    let aheadCurv = 0, nearCurv = 0;
+    for(let d = 18; d <= 35; d += 4){
+      const cv = cr(r + d, 7);
+      if(Math.abs(cv) > Math.abs(aheadCurv)) aheadCurv = cv;
+    }
+    for(let d = 5; d <= 16; d += 4){
+      const cv = cr(r + d, 6);
+      if(Math.abs(cv) > Math.abs(nearCurv)) nearCurv = cv;
+    }
+
     const lookCurv = Math.round(9 + c * 0.55);
     const wantLane = -Md(cr(r + lookCurv, 9) * 62, -2.4, 2.4);
     AP.lane += Md(wantLane - AP.lane, -5.0 * dt, 5.0 * dt);
 
-    // Aggressive Dakar speed profile (late braking, high apex speed, full-send straights)
-    const bendG = window.__mr399Vehicle === "raptor" ? 8.8 : 8.2;
-    const brakeG = window.__mr399Vehicle === "raptor" ? 7.2 : 6.6;
+    const bendG = window.__mr399Vehicle === "raptor" ? 9.0 : 8.4;
+    const brakeG = window.__mr399Vehicle === "raptor" ? 7.4 : 6.8;
     let targetSpd = window.__mr399Vehicle === "raptor" ? 58 : 54;
     for(let T = 0; T < 140; T += 3){
       const curv = Math.abs(cr(r + T, 6));
       targetSpd = Math.min(targetSpd, Math.sqrt(bendG / Math.max(curv, 1e-4) + 2 * brakeG * T));
     }
 
-    const lookPts = Math.round(8 + c * 0.52);
+    const lookPts = Math.round(8 + c * 0.50);
     const vIdx = r + lookPts;
     const M = Mn(vIdx), W = Go(vIdx);
     const tx = M.x + Math.cos(W) * AP.lane;
@@ -7523,79 +7692,146 @@ var To=new qp(Kt),u0=Kt;laid360=false;await MR348.breathe(.42);var d3=i=>i===u0|
     let headErr = zw(Math.atan2(f.x - tx, f.z - tz) - f.yaw);
     const inAir = Je.airTime > 0.18;
 
+    // Real vehicle slip angle beta = atan2(vLat, max(1, vFwd))
+    const vLat = f.velX * Math.cos(f.yaw) - f.velZ * Math.sin(f.yaw);
+    const vFwd = Math.max(1.0, Math.abs(f.forwardSpeed));
+    const beta = c > 3.5 ? Math.atan2(vLat, vFwd) : 0;
+    const absBeta = Math.abs(beta);
+    if(c > 8 && !inAir){
+      const deg = absBeta * 57.2958;
+      if(deg > window.__mr399MaxSlipDeg) window.__mr399MaxSlipDeg = deg;
+    }
+
     // Stuck & rollover safety guardrails
     AP.stuck = (c < 1.5 && Rn.running) ? AP.stuck + dt : Math.max(0, AP.stuck - dt * 2.5);
     AP.rolled = (Math.abs(f.roll) > 1.1 && c < 2.2) ? AP.rolled + dt : 0;
     if(AP.rolled > 1.2 || AP.stuck > 5.5){
       b0();
       AP.idx = uo(Je.state.x, Je.state.z);
-      AP.stuck = AP.backing = AP.rolled = AP.lane = 0;
+      AP.stuck = AP.backing = AP.rolled = AP.lane = AP.hbTimer = AP.brakeTap = 0;
       return;
     }
     if(AP.stuck > 1.7 && !AP.backing) AP.backing = 1.3;
 
-    let throttle = c < targetSpd && !inAir;
-    let brake = (c > targetSpd + 2.2) && !inAir;
+    // 2. Entry Weight Transfer + Short Handbrake Pulse to Initiate Real Rally Drift
+    const curvMag = Math.max(Math.abs(aheadCurv), Math.abs(nearCurv));
+    if(!inAir && AP.backing <= 0 && AP.driftCd <= 0 && c > 13.5 && absBeta < 0.22 && curvMag > 0.010 && (Math.abs(headErr) > 0.13 || Math.abs(nearCurv) > 0.008)){
+      AP.driftDir = Math.sign(headErr || nearCurv || aheadCurv);
+      AP.hbTimer = 0.20 + Math.min(0.14, curvMag * 4.5);
+      AP.brakeTap = 0.10;
+      AP.driftCd = 1.65;
+      window.__mr399DriftEvents = (window.__mr399DriftEvents || 0) + 1;
+    }
+
+    // Abort handbrake immediately if slip angle already large enough
+    if(absBeta > 0.34) AP.hbTimer = 0;
+
+    let handbrake = AP.hbTimer > 0 && !inAir && AP.backing <= 0 && c > 10;
+    let throttle = (c < targetSpd || absBeta > 0.18) && !inAir;
+    let brake = ((c > targetSpd + 2.4) || (AP.brakeTap > 0 && c > 15)) && !inAir;
+    let gasAmt = 1.0;
+
+    // 3. Mid-Corner Slip-Angle Control & Heroic Counter-Steer
+    let steerCmd = Md(headErr * 2.15, -1, 1);
     if(AP.backing > 0){
       AP.backing = Math.max(0, AP.backing - dt);
       throttle = !1;
       brake = !0;
-      headErr = -headErr;
+      handbrake = !1;
+      steerCmd = Md(-headErr * 2.0, -1, 1);
+    } else if(!inAir && c > 8){
+      if(handbrake){
+        // Turn sharply into corner while pulsing handbrake
+        steerCmd = Md(headErr * 2.5 + AP.driftDir * 0.45, -1, 1);
+        gasAmt = 0.72;
+      } else if(absBeta > 0.16){
+        // Target 15-28 deg (0.26..0.46 rad) rally drift slip angle in corner direction
+        const turnSign = Math.sign(headErr || nearCurv || beta);
+        const targetBeta = Md(curvMag * 18, 0.26, 0.46) * turnSign;
+        if(absBeta > 0.50){
+          // Tail stepping out > 29 deg -> decisive counter-steer catch
+          const catchCmd = -Math.sign(beta) * Md((absBeta - 0.32) * 2.6, 0.25, 1.0);
+          steerCmd = Md(steerCmd * 0.35 + catchCmd, -1, 1);
+          gasAmt = absBeta > 0.65 ? 0.35 : 0.70;
+          brake = !1;
+        } else {
+          // Hold smooth power-slide through apex
+          const slipErr = beta - targetBeta;
+          steerCmd = Md(steerCmd - slipErr * 1.35, -1, 1);
+          gasAmt = 0.88;
+        }
+      }
     }
 
-    // Boost jets on aligned straights or mid-air stabilization
+    // 4. Corner Exit & Straightaway Boost Jets
     if(Je.gas > 0.80) AP.fresh = !0;
     else if(Je.gas < 0.25) AP.fresh = !1;
-    const jets = Je.airTime > 0.55 || (AP.fresh && throttle && c > 7 && c < targetSpd - 4 && Math.abs(headErr) < 0.15);
+    const jets = Je.airTime > 0.55 || (AP.fresh && throttle && !handbrake && absBeta < 0.14 && c > 7 && c < targetSpd - 4 && Math.abs(headErr) < 0.15);
 
-    const steerCmd = Md(headErr * 2.15, -1, 1);
     kn.running = Rn.running;
-    kn.handbrake = !1;
+    kn.handbrake = handbrake;
     kn.throttle = Rn.running && throttle;
-    kn.gas = kn.throttle ? 1 : void 0;
+    kn.gas = kn.throttle ? gasAmt : void 0;
     kn.brake = brake;
-    kn.stop = brake ? Md((c - targetSpd) / 6, 0.4, 1) : void 0;
+    kn.stop = brake ? Md((c - targetSpd) / 6, 0.38, 1) : void 0;
     kn.steer = steerCmd;
-    kn.steerLeft = headErr > 0.05;
-    kn.steerRight = headErr < -0.05;
+    kn.steerLeft = steerCmd > 0.05;
+    kn.steerRight = steerCmd < -0.05;
     kn.jets = jets;
   };
 
+  // --- Tuned Raptor First-Person Views + Anti-Blackout Recoil Clamp ---
   const rapEye399 = new G();
   const rapDashEye399 = new G();
   const rapPitchAxis399 = new G(1, 0, 0);
   const rapPitchQ399 = new $e();
+  const rapInv399 = new Zt();
+  const rapLoc399 = new G();
 
   window.__mr399SyncCamAndCockpit = (dt, cam, group) => {
     const onRoad = (Ae.page === "road" && fo.at <= 0.05);
     const raptorActive = !!(rs.raptorGroup && rs.raptorGroup.visible);
-    if(AP.on && onRoad){
-      // Ensure exterior car body is visible for Cinematic Cam
+    if($n.mode === "cine" && onRoad){
       applyRaptorCockpitVisibility(!1);
-      fk(cam, !0);
-      cineCam399(dt, cam, group);
       return;
     }
     const wantRaptorCockpit = raptorActive && onRoad && ($n.mode === "cockpit" || $n.mode === "dash");
     applyRaptorCockpitVisibility(wantRaptorCockpit);
     if(wantRaptorCockpit){
+      updateRaptorGauges399(dt);
       if($n.mode === "cockpit"){
-        // Align driver eye to Raptor seat (-0.353, 1.30, -0.06) while keeping $n look orientation
-        rapEye399.set(-0.353, 1.30, -0.06).applyMatrix4(group.matrixWorld);
+        // v0.8 Tuned 2nd view (cockpit): moved forward from -0.06 to -0.22 (natural posture, well clear of headrest at z=-0.10)
+        rapEye399.set(-0.353, 1.27, -0.22).applyMatrix4(group.matrixWorld);
         cam.position.copy(rapEye399);
         cam.updateMatrixWorld();
       } else if($n.mode === "dash"){
-        // Align dash camera just behind Raptor gauges & windshield
-        rapDashEye399.set(-0.353, 1.24, -0.40).applyMatrix4(group.matrixWorld);
+        // v0.8 Tuned 1st view (dash): pulled back from -0.40 to -0.32 so wheel & live gauges sit comfortably in frame
+        rapDashEye399.set(-0.353, 1.23, -0.32).applyMatrix4(group.matrixWorld);
         cam.position.copy(rapDashEye399);
-        cam.quaternion.copy(group.quaternion).multiply(rapPitchQ399.setFromAxisAngle(rapPitchAxis399, -0.10));
-        cam.fov = 78;
+        cam.quaternion.copy(group.quaternion).multiply(rapPitchQ399.setFromAxisAngle(rapPitchAxis399, -0.085));
+        cam.fov = 76;
         cam.updateProjectionMatrix();
         cam.updateMatrixWorld();
       }
     }
   };
 
+  // Clamp backward longitudinal head-inertia Z recoil AFTER d_.update so acceleration NEVER pushes camera into Raptor seat
+  window.__mr399PostInertia = (cam, group) => {
+    if(!window.__mr399InRaptorCockpit || $n.mode !== "cockpit") return;
+    rapInv399.copy(group.matrixWorld).invert();
+    rapLoc399.copy(cam.position).applyMatrix4(rapInv399);
+    let clamped = !1;
+    if(rapLoc399.z > -0.175){ rapLoc399.z = -0.175; clamped = !0; }
+    if(rapLoc399.z < -0.34){ rapLoc399.z = -0.34; clamped = !0; }
+    if(rapLoc399.y < 1.19){ rapLoc399.y = 1.19; clamped = !0; }
+    if(clamped){
+      cam.position.copy(rapLoc399).applyMatrix4(group.matrixWorld);
+      cam.updateMatrixWorld();
+    }
+  };
+
+  // Autopilot toggle: keeps user's current camera mode! Cinematic cam only activates when user selects "cine"
   window.__mr399SetAuto = (enable) => {
     const next = !!enable;
     if(next === AP.on) return AP.on;
@@ -7603,25 +7839,94 @@ var To=new qp(Kt),u0=Kt;laid360=false;await MR348.breathe(.42);var d3=i=>i===u0|
     window.__mr399AutoOn = next;
     const btn = document.getElementById("autoBtn399");
     if(btn) btn.classList.toggle("on", next);
+    const eAuto = document.getElementById("engAutoBtn399");
+    if(eAuto){ eAuto.classList.toggle("on", next); eAuto.textContent = next ? "自动: 开" : "自动: 关"; }
     if(next){
-      AP.savedMode = $n.mode;
       AP.lastCourse = Kt;
       AP.idx = uo(Je.state.x, Je.state.z);
-      AP.stuck = AP.backing = AP.rolled = AP.lane = AP.startCd = 0;
+      AP.stuck = AP.backing = AP.rolled = AP.lane = AP.startCd = AP.hbTimer = AP.brakeTap = AP.driftCd = 0;
       if(!Rn.running && Rn.engine === "off") G3();
-      fk(hn, !0);
-      pickCineShot(0, De.group);
-      ts("DAKAR AUTOPILOT", ["CINEMATIC CAM"], 2.2);
+      ts("DAKAR AUTOPILOT", ["CAMERA FREE"], 2.0);
     } else {
       kn.throttle = kn.brake = kn.handbrake = kn.steerLeft = kn.steerRight = kn.jets = !1;
       kn.gas = kn.stop = kn.steer = void 0;
-      changeView343(AP.savedMode || "cockpit");
       ts("AUTOPILOT OFF", ["MANUAL CONTROL"], 1.8);
     }
     return AP.on;
   };
 
-  // --- Top-Right Engineering Button: One-Click Dakar Autopilot ---
+  // ==================== v0.8 TOP-RIGHT AUTOPILOT + COMPACT ENGINEERING MENU ====================
+  window.__mr399EngPaused = !1;
+  window.__mr399SunOverride = !1;
+  let engMenuOn = !0;
+  try{
+    const savedEng = localStorage.getItem("mr399_engMenu");
+    if(savedEng !== null) engMenuOn = savedEng !== "0";
+  }catch{}
+  window.__mr399EngMenu = engMenuOn;
+
+  const ENG_DEFAULTS = {
+    sunElevation: ql.sunElevation,
+    sunAzimuth: ql.sunAzimuth,
+    earth: ql.earth,
+    dust: ql.dust,
+    saturation: t_.saturation,
+    warm: t_.warm,
+    lift: t_.lift,
+    grain: t_.grain,
+    lens: t_.lens,
+    soft: t_.soft,
+    bleed: t_.bleed,
+    glare: Mo.p.glare,
+    dirtIntensity: Mo.p.dirtIntensity,
+    bloomThreshold: Mo.p.bloomThreshold,
+    grime: 0
+  };
+  const ENG_VALS = { ...ENG_DEFAULTS };
+  const ENG_DIRTY = {};
+
+  window.__mr399ApplyEngVisuals = () => {
+    const a = Hn && Hn.uniforms;
+    if(ENG_DIRTY.saturation){
+      t_.saturation = ENG_VALS.saturation;
+      if(fi.film) fi.film.saturation = ENG_VALS.saturation;
+      if(a) a.saturation.value = ENG_VALS.saturation;
+    }
+    if(ENG_DIRTY.warm){
+      t_.warm = ENG_VALS.warm;
+      if(fi.film) fi.film.warm = ENG_VALS.warm;
+      if(fi.grade){
+        if(ENG_VALS.warm > 0.001) fi.grade.enabled = !0;
+        fi.grade.uniforms.warm.value = ENG_VALS.warm;
+      }
+    }
+    if(ENG_DIRTY.lift){
+      t_.lift = ENG_VALS.lift;
+      if(fi.film) fi.film.lift = ENG_VALS.lift;
+      if(a) a.optical.value.y = ENG_VALS.lift;
+    }
+    if(ENG_DIRTY.grain){
+      t_.grain = ENG_VALS.grain;
+      if(fi.film) fi.film.grain = ENG_VALS.grain;
+      if(a) a.grain.value = ENG_VALS.grain;
+    }
+    if(ENG_DIRTY.lens){
+      t_.lens = ENG_VALS.lens;
+      if(fi.film) fi.film.lens = ENG_VALS.lens;
+      if(a) a.lens.value = ENG_VALS.lens;
+    }
+    if(ENG_DIRTY.soft){
+      t_.soft = ENG_VALS.soft;
+      if(fi.film) fi.film.soft = ENG_VALS.soft;
+      if(a) a.filterMix.value.x = ENG_VALS.soft * 0.42;
+    }
+    if(ENG_DIRTY.bleed){
+      t_.bleed = ENG_VALS.bleed;
+      if(fi.film) fi.film.bleed = ENG_VALS.bleed;
+      if(a) a.filterMix.value.y = ENG_VALS.bleed * 0.18;
+    }
+  };
+
   if(typeof document !== "undefined" && !document.getElementById("autoBtn399")){
     const ast = document.createElement("style");
     ast.textContent = [
@@ -7630,34 +7935,182 @@ var To=new qp(Kt),u0=Kt;laid360=false;await MR348.breathe(.42);var d3=i=>i===u0|
       "#autoBtn399:active{transform:scale(0.95)}",
       "#autoBtn399 .adot{width:6px;height:6px;border-radius:50%;background:#94a3b8;flex-shrink:0}",
       "#autoBtn399.on{border-color:rgba(255,166,62,0.85);background:rgba(38,20,6,0.82);color:#ffd89b;box-shadow:0 0 12px rgba(255,166,62,0.38)}",
-      "#autoBtn399.on .adot{background:#4ade80;box-shadow:0 0 6px #4ade80}"
+      "#autoBtn399.on .adot{background:#4ade80;box-shadow:0 0 6px #4ade80}",
+      "#engBtn399{position:fixed;top:max(11px,calc(env(safe-area-inset-top,10px) + 1px));right:calc(max(10px,env(safe-area-inset-right,10px)) + 104px);z-index:10050;width:28px;height:28px;padding:0;border-radius:8px;border:1px solid rgba(180,220,255,0.24);background:rgba(10,14,22,0.54);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#cbd5e1;font:600 13px/1 system-ui,sans-serif;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.32);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}",
+      "#engBtn399.show{display:inline-flex}",
+      "#engBtn399.on{border-color:rgba(96,210,255,0.8);background:rgba(10,30,44,0.82);color:#7dd3fc}",
+      "#engBtn399:active{transform:scale(0.94)}",
+      "#engPanel399{position:fixed;top:calc(max(10px,env(safe-area-inset-top,10px)) + 36px);right:max(10px,env(safe-area-inset-right,10px));z-index:10060;width:min(304px,88vw);max-height:min(74vh,520px);overflow-y:auto;padding:10px 11px;border-radius:11px;border:1px solid rgba(160,205,240,0.26);background:rgba(8,12,18,0.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#e2e8f0;font:500 11.5px/1.35 -apple-system,BlinkMacSystemFont,'PingFang SC',monospace;box-shadow:0 10px 28px rgba(0,0,0,0.55);display:none;pointer-events:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}",
+      "#engPanel399.open{display:block}",
+      "#engPanel399 .eng-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(148,163,184,0.2)}",
+      "#engPanel399 .eng-title{font-weight:700;font-size:12px;color:#93c5fd;letter-spacing:.04em}",
+      "#engPanel399 .eng-close{border:0;background:transparent;color:#94a3b8;font-size:15px;cursor:pointer;padding:2px 6px}",
+      "#engPanel399 .eng-acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}",
+      "#engPanel399 .eng-abtn{height:28px;border-radius:7px;border:1px solid rgba(148,163,184,0.3);background:rgba(30,41,59,0.72);color:#e2e8f0;font:600 11px/1 -apple-system,BlinkMacSystemFont,'PingFang SC',monospace;cursor:pointer;touch-action:manipulation}",
+      "#engPanel399 .eng-abtn.on{border-color:rgba(251,191,36,0.8);background:rgba(66,38,8,0.85);color:#fde68a}",
+      "#engPanel399 .eng-row{margin-bottom:8px}",
+      "#engPanel399 .eng-rlbl{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:2px}",
+      "#engPanel399 .eng-name{color:#f1f5f9;font-weight:600;font-size:11.5px}",
+      "#engPanel399 .eng-note{color:#94a3b8;font-size:10px;font-weight:400}",
+      "#engPanel399 .eng-val{color:#7dd3fc;font-variant-numeric:tabular-nums;font-size:11px;flex-shrink:0}",
+      "#engPanel399 input[type=range]{width:100%;height:18px;margin:0;accent-color:#38bdf8;cursor:pointer}"
     ].join("");
     document.head.appendChild(ast);
+
     const ab = document.createElement("button");
     ab.id = "autoBtn399";
     ab.type = "button";
     ab.setAttribute("aria-label", "一键自动驾驶");
     ab.innerHTML = '<span class="adot"></span><span>自动</span>';
-    const onAutoTap = (ev) => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      if(typeof Ae !== "undefined" && Ae && Ae.page === "road"){
-        window.__mr399SetAuto(!AP.on);
-      }
-    };
-    ab.addEventListener("pointerdown", onAutoTap);
+    ab.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      if(typeof Ae !== "undefined" && Ae && Ae.page === "road") window.__mr399SetAuto(!AP.on);
+    });
     ab.addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); });
     document.body.appendChild(ab);
-    const syncAutoBtn = () => {
-      const onRoad = !!(typeof Ae !== "undefined" && Ae && Ae.page === "road" && fo && fo.at < 0.25);
-      ab.classList.toggle("show", onRoad);
-      if(!onRoad && AP.on && Ae && Ae.page !== "road"){
-        // Keep AP paused cleanly if user left road to menu
-        kn.throttle = kn.brake = kn.handbrake = kn.steerLeft = kn.steerRight = kn.jets = !1;
+
+    const eb = document.createElement("button");
+    eb.id = "engBtn399";
+    eb.type = "button";
+    eb.setAttribute("aria-label", "工程菜单");
+    eb.title = "工程菜单";
+    eb.textContent = "⚙";
+    document.body.appendChild(eb);
+
+    const panel = document.createElement("div");
+    panel.id = "engPanel399";
+    panel.innerHTML =
+      '<div class="eng-hdr"><span class="eng-title">⚙ 工程调试菜单 v0.8</span><button type="button" class="eng-close" id="engClose399">✕</button></div>' +
+      '<div class="eng-acts">' +
+        '<button type="button" class="eng-abtn" id="engPauseBtn399">暂停</button>' +
+        '<button type="button" class="eng-abtn" id="engAutoBtn399">自动: 关</button>' +
+        '<button type="button" class="eng-abtn" id="engResetBtn399">恢复默认</button>' +
+      '</div>' +
+      '<div id="engSliders399"></div>';
+    document.body.appendChild(panel);
+
+    // Prevent panel touches/clicks from triggering canvas driving/look events
+    for(const evName of ["pointerdown","mousedown","touchstart","click","wheel"]){
+      panel.addEventListener(evName, (ev) => { ev.stopPropagation(); });
+    }
+
+    const SLIDERS = [
+      { key:"sunElevation", name:"太阳高度", note:"阴影长短与逆光角度", min:3, max:75, step:1, unit:"°", get:()=>fe.sunElevation, set:v=>{ window.__mr399SunOverride=!0; fe.sunElevation=v; } },
+      { key:"sunAzimuth", name:"太阳方位", note:"旋转日照方向", min:0, max:360, step:1, unit:"°", get:()=>((fe.sunAzimuth%360)+360)%360, set:v=>{ fe.sunAzimuth=v; } },
+      { key:"earth", name:"地球大小", note:"天空地球视距尺寸", min:0, max:15, step:0.2, unit:"", get:()=>fe.earth, set:v=>{ fe.earth=v; } },
+      { key:"dust", name:"扬尘浓度", note:"车轮卷起月尘厚重感", min:0, max:2.5, step:0.05, unit:"", get:()=>fe.dust, set:v=>{ fe.dust=v; } },
+      { key:"saturation", name:"画面饱和度", note:"默认0.72写实冷调", min:0, max:1.5, step:0.02, unit:"", get:()=>ENG_VALS.saturation, set:v=>{ ENG_VALS.saturation=v; ENG_DIRTY.saturation=!0; } },
+      { key:"warm", name:"色温暖调", note:"复古胶片暖黄感", min:0, max:1.0, step:0.02, unit:"", get:()=>ENG_VALS.warm, set:v=>{ ENG_VALS.warm=v; ENG_DIRTY.warm=!0; } },
+      { key:"lift", name:"暗部抬升", note:"提亮阴影暗部细节", min:0, max:0.12, step:0.004, unit:"", get:()=>ENG_VALS.lift, set:v=>{ ENG_VALS.lift=v; ENG_DIRTY.lift=!0; } },
+      { key:"grain", name:"胶片颗粒", note:"0为纯净数码画面", min:0, max:2.5, step:0.05, unit:"", get:()=>ENG_VALS.grain, set:v=>{ ENG_VALS.grain=v; ENG_DIRTY.grain=!0; } },
+      { key:"lens", name:"镜头暗角", note:"边缘畸变与暗角", min:0, max:2.0, step:0.05, unit:"", get:()=>ENG_VALS.lens, set:v=>{ ENG_VALS.lens=v; ENG_DIRTY.lens=!0; } },
+      { key:"soft", name:"画面柔焦", note:"柔和边缘过渡", min:0, max:2.0, step:0.05, unit:"", get:()=>ENG_VALS.soft, set:v=>{ ENG_VALS.soft=v; ENG_DIRTY.soft=!0; } },
+      { key:"bleed", name:"高光溢色", note:"强光边缘晕染", min:0, max:2.5, step:0.05, unit:"", get:()=>ENG_VALS.bleed, set:v=>{ ENG_VALS.bleed=v; ENG_DIRTY.bleed=!0; } },
+      { key:"glare", name:"逆光眩光", note:"太阳直射镜头光晕", min:0, max:0.6, step:0.01, unit:"", get:()=>Mo.p.glare, set:v=>{ Mo.p.glare=v; } },
+      { key:"dirtIntensity", name:"镜头灰尘", note:"镜头表面月尘眩光", min:0, max:3.0, step:0.05, unit:"", get:()=>Mo.p.dirtIntensity, set:v=>{ Mo.p.dirtIntensity=v; } },
+      { key:"bloomThreshold", name:"泛光阈值", note:"越低高光泛光越强", min:0.2, max:1.2, step:0.02, unit:"", get:()=>Mo.p.bloomThreshold, set:v=>{ Mo.p.bloomThreshold=v; } },
+      { key:"grime", name:"车身积灰", note:"手动预览脏车或洗车", min:0, max:1.0, step:0.02, unit:"", get:()=>rs.finish?rs.finish.uniforms.uGrime.value:0, set:v=>{ if(rs.finish){ rs.finish.driven=-1600*Math.log(Math.max(1e-4,1-v)); rs.finish.uniforms.uGrime.value=v; } if(rs.wiper&&rs.wiper.glass&&rs.wiper.glass.uniforms&&rs.wiper.glass.uniforms.uGrime) rs.wiper.glass.uniforms.uGrime.value=v; } }
+    ];
+
+    const sliderBox = document.getElementById("engSliders399");
+    const sliderRefs = [];
+    const fmtVal = (v, step, unit) => {
+      const dec = step < 0.01 ? 3 : step < 0.1 ? 2 : step < 1 ? 1 : 0;
+      return Number(v).toFixed(dec) + unit;
+    };
+    for(const item of SLIDERS){
+      const row = document.createElement("div");
+      row.className = "eng-row";
+      const val0 = item.get();
+      row.innerHTML =
+        '<div class="eng-rlbl"><span><span class="eng-name">' + item.name + '</span> <span class="eng-note">(' + item.note + ')</span></span><span class="eng-val">' + fmtVal(val0, item.step, item.unit) + '</span></div>' +
+        '<input type="range" min="' + item.min + '" max="' + item.max + '" step="' + item.step + '" value="' + val0 + '" data-eng-key="' + item.key + '">';
+      const inp = row.querySelector("input");
+      const vEl = row.querySelector(".eng-val");
+      inp.addEventListener("input", () => {
+        const num = parseFloat(inp.value);
+        item.set(num);
+        vEl.textContent = fmtVal(num, item.step, item.unit);
+      });
+      sliderBox.appendChild(row);
+      sliderRefs.push({ item, inp, vEl });
+    }
+
+    const syncSliderUI = () => {
+      for(const r of sliderRefs){
+        const cur = r.item.get();
+        r.inp.value = String(cur);
+        r.vEl.textContent = fmtVal(cur, r.item.step, r.item.unit);
       }
     };
-    setInterval(syncAutoBtn, 140);
-    syncAutoBtn();
+
+    const setEngPaused = (p) => {
+      window.__mr399EngPaused = !!p;
+      const pb = document.getElementById("engPauseBtn399");
+      if(pb){ pb.classList.toggle("on", !!p); pb.textContent = p ? "继续" : "暂停"; }
+      return window.__mr399EngPaused;
+    };
+    window.__mr399SetEngPaused = setEngPaused;
+
+    const resetEngAll = () => {
+      window.__mr399SunOverride = !1;
+      for(const k of Object.keys(ENG_DIRTY)) delete ENG_DIRTY[k];
+      Object.assign(ENG_VALS, ENG_DEFAULTS);
+      fe.sunElevation = fi.on ? 10 : ql.sunElevation;
+      fe.sunAzimuth = fi.on ? 76 : ql.sunAzimuth;
+      fe.earth = ql.earth;
+      fe.dust = ql.dust;
+      Object.assign(t_, { saturation: ENG_DEFAULTS.saturation, warm: ENG_DEFAULTS.warm, lift: ENG_DEFAULTS.lift, grain: ENG_DEFAULTS.grain, lens: ENG_DEFAULTS.lens, soft: ENG_DEFAULTS.soft, bleed: ENG_DEFAULTS.bleed });
+      Mo.p.glare = ENG_DEFAULTS.glare;
+      Mo.p.dirtIntensity = ENG_DEFAULTS.dirtIntensity;
+      Mo.p.bloomThreshold = ENG_DEFAULTS.bloomThreshold;
+      if(rs.finish){ rs.finish.clean(); rs.finish.uniforms.uGrime.value = 0; }
+      if(fi.grade && !fi.on) fi.grade.enabled = !1;
+      syncSliderUI();
+    };
+    window.__mr399ResetEngAll = resetEngAll;
+
+    const setEngOpen = (open) => {
+      panel.classList.toggle("open", !!open);
+      eb.classList.toggle("on", !!open);
+      if(open) syncSliderUI();
+    };
+    window.__mr399SetEngOpen = setEngOpen;
+
+    window.__mr399SetEngMenu = (enabled) => {
+      engMenuOn = !!enabled;
+      window.__mr399EngMenu = engMenuOn;
+      try{ localStorage.setItem("mr399_engMenu", engMenuOn ? "1" : "0"); }catch{}
+      if(!engMenuOn){ setEngOpen(!1); setEngPaused(!1); }
+      syncTopBtns();
+    };
+
+    eb.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      setEngOpen(!panel.classList.contains("open"));
+    });
+    eb.addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); });
+    document.getElementById("engClose399").addEventListener("click", () => setEngOpen(!1));
+    document.getElementById("engPauseBtn399").addEventListener("click", () => setEngPaused(!window.__mr399EngPaused));
+    document.getElementById("engAutoBtn399").addEventListener("click", () => {
+      if(typeof Ae !== "undefined" && Ae && Ae.page === "road") window.__mr399SetAuto(!AP.on);
+    });
+    document.getElementById("engResetBtn399").addEventListener("click", resetEngAll);
+
+    const syncTopBtns = () => {
+      const onRoad = !!(typeof Ae !== "undefined" && Ae && Ae.page === "road" && fo && fo.at < 0.25);
+      ab.classList.toggle("show", onRoad);
+      eb.classList.toggle("show", onRoad && engMenuOn);
+      if(!onRoad){
+        if(panel.classList.contains("open")) setEngOpen(!1);
+        if(window.__mr399EngPaused) setEngPaused(!1);
+        if(AP.on && Ae && Ae.page !== "road"){
+          kn.throttle = kn.brake = kn.handbrake = kn.steerLeft = kn.steerRight = kn.jets = !1;
+        }
+      }
+    };
+    setInterval(syncTopBtns, 140);
+    syncTopBtns();
   }
 })();;(()=>{
   if(typeof document==="undefined"||document.getElementById("mmHud399"))return;
@@ -8135,17 +8588,30 @@ function changeView343(mode){
  $n.focusMirror=false;$n.focusLerp=0;$n.smoothLookYaw=$n.smoothLookPitch=0
  $n.mode=mode
  if(touch343&&Ae.page==='road')optic011(byCode345('KeyV'),mode,true)
- fk(hn,mode==='nose'||mode==='chase')
+ fk(hn,mode==='nose'||mode==='chase'||mode==='cine')
  chase348.ready=false
+ if(mode==='cine'&&window.__mr399EnterCine)window.__mr399EnterCine()
  if(fh.mount)fh.mount.visible=mode==='cockpit'
  if(Io.loaded)Io.sync()
  mirrorTick343=0;rs.finish.around.cut();ii.cut();d_.cut()
 }
 function M0(){
  if(Ae.page!=='road'||!so||xr)return
- changeView343(({cockpit:'dash',dash:'nose',nose:'chase',chase:'cockpit'})[$n.mode]||'cockpit')
+ changeView343(({cockpit:'dash',dash:'nose',nose:'chase',chase:'cine',cine:'cockpit'})[$n.mode]||'cockpit')
 }
-function A3(){fe.sunElevation=fi.on?10:ql.sunElevation,fe.sunAzimuth=fi.on?76:ql.sunAzimuth}function R3(i){let t=!!i,e=t===fi.on;fi.set(i),!e&&(A3(),Vn.color.set(t?16773340:16775922),Vn.intensity=t?14:12)}function p4(i){ii.select(i===t_?2:1),y0=!0,R3(i)}function k_(i){x0=before390.film=i,keep390(),i<2?(R3(null),y0=!1,ii.select(i)):p4([r3,i3,t_][i-2])}k_(before390.film);var dh=!1,gs=new Gd;Xr.addEventListener("mousedown",i=>{if(touch343&&i.sourceCapabilities?.firesTouchEvents)return;if(Ae.page!=="road"){Ua();if(Ae.page==="id134"){i.preventDefault();field134.focus()}return}i.button===2&&(dh=!0),i.button===0&&so&&$n.mode==="cockpit"&&gs.press(hn,De.group)});addEventListener("mouseup",i=>{i.button===2&&(dh=!1),i.button===0&&gs.held&&$n.setMouseNormalized(...gs.release())});Xr.addEventListener("contextmenu",i=>i.preventDefault());ne.onTouch=Ua;ne.onKey=i=>{Ua(),Ae.key(i)};ne.onAction=i=>{if(i==="pause"){pc("menu");return}i==="engine"?so&&!Rn.running&&G3():i==="rewind"?Q3():i==="lamps"?q3():i==="view"?M0():i==="wiper"?rs.wiper?.wipe():i==="zoom"?so&&$n.mode==="cockpit"&&gs.press(hn,De.group):gs.held&&$n.setMouseNormalized(...gs.release())};ne.onNews=i=>{Hs({ready:"CONTROLLER READY",silent:"CONTROLLER READY   THIS BROWSER HAS NO VIBRATION",strange:"THIS CONTROLLER IS NOT KNOWN TO THE BROWSER",gone:"CONTROLLER DISCONNECTED"}[i],5),i==="gone"&&so&&pc("menu")};ne.onTried=i=>Hs(i+(/Mac/.test(navigator.userAgent)?"   ON A MAC ONLY BLUETOOTH VIBRATES, NOT THE CABLE":""),12);var kn={throttle:!1,brake:!1,handbrake:!1,steerLeft:!1,steerRight:!1,jets:!1},Io=new Nd({rig:De,steering:fh,cockpit:Ce,car:Je,input:kn,running:()=>Rn.running,seated:()=>$n.mode==="cockpit"});try{Io.on=localStorage.getItem("moon-rally-driver")!=="0"}catch{}fh.hands=Io;Io.ready.catch(i=>console.warn("no driver",i));var ac=(...i)=>i.some(t=>yr.has(t)),d4={...Je.state},d0=0,n_=new G,m4=new G,ch=0,o_=1,lc=0,f_=performance.now(),m0="";function uh(i){lc+=i,ch=i,!blur333&&ne.read(i,Ae.page==="road"?"road":Ae.page==="arcade"?"race":"tube"),Ae.tick(i),fo.restore(hn),Ce.displays.fit=fo.fit,fo.cropped=true,Ae.page==="road"&&fo.at<.12&&(so=!0,xr=!1),fo.at===1&&b3.prepare(i,Un,ks,hn,m_.target);let t=Ae.page==="arcade";if($o?.toy(t&&!arcadeHeld333?Ae.arcade.noise:null,uc?0:fe.volume),t&&!arcadeHeld333?ne.play(i,Ae.arcade.feeling):xr&&ne.still(i),fi.rewind(i,Ii>0),$o&&($o.taping=!xr&&!t&&!Ii&&Ce.book.phase==="run"),xr||t){let k=t&&Ae.arcade.over;$o?.update(i,{car:Je,throttle:!1,running:Rn.running,cranking:!1},k&&!uc?fe.volume:0),Ce.idle(i),ii.update(hn,!1,i,lc,!0),y0&&(Hn.uniforms.optical.value.y=0),window.__mr399SyncRaptorMenu&&window.__mr399SyncRaptorMenu(),fo.update(i,hn,De.group),fo.at===1&&N3(!0);return}Vr>0&&(Vr=Math.max(0,Vr-i),i*=Vr>k3?g3:1-(1-g3)*Vr/k3,ch=i);moved360();start370();let e=ac("KeyW","ArrowUp"),n=ac("KeyS","ArrowDown"),o=ac("KeyA","ArrowLeft","KeyD","ArrowRight"),s=ne.used&&so,r=e||s&&ne.gas>0,a=n||s&&ne.stop>0,l=yr.has("Space")||s&&ne.hand;kn.gas=foot370("KeyW")??(e||!s?void 0:ne.gas),kn.stop=foot370("KeyS")??(n||!s?void 0:ne.stop),kn.steer=o?void 0:wheel344.id!==null?-wheel344.x:s?-ne.steer:void 0,ne.looking&&so&&(gs.mouse(ne.lookX,ne.lookY),gs.held||$n.setMouseNormalized(ne.lookX,ne.lookY));let c=Ce.book.phase==="done",u=so&&Rn.running&&!c;kn.running=Rn.running,r?l&&(ah=!0):ah=!1,kn.throttle=u&&r&&(ah||Gi()||Ce.book.phase!=="grid"),kn.brake=so&&(c?Je.state.forwardSpeed>.3:a&&(u||Je.state.forwardSpeed>.3)),kn.handbrake=so&&l,kn.steerLeft=so&&ac("KeyA","ArrowLeft"),kn.steerRight=so&&ac("KeyD","ArrowRight"),kn.jets=so&&(ac("ShiftLeft","ShiftRight")||s&&ne.jets);kn.down012=kn.jets&&light370.pressDown012;if(window.__mr399AutoDrive)window.__mr399AutoDrive(i);let h=Ii>0;h?f4(i):Je.update(i,kn),Kt.chase&&!h&&(to.update(i,Ce.book.phase!=="grid",Je,Ce.book.along-to.done),gk(Je,to.car,i),to.sample333(i,Ce.book.phase!=="grid"));let f=Je.state;if(h||Li.update(Je.contacts),Kt.chase&&!h){let k=to.car.state;Li.update(to.car.contacts,1),To.knock(0,k.x,k.z,k.yaw,k.velX,k.velZ,fe.gravity)}h||To.knock(i,f.x,f.z,f.yaw,f.velX,f.velZ,fe.gravity),Rn.update(i,{speed:f.speed,forwardSpeed:f.forwardSpeed,throttle:kn.throttle,brake:kn.brake,reversing:f.isReversing,wheelSpinSlip:f.wheelSpinSlip,driving:u});let p=Rn.engine==="cranking";if(cc.update(i,Je,Rn.running,p,kn.throttle,kn.gas),h?ne.still(i):so?ne.feel(i,Je,cc,p,kn.throttle?kn.gas??1:0,kn.brake?kn.stop??1:0,kn.handbrake):ne.still(i),h||$o?.update(i,{car:Je,throttle:kn.throttle,running:Rn.running,cranking:p,bend:Ce.book.bendIn(f.speed),rival:Kt.chase?to.done-Ce.book.along:null},uc?0:fe.volume),De.update(i,lc,f,Rn),De.group.updateMatrixWorld(),h?Yr.fade(i,De.group.matrixWorld):Yr.update(i,Kt.chase?[Je,to.car]:[Je],De.group.matrixWorld),Kt.chase&&!h&&rs.wiper?.glass.settle(i,a4()),rs.update(i,Je),Yr.setLamps(rs.beams.glow),Io.prepare(i,h),Io.glow(i),Ce.update(i,{car:Je,box:cc,running:Rn.running,cranking:p,handbrake:kn.handbrake,breath:$o?.breath??i4,back:h,stepDown:Io.stepDown}),Io.body(i),fh.update(i,f.steerAngle),$n.driver=Io.on,$n.focusMirror=dh,$n.mode==="chase"?chaseCam348(i,hn,De.group):$n.mode!=="cockpit"?mounted343(hn,De.group,$n.mode):$n.update(i,hn,De,Object.assign(d4,f,{roll:Ft.clamp(f.roll,-.05,.05)})),$n.mode==="cockpit"&&(hn.position.addScaledVector(m4.set(0,1,0).applyQuaternion(De.group.quaternion),-Ta),hn.fov=fov370(),hn.updateProjectionMatrix()),window.__mr399SyncCamAndCockpit&&window.__mr399SyncCamAndCockpit(i,hn,De.group),ii.update(hn,!1,i,lc,$n.mode==="cockpit"&&!window.__mr399AutoOn),$n.mode==="cockpit"&&d_.update(i,hn,Je,De.group.quaternion,gs.held),gs.update(i,hn,De.group,$n.mode==="cockpit"),y0&&(Hn.uniforms.optical.value.y=0),h){fo.keep(hn),fo.update(i,hn,De.group);return}Math.max(Math.abs(f.x),Math.abs(f.z))>Ma-12?ts("EDGE OF THE MAP",["HOLD R"],.3,!0):Ce.book.lost&&ts(Kt.chase||Kt.into?"OFF THE ROAD":"OFF THE STAGE",["HOLD R"],.3,!0);let d=To.soil.shadeAt(f.x,f.z);auto370(i,f,d);Ce.repeater.sway(i,Je.felt.y-fe.gravity,d),o_+=((Je.airTime>.4?1:d)-o_)*Math.min(1,i*9),fi.adapt(i,o_),To.lamps.value=De.lighting.headlightMode==="off"?0:1,p0=d<.1&&De.lighting.headlightMode==="off"&&!Kt.loop&&Ce.book.phase==="run"?p0+i:0,p0>.5&&ts("NO LIGHT",["PRESS Q","LAMPS ON"],.3,!0),so&&Rn.engine==="off"?Hs(ne.cue("ENGINE START   PRESS E"),.3):Ce.book.waiting&&so&&Rn.running&&Hs(ne.cue("HOLD W + SPACE"),.3),sh.update(i,Je,Ce.book,{steering:kn.steerLeft||kn.steerRight||Math.abs(kn.steer??0)>.25,handbrake:kn.handbrake,throttle:kn.throttle,brake:kn.brake}),Ae.hint=touch343?hint343(sh.hint):sh.hint,sh.hint&&Hs(ne.cue(sh.hint),.3),Ce.book.count&&Hs(`START IN ${Math.min(5,Math.ceil(Ce.book.count))}`,.3),c||(Ce.book.phase==="grid"&&ms.clear(),ms.record(i)),c&&(T3+=i)>4.5&&(Ce.book.tutorial?S3():pc("result")),d0=Math.abs(f.roll)>1&&f.speed<1.5?d0+i:0,d0>.8&&ts("ROLLED OVER",["HOLD R"],.3,!0),fo.keep(hn),fo.update(i,hn,De.group)}function hh(){let i=Je.state;To.update(i.x,i.z);let t=((Kt.forestTrail||Kt.dongpingRd||Kt.stage00)?Math.max(fe.sunElevation,24):fe.sunElevation)*Math.PI/180,e=fe.sunAzimuth*Math.PI/180,n=oh*2/c_*8,o=Math.round(i.x/n)*n,s=Math.round(i.z/n)*n;Vn.target.position.set(o,i.y,s),Vn.position.set(o-Math.sin(e)*Math.cos(t)*rh,i.y+Math.sin(t)*rh,s-Math.cos(e)*Math.cos(t)*rh),Vn.updateMatrixWorld(),Vn.target.updateMatrixWorld(),Kt.chase&&hc?.update(ch,to.car,hn.position,Vn.target.position,n_.copy(Vn.position).sub(Vn.target.position).normalize()),window.__mp399&&window.__mp399.updateCar(ch,hn.position,Vn.target.position,n_.copy(Vn.position).sub(Vn.target.position).normalize());let r=`${(Kt.forestTrail||Kt.dongpingRd||Kt.stage00)?Math.max(fe.sunElevation,24):fe.sunElevation},${fe.sunAzimuth}`;if(r!==m0){let l=Vn.position.clone().sub(Vn.target.position).normalize();To.soil.setSun(l.x,l.z,t),To.far.bake(Un,l),Yr.setSun(l),rs.finish.setSun(l,Vn)}_0.position.copy(Vn.position).sub(Vn.target.position).setLength(8e3).add(hn.position),_0.lookAt(hn.position),(lc<1||Kt.chase||i.speed>.01||r!==m0||De.lighting.headlightMode!=="off")&&(Un.shadowMap.needsUpdate=!0),m0=r,v0.update(hn.position,n_.copy(Vn.position).sub(Vn.target.position).normalize(),fe.earth),b3.update(false),fi.update(hn,De.group,$n.mode==="cockpit"||$n.mode==="dash",ch,n_),ch=0;filmFrame347();let a=frame347.x<1||frame347.y<1;mirrors343()&&m_.render(Un,ks,hn,a),De.lighting.fillVolumetricState(h_,De.group,lc,0),f3(h_),M3.update(Un,hn.aspect,a&&fi.on&&(fo.at===0||fo.at===1),fi.sun),Io.hide(fo.at===1),dc.render()}
+function A3(){fe.sunElevation=fi.on?10:ql.sunElevation,fe.sunAzimuth=fi.on?76:ql.sunAzimuth}function R3(i){let t=!!i,e=t===fi.on;fi.set(i),!e&&(A3(),Vn.color.set(t?16773340:16775922),Vn.intensity=t?14:12)}function p4(i){ii.select(i===t_?2:1),y0=!0,R3(i)}function k_(i){x0=before390.film=i,keep390(),i<2?(R3(null),y0=!1,ii.select(i)):p4([r3,i3,t_][i-2])}k_(before390.film);var dh=!1,gs=new Gd;Xr.addEventListener("mousedown",i=>{if(touch343&&i.sourceCapabilities?.firesTouchEvents)return;if(Ae.page!=="road"){Ua();if(Ae.page==="id134"){i.preventDefault();field134.focus()}return}i.button===2&&(dh=!0),i.button===0&&so&&$n.mode==="cockpit"&&gs.press(hn,De.group)});addEventListener("mouseup",i=>{i.button===2&&(dh=!1),i.button===0&&gs.held&&$n.setMouseNormalized(...gs.release())});Xr.addEventListener("contextmenu",i=>i.preventDefault());ne.onTouch=Ua;ne.onKey=i=>{Ua(),Ae.key(i)};ne.onAction=i=>{if(i==="pause"){pc("menu");return}i==="engine"?so&&!Rn.running&&G3():i==="rewind"?Q3():i==="lamps"?q3():i==="view"?M0():i==="wiper"?rs.wiper?.wipe():i==="zoom"?so&&$n.mode==="cockpit"&&gs.press(hn,De.group):gs.held&&$n.setMouseNormalized(...gs.release())};ne.onNews=i=>{Hs({ready:"CONTROLLER READY",silent:"CONTROLLER READY   THIS BROWSER HAS NO VIBRATION",strange:"THIS CONTROLLER IS NOT KNOWN TO THE BROWSER",gone:"CONTROLLER DISCONNECTED"}[i],5),i==="gone"&&so&&pc("menu")};ne.onTried=i=>Hs(i+(/Mac/.test(navigator.userAgent)?"   ON A MAC ONLY BLUETOOTH VIBRATES, NOT THE CABLE":""),12);var kn={throttle:!1,brake:!1,handbrake:!1,steerLeft:!1,steerRight:!1,jets:!1},Io=new Nd({rig:De,steering:fh,cockpit:Ce,car:Je,input:kn,running:()=>Rn.running,seated:()=>$n.mode==="cockpit"});try{Io.on=localStorage.getItem("moon-rally-driver")!=="0"}catch{}fh.hands=Io;Io.ready.catch(i=>console.warn("no driver",i));var ac=(...i)=>i.some(t=>yr.has(t)),d4={...Je.state},d0=0,n_=new G,m4=new G,ch=0,o_=1,lc=0,f_=performance.now(),m0="";function uh(i){lc+=i,ch=i,!blur333&&ne.read(i,Ae.page==="road"?"road":Ae.page==="arcade"?"race":"tube"),Ae.tick(i),fo.restore(hn),Ce.displays.fit=fo.fit,fo.cropped=true,Ae.page==="road"&&fo.at<.12&&(so=!0,xr=!1),fo.at===1&&b3.prepare(i,Un,ks,hn,m_.target);let t=Ae.page==="arcade";if($o?.toy(t&&!arcadeHeld333?Ae.arcade.noise:null,uc?0:fe.volume),t&&!arcadeHeld333?ne.play(i,Ae.arcade.feeling):xr&&ne.still(i),fi.rewind(i,Ii>0),$o&&($o.taping=!xr&&!t&&!Ii&&Ce.book.phase==="run"),xr||t){let k=t&&Ae.arcade.over;$o?.update(i,{car:Je,throttle:!1,running:Rn.running,cranking:!1},k&&!uc?fe.volume:0),Ce.idle(i),ii.update(hn,!1,i,lc,!0),y0&&(Hn.uniforms.optical.value.y=0),window.__mr399SyncRaptorMenu&&window.__mr399SyncRaptorMenu(),fo.update(i,hn,De.group),fo.at===1&&N3(!0);return}if(window.__mr399EngPaused){
+  $o?.update(i,{car:Je,throttle:!1,running:!1,cranking:!1},0);
+  if($n.mode==="cine"){window.__mr399CineCam&&window.__mr399CineCam(0,hn,De.group);}
+  else if($n.mode==="chase"){chaseCam348(0,hn,De.group);}
+  else if($n.mode!=="cockpit"){mounted343(hn,De.group,$n.mode);}
+  else{$n.update(0,hn,De,Object.assign(d4,Je.state,{roll:Ft.clamp(Je.state.roll,-.05,.05)}));hn.position.addScaledVector(m4.set(0,1,0).applyQuaternion(De.group.quaternion),-Ta);hn.fov=fov370();hn.updateProjectionMatrix();}
+  window.__mr399SyncCamAndCockpit&&window.__mr399SyncCamAndCockpit(0,hn,De.group);
+  ii.update(hn,!1,i,lc,$n.mode==="cockpit");
+  window.__mr399PostInertia&&window.__mr399PostInertia(hn,De.group);
+  fo.keep(hn);fo.update(0,hn,De.group);
+  return;
+}
+Vr>0&&(Vr=Math.max(0,Vr-i),i*=Vr>k3?g3:1-(1-g3)*Vr/k3,ch=i);moved360();start370();let e=ac("KeyW","ArrowUp"),n=ac("KeyS","ArrowDown"),o=ac("KeyA","ArrowLeft","KeyD","ArrowRight"),s=ne.used&&so,r=e||s&&ne.gas>0,a=n||s&&ne.stop>0,l=yr.has("Space")||s&&ne.hand;kn.gas=foot370("KeyW")??(e||!s?void 0:ne.gas),kn.stop=foot370("KeyS")??(n||!s?void 0:ne.stop),kn.steer=o?void 0:wheel344.id!==null?-wheel344.x:s?-ne.steer:void 0,ne.looking&&so&&(gs.mouse(ne.lookX,ne.lookY),gs.held||$n.setMouseNormalized(ne.lookX,ne.lookY));let c=Ce.book.phase==="done",u=so&&Rn.running&&!c;kn.running=Rn.running,r?l&&(ah=!0):ah=!1,kn.throttle=u&&r&&(ah||Gi()||Ce.book.phase!=="grid"),kn.brake=so&&(c?Je.state.forwardSpeed>.3:a&&(u||Je.state.forwardSpeed>.3)),kn.handbrake=so&&l,kn.steerLeft=so&&ac("KeyA","ArrowLeft"),kn.steerRight=so&&ac("KeyD","ArrowRight"),kn.jets=so&&(ac("ShiftLeft","ShiftRight")||s&&ne.jets);kn.down012=kn.jets&&light370.pressDown012;if(window.__mr399AutoDrive)window.__mr399AutoDrive(i);let h=Ii>0;h?f4(i):Je.update(i,kn),Kt.chase&&!h&&(to.update(i,Ce.book.phase!=="grid",Je,Ce.book.along-to.done),gk(Je,to.car,i),to.sample333(i,Ce.book.phase!=="grid"));let f=Je.state;if(h||Li.update(Je.contacts),Kt.chase&&!h){let k=to.car.state;Li.update(to.car.contacts,1),To.knock(0,k.x,k.z,k.yaw,k.velX,k.velZ,fe.gravity)}h||To.knock(i,f.x,f.z,f.yaw,f.velX,f.velZ,fe.gravity),Rn.update(i,{speed:f.speed,forwardSpeed:f.forwardSpeed,throttle:kn.throttle,brake:kn.brake,reversing:f.isReversing,wheelSpinSlip:f.wheelSpinSlip,driving:u});let p=Rn.engine==="cranking";if(cc.update(i,Je,Rn.running,p,kn.throttle,kn.gas),h?ne.still(i):so?ne.feel(i,Je,cc,p,kn.throttle?kn.gas??1:0,kn.brake?kn.stop??1:0,kn.handbrake):ne.still(i),h||$o?.update(i,{car:Je,throttle:kn.throttle,running:Rn.running,cranking:p,bend:Ce.book.bendIn(f.speed),rival:Kt.chase?to.done-Ce.book.along:null},uc?0:fe.volume),De.update(i,lc,f,Rn),De.group.updateMatrixWorld(),h?Yr.fade(i,De.group.matrixWorld):Yr.update(i,Kt.chase?[Je,to.car]:[Je],De.group.matrixWorld),Kt.chase&&!h&&rs.wiper?.glass.settle(i,a4()),rs.update(i,Je),Yr.setLamps(rs.beams.glow),Io.prepare(i,h),Io.glow(i),Ce.update(i,{car:Je,box:cc,running:Rn.running,cranking:p,handbrake:kn.handbrake,breath:$o?.breath??i4,back:h,stepDown:Io.stepDown}),Io.body(i),fh.update(i,f.steerAngle),$n.driver=Io.on,$n.focusMirror=dh,$n.mode==="cine"?(window.__mr399CineCam&&window.__mr399CineCam(i,hn,De.group)):$n.mode==="chase"?chaseCam348(i,hn,De.group):$n.mode!=="cockpit"?mounted343(hn,De.group,$n.mode):$n.update(i,hn,De,Object.assign(d4,f,{roll:Ft.clamp(f.roll,-.05,.05)})),$n.mode==="cockpit"&&(hn.position.addScaledVector(m4.set(0,1,0).applyQuaternion(De.group.quaternion),-Ta),hn.fov=fov370(),hn.updateProjectionMatrix()),window.__mr399SyncCamAndCockpit&&window.__mr399SyncCamAndCockpit(i,hn,De.group),ii.update(hn,!1,i,lc,$n.mode==="cockpit"),$n.mode==="cockpit"&&d_.update(i,hn,Je,De.group.quaternion,gs.held),window.__mr399PostInertia&&window.__mr399PostInertia(hn,De.group),gs.update(i,hn,De.group,$n.mode==="cockpit"),y0&&(Hn.uniforms.optical.value.y=0),h){fo.keep(hn),fo.update(i,hn,De.group);return}Math.max(Math.abs(f.x),Math.abs(f.z))>Ma-12?ts("EDGE OF THE MAP",["HOLD R"],.3,!0):Ce.book.lost&&ts(Kt.chase||Kt.into?"OFF THE ROAD":"OFF THE STAGE",["HOLD R"],.3,!0);let d=To.soil.shadeAt(f.x,f.z);auto370(i,f,d);Ce.repeater.sway(i,Je.felt.y-fe.gravity,d),o_+=((Je.airTime>.4?1:d)-o_)*Math.min(1,i*9),fi.adapt(i,o_),To.lamps.value=De.lighting.headlightMode==="off"?0:1,p0=d<.1&&De.lighting.headlightMode==="off"&&!Kt.loop&&Ce.book.phase==="run"?p0+i:0,p0>.5&&ts("NO LIGHT",["PRESS Q","LAMPS ON"],.3,!0),so&&Rn.engine==="off"?Hs(ne.cue("ENGINE START   PRESS E"),.3):Ce.book.waiting&&so&&Rn.running&&Hs(ne.cue("HOLD W + SPACE"),.3),sh.update(i,Je,Ce.book,{steering:kn.steerLeft||kn.steerRight||Math.abs(kn.steer??0)>.25,handbrake:kn.handbrake,throttle:kn.throttle,brake:kn.brake}),Ae.hint=touch343?hint343(sh.hint):sh.hint,sh.hint&&Hs(ne.cue(sh.hint),.3),Ce.book.count&&Hs(`START IN ${Math.min(5,Math.ceil(Ce.book.count))}`,.3),c||(Ce.book.phase==="grid"&&ms.clear(),ms.record(i)),c&&(T3+=i)>4.5&&(Ce.book.tutorial?S3():pc("result")),d0=Math.abs(f.roll)>1&&f.speed<1.5?d0+i:0,d0>.8&&ts("ROLLED OVER",["HOLD R"],.3,!0),fo.keep(hn),fo.update(i,hn,De.group)}function hh(){let i=Je.state;To.update(i.x,i.z);let sunEl399=(!window.__mr399SunOverride&&(Kt.forestTrail||Kt.dongpingRd||Kt.stage00))?Math.max(fe.sunElevation,24):fe.sunElevation,t=sunEl399*Math.PI/180,e=fe.sunAzimuth*Math.PI/180,n=oh*2/c_*8,o=Math.round(i.x/n)*n,s=Math.round(i.z/n)*n;Vn.target.position.set(o,i.y,s),Vn.position.set(o-Math.sin(e)*Math.cos(t)*rh,i.y+Math.sin(t)*rh,s-Math.cos(e)*Math.cos(t)*rh),Vn.updateMatrixWorld(),Vn.target.updateMatrixWorld(),Kt.chase&&hc?.update(ch,to.car,hn.position,Vn.target.position,n_.copy(Vn.position).sub(Vn.target.position).normalize()),window.__mp399&&window.__mp399.updateCar(ch,hn.position,Vn.target.position,n_.copy(Vn.position).sub(Vn.target.position).normalize());let r=`${sunEl399},${fe.sunAzimuth}`;if(r!==m0){let l=Vn.position.clone().sub(Vn.target.position).normalize();To.soil.setSun(l.x,l.z,t),To.far.bake(Un,l),Yr.setSun(l),rs.finish.setSun(l,Vn)}_0.position.copy(Vn.position).sub(Vn.target.position).setLength(8e3).add(hn.position),_0.lookAt(hn.position),(lc<1||Kt.chase||i.speed>.01||r!==m0||De.lighting.headlightMode!=="off")&&(Un.shadowMap.needsUpdate=!0),m0=r,v0.update(hn.position,n_.copy(Vn.position).sub(Vn.target.position).normalize(),fe.earth),b3.update(false),fi.update(hn,De.group,$n.mode==="cockpit"||$n.mode==="dash",ch,n_),ch=0;filmFrame347();let a=frame347.x<1||frame347.y<1;mirrors343()&&m_.render(Un,ks,hn,a),De.lighting.fillVolumetricState(h_,De.group,lc,0),f3(h_),window.__mr399ApplyEngVisuals&&window.__mr399ApplyEngVisuals(),M3.update(Un,hn.aspect,a&&fi.on&&(fo.at===0||fo.at===1),fi.sun),Io.hide(fo.at===1),dc.render()}
 // Use the existing display loop's timestamp. Physics substeps do not count as frames.
 const fps342={
  node:document.getElementById('fps'),on:false,since:-1,frames:0,last:-1,
@@ -8912,11 +9378,11 @@ function optic011(element,mode,animate=false){
    '<path class="tally" d="M6 29h6m3 0h6m3 0h6"/>'+
    '<path class="position" d="M6 29h6"/></svg>'
  }
- const k=Math.max(0,['cockpit','dash','nose','chase'].indexOf(mode))
+ const k=Math.max(0,['cockpit','dash','nose','chase','cine'].indexOf(mode))
  element.dataset.optic=mode
- element.querySelector('.position').setAttribute('transform','translate('+(9*k)+' 0)')
+ element.querySelector('.position').setAttribute('transform','translate('+(6*k)+' 0)')
  const label=['Switch camera','切换镜头','視点切替'][lang134]
- const names=[['Cockpit','座舱','コックピット'],['Dash','仪表台','ダッシュボード'],['Front','车头','フロント'],['Chase','第三人称','チェイス']]
+ const names=[['Cockpit','座舱','コックピット'],['Dash','仪表台','ダッシュボード'],['Front','车头','フロント'],['Chase','第三人称','チェイス'],['Cinematic','电影镜头','シネマティック']]
  element.setAttribute('aria-label',label+' · '+names[k][lang134])
  if(!animate||!element.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return
  element.animate([{opacity:1,filter:'brightness(1.6)'},{opacity:1,filter:'brightness(1.06)',offset:.6},{filter:'brightness(1)'}],{duration:340})
