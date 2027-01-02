@@ -1,4 +1,4 @@
-const SHELL_CACHE = "moonrally-shell-v1.5.10";
+const SHELL_CACHE = "moonrally-shell-v1.5.11";
 const ASSET_CACHE = "moonrally-assets-v1";
 const CORE_SHELL = [
   "./",
