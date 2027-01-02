@@ -1,4 +1,5 @@
-const CACHE_NAME = "moonrally-v1.5.8-mp158";
+const SHELL_CACHE = "moonrally-shell-v1.5.9";
+const ASSET_CACHE = "moonrally-assets-v1";
 const CORE_SHELL = [
   "./",
   "./index.html",
@@ -8,7 +9,7 @@ const CORE_SHELL = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_SHELL)).catch(() => {})
+    caches.open(SHELL_CACHE).then((cache) => cache.addAll(CORE_SHELL)).catch(() => {})
   );
   self.skipWaiting();
 });
@@ -16,11 +17,19 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(
+        keys
+          .filter((k) => k !== SHELL_CACHE && k !== ASSET_CACHE)
+          .map((k) => caches.delete(k))
+      )
     )
   );
   self.clients.claim();
 });
+
+function isImmutableAsset(pathname) {
+  return /\.(bin|wasm|svg|png|jpg|jpeg|webp|woff2?|webmanifest)$/i.test(pathname);
+}
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
@@ -29,17 +38,36 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/mp-signal")) return;
 
-  // Cache-first with background refresh for static assets & HTML shell
-  event.respondWith(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      const cached = await cache.match(req);
-      const networkFetch = fetch(req).then((res) => {
+  // Permanent immutable asset cache: pure cache-first, NEVER background re-fetch, survives version bumps!
+  if (isImmutableAsset(url.pathname)) {
+    event.respondWith(
+      caches.open(ASSET_CACHE).then(async (cache) => {
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        const res = await fetch(req);
         if (res && res.ok && res.status === 200) {
           cache.put(req, res.clone()).catch(() => {});
         }
         return res;
-      }).catch(() => cached);
-      return cached || networkFetch;
+      })
+    );
+    return;
+  }
+
+  // Shell (index.html, game.js): network-first so new versions take effect immediately, fallback to cache offline
+  event.respondWith(
+    caches.open(SHELL_CACHE).then(async (cache) => {
+      try {
+        const res = await fetch(req);
+        if (res && res.ok && res.status === 200) {
+          cache.put(req, res.clone()).catch(() => {});
+        }
+        return res;
+      } catch {
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        throw new Error("offline");
+      }
     })
   );
 });
