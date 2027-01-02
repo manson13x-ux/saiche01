@@ -24,7 +24,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Moon Rally">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="game-version" content="1.39.2">
+    <meta name="game-version" content="v1.5.5">
     <meta name="author" content="Komew">
   <style>:root{color-scheme:dark;--bg-glass: rgba(8, 10, 14, .72);--border-glass: rgba(180, 210, 240, .16);--text-main: #e6edf5;--text-dim: #8a99ad;--cold-accent: #a8d8ff;--red-accent: #ff2b2b}*{box-sizing:border-box;user-select:none}html,body,#app{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000;font-family:-apple-system,BlinkMacSystemFont,SF Pro Display,Segoe UI,Roboto,PingFang SC,Microsoft YaHei,sans-serif;color:var(--text-main)}#game-canvas{display:block;width:100%;height:100%}.hidden{display:none!important}.overlay{position:fixed;inset:0;z-index:30;display:flex;align-items:center;background:linear-gradient(90deg,#05090dee,rgba(4,8,11,.66) 29%,transparent 66%),linear-gradient(0deg,#04050799,transparent 30%);overflow:auto}.start-card{margin:auto 7.6vw;padding:28px 0;color:#ebe8df}.eyebrow{font:11px monospace;letter-spacing:.22em;color:#b5c0c6;display:flex;align-items:center;gap:13px}.eyebrow:before{content:"";width:25px;height:2px;background:#bf3029}.start-card h1{font:950 clamp(44px,min(8.25vw,14vh),130px)/.88 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.055em;margin:24px 0 16px;transform:scaleX(.78);transform-origin:left}.start-card em{color:#c6372c;font-style:normal}.subtitle{font:14px Georgia,serif;letter-spacing:.28em;color:#bcc3c7;margin:1.5em 0 3em}.primary-btn,summary{cursor:pointer;letter-spacing:.14em;font-size:14px;color:#c2c6c8}.primary-btn{background:#e1ded5;color:#151518;border:0;padding:12px 18px;text-align:left;font-weight:700}.primary-btn small{margin-left:32px;font:11px monospace;color:#5d5a56}.primary-btn:hover{background:#fff}summary{font-size:12px;margin-top:20px}.key-grid{display:grid;gap:8px;font:12px sans-serif;padding:15px 0;color:#ccd2d6}.key-grid b{display:inline-block;font-family:monospace;width:85px;color:#e4b998}details[open]{background:#080c10ea;padding:1px 15px;margin-top:12px}.start-card:has(details[open]) h1,.start-card:has(details[open]) .subtitle{display:none}.start-card:has(details[open]) .primary-btn{margin-top:14px}.top-controls{position:fixed;top:16px;right:16px;z-index:20;display:flex;gap:8px}.glass-btn{padding:8px 12px;border-radius:8px;border:1px solid var(--border-glass);background:var(--bg-glass);backdrop-filter:blur(10px);color:var(--text-main);font-size:12px;cursor:pointer;transition:border-color .15s ease,background .15s ease}.glass-btn:hover{border-color:#ff505080;background:#12161ce0}.hud-pill{position:fixed;left:16px;bottom:16px;z-index:20;display:flex;flex-direction:column;gap:7px;padding:11px 14px;border-radius:12px;background:var(--bg-glass);border:1px solid var(--border-glass);backdrop-filter:blur(10px);pointer-events:none}.hud-pill>.hud-speed,.hud-pill>.hud-indicators{display:flex;align-items:baseline;gap:8px}.hud-speed{display:flex;align-items:baseline;gap:5px}#hud-speed-val{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;color:#f4f8ff}.hud-speed small{font-size:10px;color:var(--text-dim);letter-spacing:1px}.hud-divider{height:1px;background:#ffffff14}.hud-indicators{display:flex;flex-wrap:wrap;gap:6px}.ind{padding:2px 7px;border-radius:5px;font-size:11px;font-weight:600;background:#ffffff0f;color:var(--text-dim);border:1px solid transparent}.ind.active-cold{color:var(--cold-accent);border-color:#a8d8ff59;background:#6eafff1f}.ind.active-red{color:#ff6969;border-color:#ff2b2b8c;background:#ff141433}.ind.active-amber{color:#ffb85c;border-color:#ffa8388c;background:#ff91182e}.hud-hints{font-size:11px;color:#7c8ca0}.atmo-panel{position:fixed;top:56px;right:16px;z-index:25;width:288px;max-height:calc(100vh - 76px);overflow-y:auto;padding:14px;border-radius:12px;background:#090b10d6;border:1px solid var(--border-glass);backdrop-filter:blur(12px);box-shadow:0 18px 48px #000000a6}.panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:13px;font-weight:600}.mini-btn{padding:3px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.18);background:#ffffff0f;color:#cbd5e1;font-size:11px;cursor:pointer}.mini-btn:hover{border-color:#ff505080;color:#fff}.slider-list{display:flex;flex-direction:column;gap:11px}.slider-row{display:flex;flex-direction:column;gap:4px}.slider-meta{display:flex;justify-content:space-between;font-size:11.5px;color:#c5d1df}.slider-val{font-variant-numeric:tabular-nums;color:var(--cold-accent)}.slider-row input[type=range]{width:100%;accent-color:#d92626;cursor:pointer}.preset-row{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;margin-bottom:10px;border-radius:8px;background:#ffffff0a;border:1px solid rgba(255,255,255,.08);font-size:12px;color:#cbd5e1}#fps{position:fixed;top:max(12px,var(--st));right:max(16px,var(--sr));z-index:10;color:#f3f3ed;text-shadow:0 1px 3px #000,0 0 5px #000;font:600 13px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;pointer-events:none;user-select:none}#fps[hidden]{display:none}body:not(.show-hud) :is(.hud-pill,.top-controls){display:none}.overlay{background:linear-gradient(90deg,#000d,transparent 60%);align-items:center}.start-card{margin-left:6vw}.start-card h1{font-family:Impact,Helvetica Neue,sans-serif;font-size:clamp(44px,min(7vw,13vh),120px);letter-spacing:-.025em}.start-card em{color:#a51210}.primary-btn{background:none;color:#ebdcc3;padding:10px 0}.primary-btn:hover,.primary-btn:focus-visible{background:none;color:#fff;text-shadow:0 0 14px #fc8}.primary-btn small{color:#a79381}#game-canvas{cursor:none}body.show-hud #game-canvas{cursor:default}#action{position:fixed;bottom:6%;left:50%;transform:translate(-50%);color:#cdc6b4;letter-spacing:.12em;font:13px PingFang SC,sans-serif;text-shadow:0 1px 4px black,0 0 8px black;pointer-events:none;white-space:nowrap}.show-hud #action{bottom:auto;top:5%}.lab{display:grid;gap:9px;padding-bottom:15px;margin-bottom:14px;border-bottom:1px solid #ffffff24;font-size:12px}.lab nav{display:flex;gap:4px}.lab nav button{flex:1;padding:6px 0}.lab [aria-pressed=true]{background:#952524;border-color:#e15a4e;color:#fff}.lab input[type=checkbox]{accent-color:#ce3836;width:auto}.labhelp{color:#c5cbd3;font-size:12px;line-height:1.8;margin:12px 0;letter-spacing:.04em}#atmosphere-panel:not(.optical) .lab,#atmosphere-panel.optical>:not(.lab){display:none}#atmosphere-panel.optical .lab{margin:0;padding:0;border:0}html,body{background:#000}#test{position:fixed;left:50%;bottom:6px;transform:translate(-50%);z-index:9;margin:0;padding:4px 10px;width:max-content;box-sizing:border-box;max-width:98vw;white-space:pre-wrap;text-align:center;font:600 12px/1.45 ui-monospace,Menlo,monospace;color:#d8d2c4;background:#000000b8;pointer-events:none}#test:empty{display:none}
 
@@ -120,6 +120,7 @@ body.touch343 #fps{top:10px;right:50%;transform:translateX(50%);text-shadow:none
 #touch343 .drive [data-code=Space]{grid-row:2;grid-column:1}
 #touch343 .drive [data-code=ShiftLeft]{grid-row:1;grid-column:3/5;flex-direction:row;gap:7px;border-bottom:none}
 #touch343 .drive [data-code=KeyS]{grid-row:2;grid-column:3;border-right:none}
+#touch343:not([data-touch-style="plate"]) button,#touch343:not([data-touch-style="plate"]) #steer344{background:rgba(8,14,22,0.74)!important;border-color:rgba(195,232,255,0.48)!important;color:#eef6ff!important;text-shadow:0 1px 3px rgba(0,0,0,0.92)!important}
 #touch343 .drive [data-code=KeyW]{grid-row:2;grid-column:4}
 #touch343 .drive [data-code=Launch]{display:none;grid-row:1;grid-column:4;border-bottom:0;border-left:0}
 #touch343 .drive.grid345 [data-code=Launch]{display:flex;gap:2px}
@@ -242,46 +243,408 @@ body #hand360{background:#070c14}
       <span id="fps" hidden aria-hidden="true"></span>
     </div>
     <style>
-#init348{position:fixed;inset:0;z-index:2147483600;display:grid;place-content:center;justify-items:center;padding:18px;text-align:center;color:#c9d6d3;background:radial-gradient(120% 90% at 50% 40%,#0b1112 0,#05080a 60%,#030506 100%);line-height:1.5;touch-action:manipulation;font-family:Futura,Jost,"Century Gothic","PingFang SC","Hiragino Sans","Microsoft YaHei",system-ui,sans-serif}
+#init348{position:fixed;inset:0;z-index:2147483600;overflow:hidden;color:#45d3ba;background:#000;touch-action:manipulation;font-family:Futura,Jost,"Century Gothic","PingFang SC","Hiragino Sans","Microsoft YaHei",system-ui,sans-serif}
 #init348[hidden],#init348 [hidden]{display:none!important}
-.brand360{height:30px;width:auto;fill:#f3e9d3;margin-bottom:34px}
-.link360{width:324px;max-width:84vw}
-.link360 p{display:flex;justify-content:space-between;margin:0 0 9px;font-size:11px;letter-spacing:.16em;color:#35c9b8}
-.link360 em{font-style:normal;color:#f3e9d3;font-variant-numeric:tabular-nums}
-.bar360,.bar360 i{height:12px;background:repeating-linear-gradient(100deg,rgba(28,92,86,.42) 0 9px,transparent 9px 12px)}
-.bar360 i{display:block;width:0;background-image:repeating-linear-gradient(100deg,#7ff0de 0 9px,transparent 9px 12px);filter:drop-shadow(0 0 5px rgba(79,227,207,.55))}
-.bar360{position:relative;overflow:hidden}
-/* Runs on the graphics thread, so it also moves while the car is being put together. */
-.bar360:after{content:"";position:absolute;inset:0 auto 0 0;width:40px;background:linear-gradient(90deg,transparent,rgba(5,8,10,.62),transparent);animation:scan360 1.7s linear infinite}
-@keyframes scan360{from{transform:translateX(-40px)}to{transform:translateX(330px)}}
-#init348 small{display:block;max-width:27em;margin-top:22px;color:#9fb1ae;font-size:14px}
-#init348 button{margin-top:20px;border:1px solid #35c9b8;background:#07100f;color:#7ff0de;min-width:132px;padding:0 18px;min-height:46px;font:inherit;font-size:14px;letter-spacing:.08em}
-#init348[data-state=error] .link360{display:none}
-#init348 strong{display:none;font-size:12px;font-weight:600;letter-spacing:.14em;color:#ffa63e}
-#init348[data-state=error] strong{display:block}
-#init348 .version360,#hand360 .version360{text-align:center;color:#c2dcff;font:500 12px/16px "SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
-#init348 .version360{margin-top:14px}
-#hand360 .version360{position:absolute;z-index:3;margin:0}
-#hand360 .version360[hidden]{display:none}
+#init348 canvas{position:absolute;left:0;top:0;display:block}
+#init348 .glass450{width:100%;height:100%}
+#init348.real450 .field440,#init348.real450 .grain440,#init348.real450 canvas:not(.glass450){display:none}
+#init348:not(.flat450):not(.real450) .field440,#init348:not(.flat450):not(.real450) .grain440{visibility:hidden}
+/* An upright phone goes straight into the handheld: until that stands there is only its dark ground. */
+#init348.hold440{background:linear-gradient(180deg,#0a0b0c,#101112 46%,#08090a)}
+#init348.hold440>*{visibility:hidden}
+.field440{position:absolute;overflow:hidden;background:/*GROUND*/#0d0f12}
+.grain440{position:absolute;overflow:hidden;clip-path:ellipse(59.6% 79.5% at 50% 50%);pointer-events:none}
+.grain440 i{position:absolute;inset:-160px;animation:noise440 .6s steps(1) infinite}
+.grain440 b{position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(transparent,rgba(190,220,225,.05),transparent);animation:band440 5.2s linear infinite}
+/* Both run on the graphics thread, so they also move while the car is being put together. */
+@keyframes noise440{0%{transform:translate(0,0)}17%{transform:translate(61px,-83px)}34%{transform:translate(-97px,37px)}50%{transform:translate(29px,113px)}67%{transform:translate(-43px,-121px)}84%{transform:translate(109px,71px)}}
+@keyframes band440{from{transform:translateY(-100%)}to{transform:translateY(560%)}}
+@media(prefers-reduced-motion:reduce){.grain440 i,.grain440 b{animation:none}}
+/* Read aloud here, drawn on the glass. */
+#init348 strong,#init348 small,#init348 button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#init348 button{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px solid #45d3ba;border-radius:0;background:rgba(7,22,22,.9);color:#45d3ba;min-width:132px;padding:0 18px;height:46px;font:600 16px/1 "Avenir Next","Helvetica Neue","PingFang SC","Hiragino Sans",sans-serif;letter-spacing:.08em;cursor:pointer}
+#init348 button:is(:hover,:focus-visible){background:#45d3ba;color:#06100f;outline:0}
+#init348 noscript{position:absolute;left:8%;top:46%;color:#f6a93f}
 </style>
 <div id="init348" data-state="wait" role="status" aria-live="polite">
-<svg class="brand360" viewBox="-2 -104 449 110" role="img" aria-label="LUNEX"><path transform="translate(0)" d="M5 1Q4 1 3 0Q3 -1 3 -2Q3 -3 3 -3Q4 -4 5 -5Q9 -6 11 -8Q13 -10 13 -15V-85Q13 -88 12 -90Q12 -92 10 -93Q8 -94 5 -95Q2 -96 2 -98Q2 -100 3 -100Q4 -101 5 -101Q8 -101 11 -101Q14 -100 17 -100Q20 -100 22 -100Q25 -100 28 -100Q31 -100 35 -100Q38 -101 41 -101Q42 -101 43 -100Q43 -100 43 -98Q43 -97 42 -96Q42 -96 40 -95Q35 -94 34 -92Q32 -90 32 -85V-16Q32 -12 33 -10Q35 -8 39 -8H51Q54 -8 56 -9Q58 -10 60 -12Q62 -14 64 -18Q65 -21 66 -24Q68 -27 68 -28Q69 -29 70 -29Q71 -29 71 -28Q71 -27 71 -26Q71 -26 71 -25Q71 -24 71 -23Q70 -18 69 -15Q69 -12 68 -9Q68 -6 67 -2Q67 -1 67 0Q66 1 65 1Q63 1 58 1Q53 0 47 0Q41 0 34 0Q28 0 23 0Q20 0 17 0Q13 0 10 1Q7 1 5 1Z"/><path transform="translate(76)" d="M46 2Q34 2 27 -3Q19 -8 15 -17Q11 -27 11 -39V-83Q11 -87 9 -91Q8 -94 5 -95Q1 -96 1 -98Q1 -100 2 -100Q3 -101 5 -101Q8 -101 13 -100Q17 -100 21 -100Q24 -100 29 -100Q34 -101 37 -101Q39 -101 40 -100Q40 -100 40 -98Q40 -97 39 -96Q37 -95 35 -94Q33 -93 32 -90Q30 -87 30 -82V-42Q30 -31 33 -24Q36 -18 40 -14Q45 -11 50 -11Q61 -11 67 -20Q72 -28 72 -45Q72 -49 72 -54Q72 -59 72 -64Q72 -70 72 -74Q72 -81 71 -85Q71 -89 69 -91Q68 -93 66 -95Q64 -96 63 -96Q61 -97 61 -98Q61 -100 62 -100Q63 -100 64 -100Q69 -100 71 -100Q73 -100 76 -100Q79 -100 80 -100Q82 -100 83 -101Q85 -101 87 -101Q89 -101 90 -100Q91 -100 91 -98Q91 -96 87 -95Q83 -94 82 -91Q80 -87 80 -82Q79 -70 79 -60Q79 -50 79 -40Q79 -28 75 -18Q70 -9 63 -3Q55 2 46 2Z"/><path transform="translate(172)" d="M84 3Q82 3 79 1Q75 -2 71 -8Q68 -12 65 -16Q62 -21 58 -25Q55 -30 51 -35Q47 -40 44 -45Q40 -50 37 -54Q33 -59 30 -64Q27 -68 24 -72Q24 -73 23 -73Q22 -74 22 -74Q22 -74 21 -73Q21 -72 21 -71Q21 -64 21 -54Q21 -45 22 -35Q22 -25 22 -17Q22 -12 24 -9Q27 -6 32 -5Q33 -5 34 -4Q35 -3 35 -2Q35 -1 34 0Q33 0 32 0Q29 0 26 0Q24 0 23 0Q21 0 18 0Q16 0 13 0Q11 0 9 0Q7 0 7 0Q6 0 5 0Q4 -1 4 -2Q4 -3 5 -4Q6 -4 7 -5Q10 -6 12 -10Q13 -13 13 -18Q14 -23 14 -33Q15 -42 15 -54Q16 -66 16 -78Q16 -86 13 -90Q9 -93 5 -95Q4 -96 2 -97Q1 -97 1 -99Q1 -100 2 -101Q3 -101 4 -101Q7 -101 9 -101Q12 -101 15 -101Q18 -101 22 -101Q25 -100 28 -100Q29 -100 30 -100Q30 -100 31 -99Q34 -95 37 -90Q40 -86 43 -81Q47 -76 50 -71Q54 -66 57 -61Q61 -56 64 -51Q68 -47 71 -42Q74 -38 77 -34Q77 -33 78 -33Q78 -32 79 -32Q80 -32 80 -34Q80 -39 80 -45Q80 -52 80 -59Q80 -66 80 -73Q80 -80 80 -85Q79 -90 77 -92Q75 -94 70 -95Q69 -95 68 -96Q67 -97 67 -98Q67 -99 68 -100Q69 -100 70 -100Q73 -100 75 -100Q77 -100 79 -100Q80 -100 82 -100Q85 -100 86 -100Q88 -100 90 -101Q92 -101 95 -101Q97 -101 98 -100Q98 -100 98 -98Q98 -96 95 -95Q91 -94 89 -92Q87 -90 87 -86Q87 -80 87 -74Q87 -68 87 -61Q86 -54 86 -48Q86 -41 86 -35Q86 -29 86 -24Q86 -21 86 -17Q87 -12 87 -9Q87 -5 87 -4Q87 0 86 1Q85 3 84 3Z"/><path transform="translate(276)" d="M5 1Q4 1 3 0Q2 -1 2 -2Q2 -4 5 -5Q9 -6 11 -8Q13 -10 13 -15V-85Q13 -90 11 -92Q10 -94 5 -95Q4 -96 3 -97Q2 -97 2 -98Q2 -99 3 -100Q4 -101 5 -101Q8 -101 11 -101Q15 -100 18 -100Q21 -100 24 -100Q30 -100 37 -100Q45 -100 50 -100Q54 -100 57 -101Q59 -102 60 -102Q61 -102 62 -101Q63 -100 63 -99Q63 -93 64 -88Q65 -83 65 -79Q65 -77 64 -76Q64 -76 63 -76Q63 -76 62 -76Q61 -77 61 -78Q60 -82 59 -85Q58 -88 56 -89Q55 -91 53 -92Q51 -94 48 -94H38Q36 -94 34 -92Q32 -90 32 -87V-58Q32 -56 33 -55Q33 -54 35 -54H46Q49 -54 50 -57Q52 -60 53 -64Q54 -67 55 -67Q56 -67 56 -66Q57 -65 57 -63Q57 -61 56 -59Q56 -57 56 -55Q56 -53 56 -51Q56 -49 56 -47Q56 -45 56 -42Q56 -40 57 -38Q57 -36 56 -35Q56 -34 55 -34Q53 -34 53 -38Q51 -43 50 -45Q49 -48 46 -48H35Q33 -48 33 -47Q32 -46 32 -44V-15Q32 -10 33 -8Q35 -7 38 -7H49Q52 -7 54 -7Q56 -8 58 -10Q60 -12 62 -15Q64 -19 65 -22Q66 -23 66 -24Q67 -24 68 -24Q68 -24 68 -23Q69 -22 69 -21Q69 -19 68 -15Q68 -12 67 -9Q66 -5 65 -1Q65 0 64 0Q63 1 62 1Q61 1 56 1Q52 0 46 0Q40 0 34 0Q27 0 22 0Q20 0 17 0Q14 0 11 1Q8 1 5 1Z"/><path transform="translate(351)" d="M3 1Q2 1 0 1Q-1 0 -1 -1Q-1 -3 0 -3Q1 -4 3 -5Q5 -5 8 -7Q10 -9 13 -12Q15 -15 18 -19L33 -43Q34 -46 35 -48Q35 -51 33 -54L15 -85Q14 -87 12 -89Q11 -91 9 -93Q8 -94 5 -95Q4 -96 3 -96Q2 -97 2 -98Q2 -100 3 -100Q4 -101 5 -101Q10 -101 16 -100Q22 -100 28 -100Q32 -100 36 -100Q40 -101 44 -101Q45 -101 46 -100Q47 -100 47 -98Q47 -97 46 -96Q45 -96 44 -95Q40 -94 38 -93Q36 -92 36 -89Q36 -87 38 -84L50 -64Q51 -62 52 -62Q53 -61 54 -63L64 -81Q66 -84 67 -86Q67 -88 67 -89Q67 -91 66 -93Q65 -94 62 -95Q61 -96 59 -96Q58 -97 58 -98Q58 -100 59 -100Q60 -100 62 -100Q64 -100 66 -100Q68 -100 69 -100Q71 -100 73 -100Q77 -100 80 -101Q82 -101 86 -101Q87 -101 88 -101Q90 -100 90 -99Q90 -97 89 -97Q87 -96 86 -96Q83 -94 80 -92Q77 -89 75 -85L58 -59Q57 -57 56 -55Q56 -54 58 -51L78 -15Q80 -11 83 -9Q85 -6 87 -5Q89 -5 90 -4Q92 -3 92 -1Q92 0 91 0Q90 1 88 1Q84 1 80 1Q76 0 72 0Q68 0 64 0Q61 0 57 0Q53 0 50 0Q49 0 48 0Q46 -1 46 -2Q46 -3 48 -4Q49 -5 50 -5Q52 -6 55 -7Q57 -9 57 -11Q57 -12 57 -13Q56 -14 56 -15L42 -39Q41 -41 40 -42Q39 -42 37 -39L25 -18Q24 -15 24 -13Q23 -11 23 -10Q24 -8 25 -7Q26 -5 29 -5Q30 -5 32 -4Q33 -3 33 -2Q33 0 32 0Q31 0 29 0Q26 0 22 0Q19 0 17 0Q13 0 10 1Q7 1 3 1Z"/></svg>
-<div class="link360"><p><span>VEHICLE LINK</span><em>0 %</em></p><div class="bar360"><i></i></div><div class="version360">v1.4.3 (2027-01-02)</div></div>
+<div class="field440"></div><canvas aria-hidden="true"></canvas><div class="grain440" aria-hidden="true"><i></i><b></b></div>
 <strong></strong><small hidden></small><button type="button" hidden>RETRY</button>
 <noscript>Enable JavaScript to start Moon Rally.</noscript>
 </div>
 <script>
+// 1.44. The page of the self test, once for the loading page and once for the screen in the car, so that the one goes over into
+// the other. page440 says what stands where in the 256 x 200 units of that screen. Who draws decides with which letters.
+var ROWS440=[['MAIN BUS',''],['NAVIGATION','RN-2'],['INERTIAL UNIT','AC-4'],['WHEEL SENSORS',''],['JET CONTROL','JP-7'],['SUIT TELEMETRY','BM-3']]
+function page440(pen,s){
+ var C=pen.ink,k,y,x,n,r
+ pen.text('LUNEX',16,35,20,C.warm,'left','serif',3);pen.text('VC-82',240,34,12,C.amber,'right','plain',10)
+ pen.rect(16,42,224,1.8,C.blue);pen.rect(16,45,224,1.8,C.teal)
+ pen.text('VEHICLE COMPUTER',16,59,6.4,C.teal,'left','plain',20);pen.text('SYSTEM REV.  4.12',240,59,6.4,C.teal,'right','plain',20)
+ if(s.panel){pen.panel(s.panel);if(!s.link)return}
+ else{
+  for(k=0;k<6;k++){
+   if(!(r=s.rows[k]).on)break
+   y=82+k*13.6
+   pen.text(ROWS440[k][0],16,y,7.2,C.pale,'left','plain',0)
+   if(ROWS440[k][1])pen.text(ROWS440[k][1],100,y,7.2,C.dim,'left','plain',0)
+   x=16+(ROWS440[k][1]?116:pen.wide(ROWS440[k][0],7.2)+8);n=Math.floor((216-x)/5)
+   for(var i=0;i<n*r.dots;i++)pen.rect(x+i*5,y-1.4,1.4,1.4,C.dot)
+   if(r.ok)pen.text('OK',240,y,7.2,C.teal,'right','plain',0)
+  }
+  if(s.rows[2].on)pen.text('HEADPHONES RECOMMENDED',128,162,6.7,C.amber,'center','plain',8)
+ }
+ if(s.done){pen.rect(16,170,224,16,C.fill);pen.text(s.done,128,181.6,8,C.dark,'center','plain',24);return}
+ if(!s.link)return
+ var lit=Math.floor(s.part*36+1e-6),w=(224-35*1.1)/36
+ for(k=0;k<36;k++)pen.rect(16+k*(w+1.1),173,w,7,k<lit?C.cell:C.empty)
+ pen.text('VEHICLE LINK',16,191,6.4,C.teal,'left','plain',20);pen.text(Math.floor(s.part*100+1e-6)+' %',240,191,6.4,C.pale,'right','plain',10)
+}
+function glass450(sheet){
+ var li=4,e=256,n0=200,o=li,s=true,N9="rgb(163,163,163)",t={running:false}
+ function n(w,h){return sheet(w,h).getContext('2d',{alpha:false})}
+ var l=n(e*li,n0*li),c=n(e*li,n0*li),u=n(e*li,n0*li),h=n(e,n0),f=n(e/4,n0/4),me={jolt:0,live:true,awake:0,clock:0,screen:c,tubeTexture:{}}
+ ;(function(){let r=n(li,li*2);for(let a=0;a<li*2;a++)for(let l=0;l<li;l++){let c=a%4===3?.74:1,u=[0,1,2].map(h=>Math.round(255*c*(l===h?1:l===3?.5:.62)));r.fillStyle=`rgb(${u.join()})`,r.fillRect(l,a,1,1)}this.grid=this.screen.createPattern(r.canvas,"repeat")}).call(me)
+ return {plain:l,canvas:c.canvas,draw:function(clock,fit,page){
+  me.clock=clock
+  l.setTransform(o,0,0,o,0,0);l.globalAlpha=1;l.fillStyle="#05070b";l.fillRect(0,0,e,n0);l.save();l.translate(e/2,n0/2);l.scale(fit,fit);l.translate(-e/2,-n0/2);page();l.restore()
+  ;(function(n){if(l.globalAlpha=1,l.fillStyle="rgba(170,215,255,.035)",l.fillRect(0,this.clock*46%(n+40)-40,e,40),this.jolt>.12)for(let g=0;g<7;g++)l.fillStyle=`rgba(235,240,255,${.5*this.jolt})`,l.fillRect(0,Math.random()*n,e,1+Math.random()*4);let d=t.running&&!this.live?this.awake:this.clock;if(d<1){l.fillStyle="#000";let g=Math.min(1,d*3)*n/2;l.fillRect(0,0,e,n/2-g-1),l.fillRect(0,n/2+g+1,e,n),l.fillStyle=`rgba(225,235,255,${.2*Math.max(0,1-d*1.2)})`,l.fillRect(0,n/2-g,e,g*2+2)}let k=e*o,m=n*o;if(f.imageSmoothingEnabled=!0,h.imageSmoothingEnabled=!0,h.drawImage(l.canvas,0,0,e,n),f.drawImage(h.canvas,0,0,e/4,n/4),s){c.globalCompositeOperation="source-over",c.fillStyle="#000",c.fillRect(0,0,k,m),c.globalCompositeOperation="lighter";for(let[g,y]of[["#f00",-1.5],["#0f0",0],["#00f",1.7]])u.globalCompositeOperation="source-over",u.drawImage(l.canvas,0,0),u.globalCompositeOperation="multiply",u.fillStyle=g,u.fillRect(0,0,k,m),c.drawImage(u.canvas,y,0);c.globalCompositeOperation="multiply",c.fillStyle=this.grid,c.fillRect(0,0,k,m)}else c.globalCompositeOperation="source-over",c.drawImage(l.canvas,0,0),c.globalCompositeOperation="multiply",c.fillStyle=N9,c.fillRect(0,0,k,m);c.globalCompositeOperation="lighter",c.imageSmoothingEnabled=!0,c.globalAlpha=.42,c.drawImage(f.canvas,0,0,k,m),c.globalAlpha=1,c.globalCompositeOperation="source-over"}).call(me,n0)
+ }}
+}
+function dirt450(sheet){function jb(){return sheet(512,512).getContext("2d")}function Bb(i){return()=>(i=Math.imul(1664525,i)+1013904223>>>0)/4294967296}function Hb(){let i=jb(),t=Bb(710);i.fillStyle="black",i.fillRect(0,0,512,512),i.globalCompositeOperation="lighter";function e(n,o,s=1){i.save(),i.translate(512*t(),512*t()),i.rotate(6*t()),i.scale(s,1);let r=i.createRadialGradient(0,0,0,0,0,n);for(let[a,l]of[[0,1],[.56,.48],[.72,.59],[1,0]])r.addColorStop(a,"rgba(255,255,255,"+o*l+")");i.fillStyle=r,i.fillRect(-n,-n,n*2,n*2),i.restore()}for(let n=0;n<21;n++)e(18+40*t(),.035+.09*t(),.27+.38*t());for(let n=0;n<135;n++)e(2+12*t()**2,.06+.26*t());for(let n=0;n<2e3;n++)e(.55+1.7*t(),.08+.45*t());return i.canvas}return Hb()}
+function film450(n){var ug=()=>({vignetteRadius:1.35,transitionWidth:.03,blackLift:.115,vignetteFalloff:1.05,vignetteLagStrength:1,vignetteShakeScale:.15,vignetteBlueFringe:.12,vignetteRoundness:1,fringeRadius:.98,fringeFalloff:1.7,fringeColor:"#5876da"});var Sx=()=>({useEdge:!0,useBleed:!0,edgeSoftness:.42,bleed:.18});var ig=()=>({cookie:!0,inertia:!0,dirt:!0,veil:!0,slow:!0,outer:31,inner:23.5,range:13,power:12,delay:.08,spring:12,tint:"#fffae3",dirtIntensity:1.3,bloomThreshold:.65,glare:.18,bright:.5,dark:1.45});var Vx=i=>({...ug(),sensor:Sx(),saturation:i===2?.18:.07,red:i===2?.9:0,blue:i===2?.35:0,grain:1,lens:1,inertia:1,blur:1,hand:1,adaptation:1,interference:1});var t_={colour:1,paint:1,warm:0,saturation:.72,lift:0,grain:1,lens:1,soft:1,bleed:1},i3={colour:.1,paint:.5,warm:.7,saturation:1,lift:.05,grain:1.7,lens:1.2,soft:1.4,bleed:1.6},r3={colour:1,paint:1,warm:0,saturation:.72,lift:.018,grain:1.7,lens:1.2,soft:1.4,bleed:1.6};
+ var f=n<2?null:[r3,i3,t_][n-2],eo=f?(f===t_?2:1):n,M=Vx(eo),p=ig(),x=M.sensor,tint=[1,3,5].map(function(k){var c=parseInt(M.fringeColor.substr(k,2),16)/255;return c<.04045?c*.0773993808:Math.pow(c*.9478672986+.0521327014,2.4)})
+ return {on:eo!==0,threshold:eo?p.bloomThreshold:1.08,lensMix:eo?[p.dirtIntensity,p.glare]:[0,0],vignette:eo?.085:.36,bright:p.bright,dark:p.dark,shine:f?1.12:64,grade:f?[f.colour,f.warm]:null,uniforms:{
+  filterMix:[(x.useEdge?x.edgeSoftness:0)*(f?f.soft:1),(x.useBleed?x.bleed:0)*(f?f.bleed:1)],optical:[M.transitionWidth,f?f.lift:M.blackLift],barrel:[M.vignetteRadius,M.vignetteFalloff,M.vignetteRoundness],
+  rim:[M.fringeRadius,M.fringeFalloff,M.vignetteBlueFringe],tint:tint,saturation:f?f.saturation:M.saturation,keep:[M.red,M.blue],grain:M.grain*.68*(f?f.grain:1),lens:M.lens*(f?f.lens:1),adaptation:M.adaptation,interference:M.interference}}
+}
+var DATA450={shaders:{"bright":"float luminance( const in vec3 rgb ) {\n\treturn dot( vec3( 0.2126, 0.7152, 0.0722 ), rgb );\n}\n\n\n\t\tuniform sampler2D tDiffuse;\n\t\tuniform vec3 defaultColor;\n\t\tuniform float defaultOpacity;\n\t\tuniform float luminosityThreshold;\n\t\tuniform float smoothWidth;\n\n\t\tvarying vec2 vUv;\n\n\t\tvoid main() {\n\n\t\t\tvec4 texel = texture2D( tDiffuse, vUv );\n\n\t\t\tfloat v = luminance( texel.xyz );\n\n\t\t\tvec4 outputColor = vec4( defaultColor.rgb, defaultOpacity );\n\n\t\t\tfloat alpha = smoothstep( luminosityThreshold, luminosityThreshold + smoothWidth, v );\n\n\t\t\tgl_FragColor = mix( outputColor, texel, alpha );\n\n\t\t}","blur":"\n\t\t\t\tvarying vec2 vUv;\n\t\t\t\tuniform sampler2D colorTexture;\n\t\t\t\tuniform vec2 invSize;\n\t\t\t\tuniform vec2 direction;\n\t\t\t\tuniform float gaussianCoefficients[KERNEL_RADIUS];\n\n\t\t\t\tvoid main() {\n\t\t\t\t\tfloat weightSum = gaussianCoefficients[0];\n\t\t\t\t\tvec3 diffuseSum = texture2D( colorTexture, vUv ).rgb * weightSum;\n\t\t\t\t\tfor( int i = 1; i < KERNEL_RADIUS; i ++ ) {\n\t\t\t\t\t\tfloat x = float(i);\n\t\t\t\t\t\tfloat w = gaussianCoefficients[i];\n\t\t\t\t\t\tvec2 uvOffset = direction * invSize * x;\n\t\t\t\t\t\tvec3 sample1 = texture2D( colorTexture, vUv + uvOffset ).rgb;\n\t\t\t\t\t\tvec3 sample2 = texture2D( colorTexture, vUv - uvOffset ).rgb;\n\t\t\t\t\t\tdiffuseSum += (sample1 + sample2) * w;\n\t\t\t\t\t\tweightSum += 2.0 * w;\n\t\t\t\t\t}\n\t\t\t\t\tgl_FragColor = vec4(diffuseSum/weightSum, 1.0);\n\t\t\t\t}","composite":"uniform sampler2D filmDirt; uniform vec2 lensMix;\nvarying vec2 vUv;\n\t\t\t\tuniform sampler2D blurTexture1;\n\t\t\t\tuniform sampler2D blurTexture2;\n\t\t\t\tuniform sampler2D blurTexture3;\n\t\t\t\tuniform sampler2D blurTexture4;\n\t\t\t\tuniform sampler2D blurTexture5;\n\t\t\t\tuniform float bloomStrength;\n\t\t\t\tuniform float bloomRadius;\n\t\t\t\tuniform float bloomFactors[NUM_MIPS];\n\t\t\t\tuniform vec3 bloomTintColors[NUM_MIPS];\n\n\t\t\t\tfloat lerpBloomFactor(const in float factor) {\n\t\t\t\t\tfloat mirrorFactor = 1.2 - factor;\n\t\t\t\t\treturn mix(factor, mirrorFactor, bloomRadius);\n\t\t\t\t}\n\n\t\t\t\tvoid main() { vec4 wide=texture2D(blurTexture5,vUv);\n\t\t\t\t\tgl_FragColor = bloomStrength * ( lerpBloomFactor(bloomFactors[0]) * vec4(bloomTintColors[0], 1.0) * texture2D(blurTexture1, vUv) +\n\t\t\t\t\t\tlerpBloomFactor(bloomFactors[1]) * vec4(bloomTintColors[1], 1.0) * texture2D(blurTexture2, vUv) +\n\t\t\t\t\t\tlerpBloomFactor(bloomFactors[2]) * vec4(bloomTintColors[2], 1.0) * texture2D(blurTexture3, vUv) +\n\t\t\t\t\t\tlerpBloomFactor(bloomFactors[3]) * vec4(bloomTintColors[3], 1.0) * texture2D(blurTexture4, vUv) +\n\t\t\t\t\t\tlerpBloomFactor(bloomFactors[4]) * vec4(bloomTintColors[4], 1.0) * wide );\n    if(lensMix.x+ lensMix.y>0.){\n      vec3 light=max(gl_FragColor.rgb,vec3(0.));\n      float peak=max(light.r,max(light.g,light.b));\n      float gate=smoothstep(.002,.032,peak);\n      vec3 haze=wide.rgb*bloomStrength;\n      float lum=dot(haze,vec3(.26,.65,.09));\n      gl_FragColor.rgb+=gate*((light+2.*haze)*texture2D(filmDirt,vUv).r*lensMix.x+\n        mix(haze,vec3(lum),.38)*lensMix.y*2.);\n    }\n\t\t\t\t}","copy":"\n\n\t\tuniform float opacity;\n\n\t\tuniform sampler2D tDiffuse;\n\n\t\tvarying vec2 vUv;\n\n\t\tvoid main() {\n\n\t\t\tvec4 texel = texture2D( tDiffuse, vUv );\n\t\t\tgl_FragColor = opacity * texel;\n\n\n\t\t}","look":"\n    uniform sampler2D tDiffuse;\n    uniform float uVignette;\n\n    varying vec2 vUv;\n\n    void main() {\n      vec2 uv = vUv;\n      vec3 col = texture2D(tDiffuse, uv).rgb;\n\n      // Subtle cool-shadow / crimson-preserving filmic grade (zero grain, zero noise)\n      float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));\n      col = mix(col, col * vec3(0.96, 1.01, 1.05), (1.0 - smoothstep(0.0, 0.35, luma)) * 0.24);\n\n      // Gentle edge vignette\n      vec2 d = uv - 0.5;\n      float vig = 1.0 - dot(d, d) * uVignette * 1.5;\n      col *= clamp(vig, 0.28, 1.0);\n\n      gl_FragColor = vec4(col, 1.0);\n    }\n  ","output":"\n\n\t\tprecision highp float;\n\n\t\tuniform sampler2D tDiffuse;\n\n\t\t#ifndef saturate\n#define saturate( a ) clamp( a, 0.0, 1.0 )\n#endif\nuniform float toneMappingExposure;\nvec3 LinearToneMapping( vec3 color ) {\n\treturn saturate( toneMappingExposure * color );\n}\nvec3 ReinhardToneMapping( vec3 color ) {\n\tcolor *= toneMappingExposure;\n\treturn saturate( color / ( vec3( 1.0 ) + color ) );\n}\nvec3 CineonToneMapping( vec3 color ) {\n\tcolor *= toneMappingExposure;\n\tcolor = max( vec3( 0.0 ), color - 0.004 );\n\treturn pow( ( color * ( 6.2 * color + 0.5 ) ) / ( color * ( 6.2 * color + 1.7 ) + 0.06 ), vec3( 2.2 ) );\n}\nvec3 RRTAndODTFit( vec3 v ) {\n\tvec3 a = v * ( v + 0.0245786 ) - 0.000090537;\n\tvec3 b = v * ( 0.983729 * v + 0.4329510 ) + 0.238081;\n\treturn a / b;\n}\nvec3 ACESFilmicToneMapping( vec3 color ) {\n\tconst mat3 ACESInputMat = mat3(\n\t\tvec3( 0.59719, 0.07600, 0.02840 ),\t\tvec3( 0.35458, 0.90834, 0.13383 ),\n\t\tvec3( 0.04823, 0.01566, 0.83777 )\n\t);\n\tconst mat3 ACESOutputMat = mat3(\n\t\tvec3(  1.60475, -0.10208, -0.00327 ),\t\tvec3( -0.53108,  1.10813, -0.07276 ),\n\t\tvec3( -0.07367, -0.00605,  1.07602 )\n\t);\n\tcolor *= toneMappingExposure / 0.6;\n\tcolor = ACESInputMat * color;\n\tcolor = RRTAndODTFit( color );\n\tcolor = ACESOutputMat * color;\n\treturn saturate( color );\n}\nconst mat3 LINEAR_REC2020_TO_LINEAR_SRGB = mat3(\n\tvec3( 1.6605, - 0.1246, - 0.0182 ),\n\tvec3( - 0.5876, 1.1329, - 0.1006 ),\n\tvec3( - 0.0728, - 0.0083, 1.1187 )\n);\nconst mat3 LINEAR_SRGB_TO_LINEAR_REC2020 = mat3(\n\tvec3( 0.6274, 0.0691, 0.0164 ),\n\tvec3( 0.3293, 0.9195, 0.0880 ),\n\tvec3( 0.0433, 0.0113, 0.8956 )\n);\nvec3 agxDefaultContrastApprox( vec3 x ) {\n\tvec3 x2 = x * x;\n\tvec3 x4 = x2 * x2;\n\treturn + 15.5 * x4 * x2\n\t\t- 40.14 * x4 * x\n\t\t+ 31.96 * x4\n\t\t- 6.868 * x2 * x\n\t\t+ 0.4298 * x2\n\t\t+ 0.1191 * x\n\t\t- 0.00232;\n}\nvec3 AgXToneMapping( vec3 color ) {\n\tconst mat3 AgXInsetMatrix = mat3(\n\t\tvec3( 0.856627153315983, 0.137318972929847, 0.11189821299995 ),\n\t\tvec3( 0.0951212405381588, 0.761241990602591, 0.0767994186031903 ),\n\t\tvec3( 0.0482516061458583, 0.101439036467562, 0.811302368396859 )\n\t);\n\tconst mat3 AgXOutsetMatrix = mat3(\n\t\tvec3( 1.1271005818144368, - 0.1413297634984383, - 0.14132976349843826 ),\n\t\tvec3( - 0.11060664309660323, 1.157823702216272, - 0.11060664309660294 ),\n\t\tvec3( - 0.016493938717834573, - 0.016493938717834257, 1.2519364065950405 )\n\t);\n\tconst float AgxMinEv = - 12.47393;\tconst float AgxMaxEv = 4.026069;\n\tcolor *= toneMappingExposure;\n\tcolor = LINEAR_SRGB_TO_LINEAR_REC2020 * color;\n\tcolor = AgXInsetMatrix * color;\n\tcolor = max( color, 1e-10 );\tcolor = log2( color );\n\tcolor = ( color - AgxMinEv ) / ( AgxMaxEv - AgxMinEv );\n\tcolor = clamp( color, 0.0, 1.0 );\n\tcolor = agxDefaultContrastApprox( color );\n\tcolor = AgXOutsetMatrix * color;\n\tcolor = pow( max( vec3( 0.0 ), color ), vec3( 2.2 ) );\n\tcolor = LINEAR_REC2020_TO_LINEAR_SRGB * color;\n\tcolor = clamp( color, 0.0, 1.0 );\n\treturn color;\n}\nvec3 NeutralToneMapping( vec3 color ) {\n\tconst float StartCompression = 0.8 - 0.04;\n\tconst float Desaturation = 0.15;\n\tcolor *= toneMappingExposure;\n\tfloat x = min( color.r, min( color.g, color.b ) );\n\tfloat offset = x < 0.08 ? x - 6.25 * x * x : 0.04;\n\tcolor -= offset;\n\tfloat peak = max( color.r, max( color.g, color.b ) );\n\tif ( peak < StartCompression ) return color;\n\tfloat d = 1. - StartCompression;\n\tfloat newPeak = 1. - d * d / ( peak + d - StartCompression );\n\tcolor *= newPeak / peak;\n\tfloat g = 1. - 1. / ( Desaturation * ( peak - newPeak ) + 1. );\n\treturn mix( color, vec3( newPeak ), g );\n}\nvec3 CustomToneMapping( vec3 color ) { return color; }\n\t\tvec4 sRGBTransferOETF( in vec4 value ) {\n\treturn vec4( mix( pow( value.rgb, vec3( 0.41666 ) ) * 1.055 - vec3( 0.055 ), value.rgb * 12.92, vec3( lessThanEqual( value.rgb, vec3( 0.0031308 ) ) ) ), value.a );\n}\n\n\t\tvarying vec2 vUv;\n\n\t\tvoid main() {\n\n\t\t\tgl_FragColor = texture2D( tDiffuse, vUv );\n\n\t\t\t// tone mapping\n\n\t\t\t#ifdef LINEAR_TONE_MAPPING\n\n\t\t\t\tgl_FragColor.rgb = LinearToneMapping( gl_FragColor.rgb );\n\n\t\t\t#elif defined( REINHARD_TONE_MAPPING )\n\n\t\t\t\tgl_FragColor.rgb = ReinhardToneMapping( gl_FragColor.rgb );\n\n\t\t\t#elif defined( CINEON_TONE_MAPPING )\n\n\t\t\t\tgl_FragColor.rgb = CineonToneMapping( gl_FragColor.rgb );\n\n\t\t\t#elif defined( ACES_FILMIC_TONE_MAPPING )\n\n\t\t\t\tgl_FragColor.rgb = ACESFilmicToneMapping( gl_FragColor.rgb );\n\n\t\t\t#elif defined( AGX_TONE_MAPPING )\n\n\t\t\t\tgl_FragColor.rgb = AgXToneMapping( gl_FragColor.rgb );\n\n\t\t\t#elif defined( NEUTRAL_TONE_MAPPING )\n\n\t\t\t\tgl_FragColor.rgb = NeutralToneMapping( gl_FragColor.rgb );\n\n\t\t\t#elif defined( CUSTOM_TONE_MAPPING )\n\n\t\t\t\tgl_FragColor.rgb = CustomToneMapping( gl_FragColor.rgb );\n\n\t\t\t#endif\n\n\t\t\t// color space\n\n\t\t\t#ifdef SRGB_TRANSFER\n\n\t\t\t\tgl_FragColor = sRGBTransferOETF( gl_FragColor );\n\n\t\t\t#endif\n\n\t\t}","fxaa":"\n\n\t\t// FXAA algorithm from NVIDIA, C# implementation by Jasper Flick, GLSL port by Dave Hoskins\n\t\t// http://developer.download.nvidia.com/assets/gamedev/files/sdk/11/FXAA_WhitePaper.pdf\n\t\t// https://catlikecoding.com/unity/tutorials/advanced-rendering/fxaa/\n\n\t\tuniform sampler2D tDiffuse;\n\t\tuniform vec2 resolution;\n\t\tvarying vec2 vUv;\n\n\t\t#define EDGE_STEP_COUNT 6\n\t\t#define EDGE_GUESS 8.0\n\t\t#define EDGE_STEPS 1.0, 1.5, 2.0, 2.0, 2.0, 4.0\n\t\tconst float edgeSteps[EDGE_STEP_COUNT] = float[EDGE_STEP_COUNT]( EDGE_STEPS );\n\n\t\tfloat _ContrastThreshold = 0.0312;\n\t\tfloat _RelativeThreshold = 0.063;\n\t\tfloat _SubpixelBlending = 1.0;\n\n\t\tvec4 Sample( sampler2D  tex2D, vec2 uv ) {\n\n\t\t\treturn texture( tex2D, uv );\n\n\t\t}\n\n\t\tfloat SampleLuminance( sampler2D tex2D, vec2 uv ) {\n\n\t\t\treturn dot( Sample( tex2D, uv ).rgb, vec3( 0.3, 0.59, 0.11 ) );\n\n\t\t}\n\n\t\tfloat SampleLuminance( sampler2D tex2D, vec2 texSize, vec2 uv, float uOffset, float vOffset ) {\n\n\t\t\tuv += texSize * vec2(uOffset, vOffset);\n\t\t\treturn SampleLuminance(tex2D, uv);\n\n\t\t}\n\n\t\tstruct LuminanceData {\n\n\t\t\tfloat m, n, e, s, w;\n\t\t\tfloat ne, nw, se, sw;\n\t\t\tfloat highest, lowest, contrast;\n\n\t\t};\n\n\t\tLuminanceData SampleLuminanceNeighborhood( sampler2D tex2D, vec2 texSize, vec2 uv ) {\n\n\t\t\tLuminanceData l;\n\t\t\tl.m = SampleLuminance( tex2D, uv );\n\t\t\tl.n = SampleLuminance( tex2D, texSize, uv,  0.0,  1.0 );\n\t\t\tl.e = SampleLuminance( tex2D, texSize, uv,  1.0,  0.0 );\n\t\t\tl.s = SampleLuminance( tex2D, texSize, uv,  0.0, -1.0 );\n\t\t\tl.w = SampleLuminance( tex2D, texSize, uv, -1.0,  0.0 );\n\n\t\t\tl.ne = SampleLuminance( tex2D, texSize, uv,  1.0,  1.0 );\n\t\t\tl.nw = SampleLuminance( tex2D, texSize, uv, -1.0,  1.0 );\n\t\t\tl.se = SampleLuminance( tex2D, texSize, uv,  1.0, -1.0 );\n\t\t\tl.sw = SampleLuminance( tex2D, texSize, uv, -1.0, -1.0 );\n\n\t\t\tl.highest = max( max( max( max( l.n, l.e ), l.s ), l.w ), l.m );\n\t\t\tl.lowest = min( min( min( min( l.n, l.e ), l.s ), l.w ), l.m );\n\t\t\tl.contrast = l.highest - l.lowest;\n\t\t\treturn l;\n\n\t\t}\n\n\t\tbool ShouldSkipPixel( LuminanceData l ) {\n\n\t\t\tfloat threshold = max( _ContrastThreshold, _RelativeThreshold * l.highest );\n\t\t\treturn l.contrast < threshold;\n\n\t\t}\n\n\t\tfloat DeterminePixelBlendFactor( LuminanceData l ) {\n\n\t\t\tfloat f = 2.0 * ( l.n + l.e + l.s + l.w );\n\t\t\tf += l.ne + l.nw + l.se + l.sw;\n\t\t\tf *= 1.0 / 12.0;\n\t\t\tf = abs( f - l.m );\n\t\t\tf = clamp( f / l.contrast, 0.0, 1.0 );\n\n\t\t\tfloat blendFactor = smoothstep( 0.0, 1.0, f );\n\t\t\treturn blendFactor * blendFactor * _SubpixelBlending;\n\n\t\t}\n\n\t\tstruct EdgeData {\n\n\t\t\tbool isHorizontal;\n\t\t\tfloat pixelStep;\n\t\t\tfloat oppositeLuminance, gradient;\n\n\t\t};\n\n\t\tEdgeData DetermineEdge( vec2 texSize, LuminanceData l ) {\n\n\t\t\tEdgeData e;\n\t\t\tfloat horizontal =\n\t\t\t\tabs( l.n + l.s - 2.0 * l.m ) * 2.0 +\n\t\t\t\tabs( l.ne + l.se - 2.0 * l.e ) +\n\t\t\t\tabs( l.nw + l.sw - 2.0 * l.w );\n\t\t\tfloat vertical =\n\t\t\t\tabs( l.e + l.w - 2.0 * l.m ) * 2.0 +\n\t\t\t\tabs( l.ne + l.nw - 2.0 * l.n ) +\n\t\t\t\tabs( l.se + l.sw - 2.0 * l.s );\n\t\t\te.isHorizontal = horizontal >= vertical;\n\n\t\t\tfloat pLuminance = e.isHorizontal ? l.n : l.e;\n\t\t\tfloat nLuminance = e.isHorizontal ? l.s : l.w;\n\t\t\tfloat pGradient = abs( pLuminance - l.m );\n\t\t\tfloat nGradient = abs( nLuminance - l.m );\n\n\t\t\te.pixelStep = e.isHorizontal ? texSize.y : texSize.x;\n\t\t\t\n\t\t\tif (pGradient < nGradient) {\n\n\t\t\t\te.pixelStep = -e.pixelStep;\n\t\t\t\te.oppositeLuminance = nLuminance;\n\t\t\t\te.gradient = nGradient;\n\n\t\t\t} else {\n\n\t\t\t\te.oppositeLuminance = pLuminance;\n\t\t\t\te.gradient = pGradient;\n\n\t\t\t}\n\n\t\t\treturn e;\n\n\t\t}\n\n\t\tfloat DetermineEdgeBlendFactor( sampler2D  tex2D, vec2 texSize, LuminanceData l, EdgeData e, vec2 uv ) {\n\n\t\t\tvec2 uvEdge = uv;\n\t\t\tvec2 edgeStep;\n\t\t\tif (e.isHorizontal) {\n\n\t\t\t\tuvEdge.y += e.pixelStep * 0.5;\n\t\t\t\tedgeStep = vec2( texSize.x, 0.0 );\n\n\t\t\t} else {\n\n\t\t\t\tuvEdge.x += e.pixelStep * 0.5;\n\t\t\t\tedgeStep = vec2( 0.0, texSize.y );\n\n\t\t\t}\n\n\t\t\tfloat edgeLuminance = ( l.m + e.oppositeLuminance ) * 0.5;\n\t\t\tfloat gradientThreshold = e.gradient * 0.25;\n\n\t\t\tvec2 puv = uvEdge + edgeStep * edgeSteps[0];\n\t\t\tfloat pLuminanceDelta = SampleLuminance( tex2D, puv ) - edgeLuminance;\n\t\t\tbool pAtEnd = abs( pLuminanceDelta ) >= gradientThreshold;\n\n\t\t\tfor ( int i = 1; i < EDGE_STEP_COUNT && !pAtEnd; i++ ) {\n\n\t\t\t\tpuv += edgeStep * edgeSteps[i];\n\t\t\t\tpLuminanceDelta = SampleLuminance( tex2D, puv ) - edgeLuminance;\n\t\t\t\tpAtEnd = abs( pLuminanceDelta ) >= gradientThreshold;\n\n\t\t\t}\n\n\t\t\tif ( !pAtEnd ) {\n\n\t\t\t\tpuv += edgeStep * EDGE_GUESS;\n\n\t\t\t}\n\n\t\t\tvec2 nuv = uvEdge - edgeStep * edgeSteps[0];\n\t\t\tfloat nLuminanceDelta = SampleLuminance( tex2D, nuv ) - edgeLuminance;\n\t\t\tbool nAtEnd = abs( nLuminanceDelta ) >= gradientThreshold;\n\n\t\t\tfor ( int i = 1; i < EDGE_STEP_COUNT && !nAtEnd; i++ ) {\n\n\t\t\t\tnuv -= edgeStep * edgeSteps[i];\n\t\t\t\tnLuminanceDelta = SampleLuminance( tex2D, nuv ) - edgeLuminance;\n\t\t\t\tnAtEnd = abs( nLuminanceDelta ) >= gradientThreshold;\n\n\t\t\t}\n\n\t\t\tif ( !nAtEnd ) {\n\n\t\t\t\tnuv -= edgeStep * EDGE_GUESS;\n\n\t\t\t}\n\n\t\t\tfloat pDistance, nDistance;\n\t\t\tif ( e.isHorizontal ) {\n\n\t\t\t\tpDistance = puv.x - uv.x;\n\t\t\t\tnDistance = uv.x - nuv.x;\n\n\t\t\t} else {\n\t\t\t\t\n\t\t\t\tpDistance = puv.y - uv.y;\n\t\t\t\tnDistance = uv.y - nuv.y;\n\n\t\t\t}\n\n\t\t\tfloat shortestDistance;\n\t\t\tbool deltaSign;\n\t\t\tif ( pDistance <= nDistance ) {\n\n\t\t\t\tshortestDistance = pDistance;\n\t\t\t\tdeltaSign = pLuminanceDelta >= 0.0;\n\n\t\t\t} else {\n\n\t\t\t\tshortestDistance = nDistance;\n\t\t\t\tdeltaSign = nLuminanceDelta >= 0.0;\n\n\t\t\t}\n\n\t\t\tif ( deltaSign == ( l.m - edgeLuminance >= 0.0 ) ) {\n\n\t\t\t\treturn 0.0;\n\n\t\t\t}\n\n\t\t\treturn 0.5 - shortestDistance / ( pDistance + nDistance );\n\n\t\t}\n\n\t\tvec4 ApplyFXAA( sampler2D  tex2D, vec2 texSize, vec2 uv ) {\n\n\t\t\tLuminanceData luminance = SampleLuminanceNeighborhood( tex2D, texSize, uv );\n\t\t\tif ( ShouldSkipPixel( luminance ) ) {\n\n\t\t\t\treturn Sample( tex2D, uv );\n\n\t\t\t}\n\n\t\t\tfloat pixelBlend = DeterminePixelBlendFactor( luminance );\n\t\t\tEdgeData edge = DetermineEdge( texSize, luminance );\n\t\t\tfloat edgeBlend = DetermineEdgeBlendFactor( tex2D, texSize, luminance, edge, uv );\n\t\t\tfloat finalBlend = max( pixelBlend, edgeBlend );\n\n\t\t\tif (edge.isHorizontal) {\n\n\t\t\t\tuv.y += edge.pixelStep * finalBlend;\n\n\t\t\t} else {\n\n\t\t\t\tuv.x += edge.pixelStep * finalBlend;\n\n\t\t\t}\n\n\t\t\treturn Sample( tex2D, uv );\n\n\t\t}\n\n\t\tvoid main() {\n\n\t\t\tgl_FragColor = ApplyFXAA( tDiffuse, resolution.xy, vUv );\n\t\t\t\n\t\t}","grade":"varying vec2 v;uniform sampler2D tDiffuse,mask;uniform float colour,warm,paint;\n    void main(){\n      vec3 c=texture2D(tDiffuse,v).rgb;\n      float y=dot(c,vec3(.26,.65,.09));\n      // The displays are the only strong colours in the picture. Reds are left out, so nothing but a lit lamp is red.\n      float top=max(c.r,max(c.g,c.b)),low=min(c.r,min(c.g,c.b));\n      float lamp=smoothstep(.38,.62,(top-low)/max(top,.001))*smoothstep(.05,.16,top);\n      lamp*=c.r>c.g?smoothstep(.26,.36,c.g/max(c.r,.001)):smoothstep(.0,.12,c.g-c.r);\n      // Film curve: deep toe, shoulder that burns out early.\n      vec3 s=c*1.16;s=s*s*(3.-2.*min(s,1.))*.55+s*.45;c=mix(c,min(s,vec3(1.3)),.85);\n      float dark=1.-smoothstep(0.,.26,y),bright=smoothstep(.38,.95,y);\n      c*=mix(vec3(1.),vec3(.8,.98,1.3),dark*.75);\n      c*=mix(vec3(1.),vec3(1.045,1.,.88),bright);\n      c+=vec3(.007,.02,.056)*(1.-smoothstep(0.,.3,y));\n      float grey=dot(c,vec3(.26,.65,.09));\n      vec3 plate=grey*mix(vec3(.965,.995,1.05),vec3(1.035,1.,.93),warm*smoothstep(.2,.8,grey));\n      c=mix(plate,c,max(max(colour,lamp*.86),paint*texture2D(mask,v).r));\n      gl_FragColor=vec4(clamp(c,0.,1.),1.);\n    }","meter":"varying vec2 v;uniform sampler2D source,prev;uniform float dt;uniform vec2 rates;\n   void main(){\n    float l=0.;\n    for(int i=0;i<9;i++)for(int j=0;j<7;j++){\n      vec2 pt=.12+.76*(vec2(float(i),float(j))+.5)/vec2(9.,7.);\n      l+=dot(texture2D(source,pt).rgb,vec3(.26,.65,.09))/63.;\n    }\n    float a=texture2D(prev,v).r;\n    float b=clamp(1.17-l*.81,.76,1.14);\n    float m=a<.1?b:mix(a,b,1.-exp(-dt*(b<a?rates.x:rates.y)));\n    gl_FragColor=vec4(m,0.,0.,1.);\n   }","film":"\nvarying vec2 v;\nuniform sampler2D tDiffuse, meter;\nuniform vec2 filterMix, pixel;\nconst vec3 weights=vec3(.26,.65,.09);\nuniform vec2 frame347; uniform float edges347;\nuniform float time, aspect, saturation, grain, lens, interference, adaptation;\nuniform vec2 sweep, keep, uVignetteOffset;\nuniform vec3 barrel,rim,tint;\nuniform bool legacyMask;\nuniform vec2 optical;\nfloat hash(vec2 p){\n vec3 q=fract(vec3(p.xyx)*.1031);\n q+=dot(q,q.yzx+33.33);\n return fract((q.x+q.y)*q.z);\n}\nvoid main(){\n vec2 d=v*2.-1.;\n vec2 frame=frame347;\n vec2 edge=abs(d/frame);\n if(max(edge.x,edge.y)>1. || length(max(edge-.955,0.))>.046){gl_FragColor=vec4(0.,0.,0.,1.);return;}\n float r=dot(d/frame,d/frame)*.5;\n vec2 uv=.5+.5*d*(1.-lens*.145*(1.-r));\n float outside347=max(0.,edge.x-.43);\n uv.x-=d.x*edges347*outside347*outside347*(1.-edge.x)*4.;\n float line=fract(time*.153);\n float strip=1.-smoothstep(0.,.023,abs(v.y-line));\n float seed=floor(time*24.);\n uv.x+=interference*strip*smoothstep(.45,.87,sin(time*1.85))*(hash(vec2(floor(v.y*700.),seed))-.5)*.011;\n vec2 ca=d*r*.0017*lens;\n vec3 c=texture2D(tDiffuse,uv).rgb;\n c.r=texture2D(tDiffuse,uv+ca).r;\n c.b=texture2D(tDiffuse,uv-ca).b;\n if(dot(sweep,sweep)>.00000015){\n   vec3 sum=c;\n   for(int i=1;i<=3;i++){\n     vec2 s=sweep*(float(i)/3.)*(.72+.48*r);\n     sum+=texture2D(tDiffuse,uv+s).rgb+texture2D(tDiffuse,uv-s).rgb;\n   }\n   c=sum/7.;\n }\n // Constrain blur to the outer field. Horizontal neighbours also supply chroma.\n float soft=filterMix.x*smoothstep(.16,.68,r);\n if(soft+filterMix.y>0.){\n   vec2 dx=vec2(pixel.x*(1.3+soft),0.);\n   vec3 pair=(texture2D(tDiffuse,uv+dx).rgb+texture2D(tDiffuse,uv-dx).rgb)*.5;\n   if(soft>0.){\n     vec2 dy=vec2(0.,pixel.y*(1.3+soft));\n     vec3 vert=(texture2D(tDiffuse,uv+dy).rgb+texture2D(tDiffuse,uv-dy).rgb)*.5;\n     c=mix(c,(vert+pair)*.5,soft);\n   }\n   // Transfer only the colour difference. Keep luminous red cores intact.\n   vec3 delta=pair-c;\n   float core=smoothstep(.05,.28,max(c.r,c.b)-min(c.g,min(c.r,c.b)));\n   c=max(vec3(0.),c+(delta-dot(delta,weights))*filterMix.y*(1.-.82*core));\n }\n float y=dot(c,weights);\n // Recover chroma before grain. Require a clear hue, so amber lamps and pale snow stay muted.\n float red=c.r-max(c.g,c.b);\n float blue=c.b-max(c.r,c.g);\n float warmth=max(c.g-c.b,0.)/max(c.r-c.b,.001);\n float crimson=smoothstep(.022,.15,red)*smoothstep(.13,.55,red/max(c.r,.001))\n              *(1.-smoothstep(.02,.24,warmth));\n float beacon=smoothstep(.055,.24,blue)*smoothstep(.20,.55,blue/max(c.b,.001));\n vec2 extra=max(keep-vec2(saturation),vec2(0.));\n float sat=saturation+dot(extra,vec2(crimson,beacon));\n c=mix(c,y*vec3(.972,.997,1.035),1.-sat);\n c*=1.+adaptation*(texture2D(meter,vec2(.5)).r-1.);\n float shadow=1.-smoothstep(.03,.7,y);\n vec2 p=gl_FragCoord.xy+seed*vec2(7.3,11.8);\n float n=hash(p)+hash(p+24.)-1.+.38*(hash(floor(p*.48))-.5);\n c+=shadow*optical.y*vec3(.95,1.,1.08);\n c+=n*grain*(.3+.7*shadow)*.128;\n // Distance in active-frame coordinates. The fixed matte is early-rejected above.\n vec2 q=d/frame-2.*uVignetteOffset;\n float ratio=aspect*frame.x/frame.y;\n vec2 axes=mix(vec2(1.),vec2(ratio,1.)*sqrt(2./(1.+ratio*ratio)),barrel.z);\n float dist=length(q*axes)/barrel.x;\n // Only the outer few percent of the image circle intersect the lens housing.\n float occlusion=pow(smoothstep(1.-optical.x,1.,dist),barrel.y);\n float fringe=pow(1.-smoothstep(.0,legacyMask?.095:.014,abs(dist-rim.x)),rim.y)*rim.z;\n c=mix(c,tint,fringe)*(1.-occlusion);\n gl_FragColor=vec4(clamp(c,0.,1.),1.);\n}"},warp:[[-0.02171,-0.00143,0.00229,7e-05,-4e-05,0,0.84663,5e-05,-0.04165,0,0.00069,0.00431,6e-05,-0.00221,-7e-05,-0.04368,0,0.04132,0.00015,0,0.00219],[-0.00525,0.62857,0.00067,-0.03234,-0.00024,0.00147,0.0019,0.00195,-9e-05,-7e-05,0,0.00032,-0.03071,-0.0003,0.03048,-0.0001,-6e-05,9e-05,-2e-05,0.00035,0]],glyphs:{"plain":{" ":[33,""],"%":[114,"M27 -102Q36 -102 43 -95Q49 -89 49 -78Q49 -67 43 -61Q36 -55 27 -55Q17 -55 11 -61Q5 -67 5 -78Q5 -89 11 -95Q17 -102 27 -102ZM93 -100 39 0H21L74 -100ZM19 -78Q19 -67 27 -67Q30 -67 32 -70Q35 -73 35 -78Q35 -90 27 -90Q19 -90 19 -78ZM87 -45Q97 -45 103 -39Q108 -33 108 -22Q108 -11 103 -4Q97 2 87 2Q77 2 71 -4Q65 -11 65 -22Q65 -33 71 -39Q77 -45 87 -45ZM79 -22Q79 -10 87 -10Q94 -10 94 -22Q94 -33 87 -33Q79 -33 79 -22Z"],",":[35,"M30 -21 14 19H2L11 -21Z"],"-":[80,"M68 -59V-43H10V-59Z"],".":[36,"M6 -11Q6 -16 9 -19Q13 -22 18 -22Q23 -22 26 -19Q30 -16 30 -11Q30 -6 26 -2Q23 1 18 1Q13 1 9 -2Q6 -6 6 -11Z"],"/":[67,"M61 -135 24 26H5L42 -135Z"],"0":[88,"M44 -106Q64 -106 73 -92Q81 -78 81 -53Q81 -29 73 -14Q64 0 44 0Q24 0 16 -14Q7 -29 7 -53Q7 -78 16 -92Q24 -106 44 -106ZM44 -87Q37 -87 33 -83Q29 -78 27 -71Q26 -64 26 -53Q26 -43 27 -35Q29 -28 33 -23Q37 -19 44 -19Q52 -19 56 -23Q60 -28 61 -35Q62 -43 62 -53Q62 -64 61 -71Q60 -78 56 -83Q52 -87 44 -87Z"],"1":[50,"M5 -86V-104H38V0H18V-86Z"],"2":[79,"M13 -23Q26 -34 34 -42Q42 -49 47 -57Q52 -66 52 -74Q52 -81 49 -85Q46 -89 39 -89Q32 -89 28 -85Q25 -80 25 -71H6Q7 -89 16 -97Q25 -106 39 -106Q55 -106 63 -98Q72 -89 72 -75Q72 -64 66 -54Q60 -44 53 -36Q45 -29 33 -18H74V-1H6V-16Z"],"3":[82,"M41 -106Q51 -106 58 -103Q65 -99 69 -93Q72 -87 72 -79Q72 -70 68 -64Q63 -57 57 -55V-55Q65 -52 70 -46Q74 -39 74 -29Q74 -20 70 -14Q67 -7 59 -3Q52 1 42 1Q26 1 16 -7Q7 -16 6 -31H25Q25 -24 29 -20Q34 -16 41 -16Q48 -16 52 -20Q56 -24 56 -31Q56 -39 51 -43Q45 -47 34 -47H30V-63H34Q54 -63 54 -76Q54 -83 50 -86Q47 -89 40 -89Q34 -89 30 -86Q27 -82 26 -77H8Q8 -91 17 -99Q26 -106 41 -106Z"],"4":[91,"M6 -20V-36L51 -103H74V-38H86V-20H74V0H54V-20ZM56 -81 28 -38H56Z"],"5":[88,"M74 -87H30V-62Q33 -66 38 -68Q44 -71 50 -71Q61 -71 68 -66Q74 -61 78 -53Q81 -45 81 -36Q81 -20 72 -10Q63 0 46 0Q31 0 21 -8Q12 -16 11 -29H29Q31 -24 35 -20Q39 -17 46 -17Q54 -17 58 -22Q62 -27 62 -36Q62 -45 58 -50Q54 -54 46 -54Q40 -54 36 -51Q32 -48 31 -43H12V-104H74Z"],"6":[88,"M45 -90Q35 -90 31 -82Q26 -74 26 -56Q29 -62 36 -65Q42 -68 49 -68Q58 -68 65 -64Q72 -60 76 -53Q80 -45 80 -35Q80 -24 76 -16Q72 -9 64 -4Q57 0 46 0Q32 0 24 -6Q16 -13 13 -25Q9 -36 9 -54Q9 -80 18 -93Q27 -106 45 -106Q60 -106 68 -98Q76 -90 77 -78H59Q58 -84 54 -87Q51 -90 45 -90ZM28 -35Q28 -26 33 -22Q37 -17 45 -17Q53 -17 57 -21Q61 -26 61 -34Q61 -42 57 -47Q53 -52 45 -52Q38 -52 33 -48Q28 -43 28 -35Z"],"7":[75,"M71 -89 34 0H15L52 -87H5V-104H71Z"],"8":[88,"M10 -78Q10 -86 14 -92Q18 -98 25 -102Q33 -106 44 -106Q55 -106 63 -102Q70 -98 74 -92Q78 -86 78 -78Q78 -70 74 -64Q70 -58 64 -55Q72 -52 76 -45Q80 -39 80 -30Q80 -20 75 -13Q71 -5 62 -2Q54 2 44 2Q34 2 26 -2Q17 -5 13 -13Q8 -20 8 -30Q8 -39 12 -45Q16 -52 24 -55Q10 -62 10 -78ZM44 -90Q37 -90 33 -86Q29 -82 29 -75Q29 -69 33 -65Q37 -61 44 -61Q51 -61 55 -65Q59 -69 59 -75Q59 -82 55 -86Q51 -90 44 -90ZM26 -30Q26 -23 31 -19Q36 -14 44 -14Q52 -14 57 -19Q61 -23 61 -30Q61 -38 57 -42Q52 -46 44 -46Q36 -46 31 -42Q26 -38 26 -30Z"],"9":[86,"M45 -16Q53 -16 57 -24Q61 -31 61 -48Q58 -44 52 -41Q47 -39 40 -39Q31 -39 24 -42Q17 -46 13 -54Q9 -61 9 -72Q9 -88 18 -97Q27 -106 43 -106Q62 -106 70 -93Q78 -80 78 -54Q78 -36 75 -24Q72 -12 64 -6Q57 0 44 0Q34 0 27 -4Q20 -8 16 -15Q12 -21 12 -29H29Q31 -23 34 -20Q38 -16 45 -16ZM59 -72Q59 -80 55 -85Q51 -89 43 -89Q36 -89 32 -85Q27 -80 27 -72Q27 -64 31 -60Q36 -55 44 -55Q51 -55 55 -59Q59 -64 59 -72Z"],"A":[98,"M68 -19H30L24 0H4L38 -100H60L95 0H74ZM63 -35 49 -77 35 -35Z"],"B":[88,"M82 -27Q82 -19 78 -13Q75 -7 68 -3Q60 0 51 0H9V-100H49Q59 -100 66 -96Q73 -93 76 -87Q80 -81 80 -74Q80 -65 76 -59Q71 -53 64 -51Q72 -50 77 -43Q82 -36 82 -27ZM29 -58H46Q53 -58 57 -62Q60 -65 60 -71Q60 -77 57 -80Q53 -83 46 -83H29ZM63 -29Q63 -36 59 -39Q55 -43 48 -43H29V-16H48Q55 -16 59 -20Q63 -23 63 -29Z"],"C":[105,"M53 -101Q69 -101 81 -92Q93 -84 98 -69H76Q73 -76 67 -79Q61 -83 53 -83Q45 -83 38 -79Q32 -75 28 -67Q25 -60 25 -50Q25 -40 28 -33Q32 -25 38 -21Q45 -17 53 -17Q61 -17 67 -21Q73 -24 76 -31H98Q93 -16 81 -8Q69 1 53 1Q40 1 29 -6Q18 -12 11 -24Q5 -35 5 -50Q5 -65 11 -76Q18 -88 29 -94Q40 -101 53 -101Z"],"D":[98,"M93 -50Q93 -35 87 -23Q81 -12 69 -6Q58 0 43 0H9V-100H43Q58 -100 69 -93Q81 -87 87 -76Q93 -65 93 -50ZM74 -50Q74 -65 65 -74Q57 -83 42 -83H29V-17H42Q57 -17 65 -26Q74 -34 74 -50Z"],"E":[73,"M29 -83V-58H61V-43H29V-16H65V0H9V-100H65V-83Z"],"F":[73,"M68 -100V-83H29V-58H59V-42H29V0H9V-100Z"],"G":[105,"M76 -70Q73 -76 67 -79Q61 -82 54 -82Q45 -82 38 -78Q32 -74 28 -67Q25 -60 25 -50Q25 -40 28 -33Q32 -25 39 -21Q45 -17 54 -17Q65 -17 72 -23Q79 -29 81 -40H49V-55H100V-38Q98 -28 92 -19Q86 -10 76 -4Q66 1 54 1Q40 1 29 -6Q18 -12 11 -24Q5 -35 5 -50Q5 -65 11 -76Q18 -88 29 -94Q40 -101 54 -101Q70 -101 82 -93Q94 -84 98 -70Z"],"H":[98,"M89 -100V0H70V-42H29V0H9V-100H29V-59H70V-100Z"],"I":[38,"M29 -100V0H9V-100Z"],"J":[78,"M65 -100V-30Q65 -15 57 -7Q49 1 35 1Q22 1 13 -7Q5 -16 5 -30H24Q24 -24 27 -20Q30 -17 35 -17Q40 -17 43 -20Q46 -24 46 -30V-100Z"],"K":[91,"M63 0 29 -44V0H9V-100H29V-55L63 -100H87L47 -50L88 0Z"],"L":[63,"M29 -16H60V0H9V-100H29Z"],"M":[123,"M114 -100V0H94V-65L69 0H54L29 -65V0H9V-100H31L62 -26L92 -100Z"],"N":[101,"M91 0H72L29 -68V0H9V-100H29L72 -31V-100H91Z"],"O":[108,"M5 -50Q5 -65 11 -76Q18 -88 29 -94Q40 -101 54 -101Q67 -101 79 -94Q90 -88 96 -76Q103 -65 103 -50Q103 -35 96 -24Q90 -12 78 -6Q67 1 54 1Q40 1 29 -6Q18 -12 11 -24Q5 -35 5 -50ZM83 -50Q83 -60 79 -68Q76 -75 69 -79Q62 -83 54 -83Q45 -83 39 -79Q32 -75 28 -68Q25 -60 25 -50Q25 -40 28 -33Q32 -25 39 -21Q45 -17 54 -17Q62 -17 69 -21Q76 -25 79 -33Q83 -40 83 -50Z"],"P":[83,"M45 -38H29V0H9V-100H45Q56 -100 64 -96Q71 -92 75 -85Q79 -78 79 -69Q79 -61 76 -54Q72 -47 64 -43Q56 -38 45 -38ZM59 -69Q59 -83 44 -83H29V-54H44Q52 -54 56 -58Q59 -62 59 -69Z"],"Q":[108,"M81 18 66 -1Q60 1 54 1Q40 1 29 -6Q18 -12 11 -24Q5 -35 5 -50Q5 -65 11 -76Q18 -88 29 -94Q40 -101 54 -101Q67 -101 79 -94Q90 -88 96 -76Q103 -65 103 -50Q103 -37 97 -26Q92 -15 83 -8L104 18ZM54 -17Q62 -17 69 -21Q76 -25 79 -33Q83 -40 83 -50Q83 -60 79 -68Q76 -75 69 -79Q62 -83 54 -83Q45 -83 39 -79Q32 -75 28 -68Q25 -60 25 -50Q25 -40 28 -33Q32 -25 39 -21Q45 -17 54 -17Z"],"R":[88,"M59 0 38 -39H29V0H9V-100H45Q56 -100 64 -96Q72 -91 76 -85Q80 -78 80 -69Q80 -59 74 -51Q69 -43 58 -40L81 0ZM29 -54H45Q52 -54 56 -58Q60 -62 60 -69Q60 -75 56 -79Q52 -83 45 -83H29Z"],"S":[83,"M7 -29H28Q28 -23 32 -19Q35 -15 42 -15Q49 -15 53 -19Q56 -22 56 -28Q56 -32 54 -35Q51 -38 47 -39Q43 -41 37 -43Q27 -46 21 -49Q16 -51 11 -57Q7 -63 7 -72Q7 -81 12 -87Q16 -94 23 -98Q31 -101 41 -101Q56 -101 65 -94Q74 -86 75 -73H54Q54 -78 50 -81Q46 -84 40 -84Q34 -84 31 -81Q27 -78 27 -73Q27 -69 30 -66Q32 -63 36 -62Q40 -60 47 -58Q56 -55 62 -52Q68 -50 72 -44Q76 -38 76 -29Q76 -21 72 -14Q68 -7 61 -3Q53 1 42 1Q32 1 24 -3Q16 -6 12 -13Q7 -20 7 -29Z"],"T":[79,"M74 -100V-83H49V0H30V-83H4V-100Z"],"U":[95,"M28 -100V-38Q28 -28 33 -22Q38 -17 48 -17Q57 -17 62 -22Q67 -28 67 -38V-100H86V-38Q86 -25 81 -17Q76 -8 67 -3Q58 1 47 1Q37 1 28 -3Q19 -8 14 -17Q9 -25 9 -38V-100Z"],"V":[97,"M95 -100 60 0H37L2 -100H22L49 -20L75 -100Z"],"W":[140,"M137 -100 111 0H88L70 -71L51 0L29 0L3 -100H24L40 -22L60 -100H81L100 -23L117 -100Z"],"X":[94,"M67 0 46 -34 27 0H6L36 -50L5 -100H27L48 -66L67 -100H88L58 -50L89 0Z"],"Y":[87,"M85 -100 53 -35V0H34V-35L2 -100H23L44 -54L64 -100Z"],"Z":[79,"M29 -17H72V0H7V-15L50 -83H7V-100H72V-84Z"]},"serif":{"E":[71,"M5 1Q4 1 3 0Q2 -1 2 -2Q2 -4 5 -5Q9 -6 11 -8Q13 -10 13 -15V-85Q13 -90 11 -92Q10 -94 5 -95Q4 -96 3 -97Q2 -97 2 -98Q2 -99 3 -100Q4 -101 5 -101Q8 -101 11 -101Q15 -100 18 -100Q21 -100 24 -100Q30 -100 37 -100Q45 -100 50 -100Q54 -100 57 -101Q59 -102 60 -102Q61 -102 62 -101Q63 -100 63 -99Q63 -93 64 -88Q65 -83 65 -79Q65 -77 64 -76Q64 -76 63 -76Q63 -76 62 -76Q61 -77 61 -78Q60 -82 59 -85Q58 -88 56 -89Q55 -91 53 -92Q51 -94 48 -94H38Q36 -94 34 -92Q32 -90 32 -87V-58Q32 -56 33 -55Q33 -54 35 -54H46Q49 -54 50 -57Q52 -60 53 -64Q54 -67 55 -67Q56 -67 56 -66Q57 -65 57 -63Q57 -61 56 -59Q56 -57 56 -55Q56 -53 56 -51Q56 -49 56 -47Q56 -45 56 -42Q56 -40 57 -38Q57 -36 56 -35Q56 -34 55 -34Q53 -34 53 -38Q51 -43 50 -45Q49 -48 46 -48H35Q33 -48 33 -47Q32 -46 32 -44V-15Q32 -10 33 -8Q35 -7 38 -7H49Q52 -7 54 -7Q56 -8 58 -10Q60 -12 62 -15Q64 -19 65 -22Q66 -23 66 -24Q67 -24 68 -24Q68 -24 68 -23Q69 -22 69 -21Q69 -19 68 -15Q68 -12 67 -9Q66 -5 65 -1Q65 0 64 0Q63 1 62 1Q61 1 56 1Q52 0 46 0Q40 0 34 0Q27 0 22 0Q20 0 17 0Q14 0 11 1Q8 1 5 1Z"],"L":[72,"M5 1Q4 1 3 0Q3 -1 3 -2Q3 -3 3 -3Q4 -4 5 -5Q9 -6 11 -8Q13 -10 13 -15V-85Q13 -88 12 -90Q12 -92 10 -93Q8 -94 5 -95Q2 -96 2 -98Q2 -100 3 -100Q4 -101 5 -101Q8 -101 11 -101Q14 -100 17 -100Q20 -100 22 -100Q25 -100 28 -100Q31 -100 35 -100Q38 -101 41 -101Q42 -101 43 -100Q43 -100 43 -98Q43 -97 42 -96Q42 -96 40 -95Q35 -94 34 -92Q32 -90 32 -85V-16Q32 -12 33 -10Q35 -8 39 -8H51Q54 -8 56 -9Q58 -10 60 -12Q62 -14 64 -18Q65 -21 66 -24Q68 -27 68 -28Q69 -29 70 -29Q71 -29 71 -28Q71 -27 71 -26Q71 -26 71 -25Q71 -24 71 -23Q70 -18 69 -15Q69 -12 68 -9Q68 -6 67 -2Q67 -1 67 0Q66 1 65 1Q63 1 58 1Q53 0 47 0Q41 0 34 0Q28 0 23 0Q20 0 17 0Q13 0 10 1Q7 1 5 1Z"],"N":[100,"M84 3Q82 3 79 1Q75 -2 71 -8Q68 -12 65 -16Q62 -21 58 -25Q55 -30 51 -35Q47 -40 44 -45Q40 -50 37 -54Q33 -59 30 -64Q27 -68 24 -72Q24 -73 23 -73Q22 -74 22 -74Q22 -74 21 -73Q21 -72 21 -71Q21 -64 21 -54Q21 -45 22 -35Q22 -25 22 -17Q22 -12 24 -9Q27 -6 32 -5Q33 -5 34 -4Q35 -3 35 -2Q35 -1 34 0Q33 0 32 0Q29 0 26 0Q24 0 23 0Q21 0 18 0Q16 0 13 0Q11 0 9 0Q7 0 7 0Q6 0 5 0Q4 -1 4 -2Q4 -3 5 -4Q6 -4 7 -5Q10 -6 12 -10Q13 -13 13 -18Q14 -23 14 -33Q15 -42 15 -54Q16 -66 16 -78Q16 -86 13 -90Q9 -93 5 -95Q4 -96 2 -97Q1 -97 1 -99Q1 -100 2 -101Q3 -101 4 -101Q7 -101 9 -101Q12 -101 15 -101Q18 -101 22 -101Q25 -100 28 -100Q29 -100 30 -100Q30 -100 31 -99Q34 -95 37 -90Q40 -86 43 -81Q47 -76 50 -71Q54 -66 57 -61Q61 -56 64 -51Q68 -47 71 -42Q74 -38 77 -34Q77 -33 78 -33Q78 -32 79 -32Q80 -32 80 -34Q80 -39 80 -45Q80 -52 80 -59Q80 -66 80 -73Q80 -80 80 -85Q79 -90 77 -92Q75 -94 70 -95Q69 -95 68 -96Q67 -97 67 -98Q67 -99 68 -100Q69 -100 70 -100Q73 -100 75 -100Q77 -100 79 -100Q80 -100 82 -100Q85 -100 86 -100Q88 -100 90 -101Q92 -101 95 -101Q97 -101 98 -100Q98 -100 98 -98Q98 -96 95 -95Q91 -94 89 -92Q87 -90 87 -86Q87 -80 87 -74Q87 -68 87 -61Q86 -54 86 -48Q86 -41 86 -35Q86 -29 86 -24Q86 -21 86 -17Q87 -12 87 -9Q87 -5 87 -4Q87 0 86 1Q85 3 84 3Z"],"U":[92,"M46 2Q34 2 27 -3Q19 -8 15 -17Q11 -27 11 -39V-83Q11 -87 9 -91Q8 -94 5 -95Q1 -96 1 -98Q1 -100 2 -100Q3 -101 5 -101Q8 -101 13 -100Q17 -100 21 -100Q24 -100 29 -100Q34 -101 37 -101Q39 -101 40 -100Q40 -100 40 -98Q40 -97 39 -96Q37 -95 35 -94Q33 -93 32 -90Q30 -87 30 -82V-42Q30 -31 33 -24Q36 -18 40 -14Q45 -11 50 -11Q61 -11 67 -20Q72 -28 72 -45Q72 -49 72 -54Q72 -59 72 -64Q72 -70 72 -74Q72 -81 71 -85Q71 -89 69 -91Q68 -93 66 -95Q64 -96 63 -96Q61 -97 61 -98Q61 -100 62 -100Q63 -100 64 -100Q69 -100 71 -100Q73 -100 76 -100Q79 -100 80 -100Q82 -100 83 -101Q85 -101 87 -101Q89 -101 90 -100Q91 -100 91 -98Q91 -96 87 -95Q83 -94 82 -91Q80 -87 80 -82Q79 -70 79 -60Q79 -50 79 -40Q79 -28 75 -18Q70 -9 63 -3Q55 2 46 2Z"],"X":[92,"M3 1Q2 1 0 1Q-1 0 -1 -1Q-1 -3 0 -3Q1 -4 3 -5Q5 -5 8 -7Q10 -9 13 -12Q15 -15 18 -19L33 -43Q34 -46 35 -48Q35 -51 33 -54L15 -85Q14 -87 12 -89Q11 -91 9 -93Q8 -94 5 -95Q4 -96 3 -96Q2 -97 2 -98Q2 -100 3 -100Q4 -101 5 -101Q10 -101 16 -100Q22 -100 28 -100Q32 -100 36 -100Q40 -101 44 -101Q45 -101 46 -100Q47 -100 47 -98Q47 -97 46 -96Q45 -96 44 -95Q40 -94 38 -93Q36 -92 36 -89Q36 -87 38 -84L50 -64Q51 -62 52 -62Q53 -61 54 -63L64 -81Q66 -84 67 -86Q67 -88 67 -89Q67 -91 66 -93Q65 -94 62 -95Q61 -96 59 -96Q58 -97 58 -98Q58 -100 59 -100Q60 -100 62 -100Q64 -100 66 -100Q68 -100 69 -100Q71 -100 73 -100Q77 -100 80 -101Q82 -101 86 -101Q87 -101 88 -101Q90 -100 90 -99Q90 -97 89 -97Q87 -96 86 -96Q83 -94 80 -92Q77 -89 75 -85L58 -59Q57 -57 56 -55Q56 -54 58 -51L78 -15Q80 -11 83 -9Q85 -6 87 -5Q89 -5 90 -4Q92 -3 92 -1Q92 0 91 0Q90 1 88 1Q84 1 80 1Q76 0 72 0Q68 0 64 0Q61 0 57 0Q53 0 50 0Q49 0 48 0Q46 -1 46 -2Q46 -3 48 -4Q49 -5 50 -5Q52 -6 55 -7Q57 -9 57 -11Q57 -12 57 -13Q56 -14 56 -15L42 -39Q41 -41 40 -42Q39 -42 37 -39L25 -18Q24 -15 24 -13Q23 -11 23 -10Q24 -8 25 -7Q26 -5 29 -5Q30 -5 32 -4Q33 -3 33 -2Q33 0 32 0Q31 0 29 0Q26 0 22 0Q19 0 17 0Q13 0 10 1Q7 1 3 1Z"]}},gain:1.15,fit:.74565,bloom:0.5148,rate:1/24,font:'"Avenir Next","Helvetica Neue","PingFang SC","Hiragino Sans","Microsoft YaHei",sans-serif'}
+// 1.45. The loading page through the glass of the car. The picture of the self test is made into phosphor, laid on the tube and
+// sent through the camera with the shaders and the numbers of the game: build.py takes both out of the game itself, so the two
+// cannot drift apart. It runs in a worker where there is one and goes on there while the page is busy with the car.
+function front450(canvas,data,tell,own){
+ var SH=data.shaders,F=data.film,basic=data.basic,gl=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})
+ if(!gl)return null
+ var half=!basic&&(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')),aniso=gl.getExtension('EXT_texture_filter_anisotropic')
+ function sheet(w,h){var c;if(typeof OffscreenCanvas==='function')c=new OffscreenCanvas(w,h);else{c=document.createElement('canvas');c.width=w;c.height=h}return c}
+ // ---- the shaders, in the dress three.js puts on them
+ var HEAD='#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;\n#define varying in\nlayout(location=0) out highp vec4 pc_fragColor;\n#define gl_FragColor pc_fragColor\n#define texture2D texture\n#define HIGH_PRECISION\n'
+ var PLAIN='#version 300 es\nin vec2 position;out vec2 v;out vec2 vUv;void main(){v=vUv=position*.5+.5;gl_Position=vec4(position,0.,1.);}'
+ function make(frag,defines,vert){
+  var p=gl.createProgram(),n,k,at={},pre=HEAD
+  for(k in defines||{})pre+='#define '+k+' '+defines[k]+'\n'
+  ;[[gl.VERTEX_SHADER,vert||PLAIN],[gl.FRAGMENT_SHADER,pre+frag]].forEach(function(s){var o=gl.createShader(s[0]);gl.shaderSource(o,s[1]);gl.compileShader(o);gl.attachShader(p,o)
+   p.parts=(p.parts||[]).concat(o)})
+  gl.bindAttribLocation(p,0,'position');gl.linkProgram(p)
+  p.ready=function(){
+   if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(p.parts.map(function(o){return gl.getShaderInfoLog(o)}).join(' ')+gl.getProgramInfoLog(p))
+   for(k=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);k<n;k++){var u=gl.getActiveUniform(p,k),name=u.name.replace('[0]','');at[name]=[gl.getUniformLocation(p,u.name),u.type]}
+   return p
+  }
+  p.set=function(values){
+   var unit=0
+   gl.useProgram(p)
+   for(var k in values){
+    var u=at[k],x=values[k];if(!u)continue
+    if(u[1]===gl.SAMPLER_2D){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,x);gl.uniform1i(u[0],unit++)}
+    else if(u[1]===gl.FLOAT)x.length?gl.uniform1fv(u[0],x):gl.uniform1f(u[0],x)
+    else if(u[1]===gl.FLOAT_VEC2)gl.uniform2fv(u[0],x)
+    else if(u[1]===gl.FLOAT_VEC3)gl.uniform3fv(u[0],x)
+    else gl.uniform1i(u[0],x?1:0)
+   }
+  }
+  return p
+ }
+ var kernels=[3,5,7,9,11],P={
+  // The tube is unlit glass, a little brighter than its picture. The shutter of the game keeps the light of the cabin under a limit.
+  tube:make('in vec2 vUv;uniform sampler2D map;uniform float gain,shine;void main(){vec3 c=texture(map,vUv).rgb*gain;pc_fragColor=vec4(min(c,vec3(shine)),1.);}',{},
+   '#version 300 es\nin vec4 position;out vec2 vUv;void main(){vUv=position.zw;gl_Position=vec4(position.xy,0.,1.);}'),
+  bright:make(SH.bright),mix:make(SH.composite,{NUM_MIPS:5}),copy:make(SH.copy),look:make(SH.look),
+  out:make(SH.output,{ACES_FILMIC_TONE_MAPPING:'',SRGB_TRANSFER:''}),edge:make(SH.fxaa),grade:make(SH.grade),meter:make(SH.meter),film:make(SH.film),
+  matte:make('in vec2 v;uniform sampler2D map;uniform vec2 frame;void main(){vec2 e=abs(v*2.-1.)/frame;pc_fragColor=vec4(max(e.x,e.y)>1.?vec3(0.):texture(map,v).rgb,1.);}')
+ }
+ kernels.forEach(function(n){P['blur'+n]=make(SH.blur,{KERNEL_RADIUS:n})})
+ // ---- textures and targets
+ function texture(mip,srgb,filter){
+  var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:filter||gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filter||gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
+  return t
+ }
+ var targets=[],W=0,H=0
+ function target(w,h){
+  var t=texture(),b=gl.createFramebuffer()
+  if(half)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,w,h,0,gl.RGBA,gl.HALF_FLOAT,null);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null)
+  gl.bindFramebuffer(gl.FRAMEBUFFER,b);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0)
+  return {t:t,b:b,w:w,h:h}
+ }
+ function free(o){gl.deleteTexture(o.t);gl.deleteFramebuffer(o.b)}
+ var quad=gl.createVertexArray(),mesh=gl.createVertexArray(),grid=gl.createBuffer(),three=gl.createBuffer(),count=0
+ gl.bindVertexArray(quad);gl.bindBuffer(gl.ARRAY_BUFFER,three);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0)
+ var picture=texture(true),dirt=texture(true)
+ if(aniso){gl.bindTexture(gl.TEXTURE_2D,picture);gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)))}
+ gl.bindTexture(gl.TEXTURE_2D,dirt);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,dirt450(sheet));gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.generateMipmap(gl.TEXTURE_2D)
+ var main,swap,blurs=[],eye=[target(1,1),target(1,1)],wide={}
+ // Where the tube lies in the camera before the lens bends it: measured on the glass of the game.
+ function place(x,y){
+  var u=(x-128)/128,v=(y-100)/100,a=0,b=0,n=0,i,j,m
+  for(i=0;i<6;i++)for(j=0;j<6-i;j++,n++){m=Math.pow(u,i)*Math.pow(v,j);a+=data.warp[0][n]*m;b+=data.warp[1][n]*m}
+  return [a,b]
+ }
+ function size(s){
+  if(wide.w===s.w&&wide.h===s.h&&wide.dpr===s.dpr&&wide.safe===s.safe)return
+  wide={w:s.w,h:s.h,dpr:s.dpr,safe:s.safe}
+  W=canvas.width=Math.max(1,Math.floor(s.w*s.dpr));H=canvas.height=Math.max(1,Math.floor(s.h*s.dpr))
+  if(main){free(main);free(swap);blurs.forEach(function(p){free(p[0]);free(p[1])})}
+  main=target(W,H);swap=target(W,H);blurs=[]
+  for(var k=0,w=Math.round(W/2),h=Math.round(H/2);k<5;k++){blurs.push([target(w,h),target(w,h)]);if(!k)blurs.bright=blurs.bright&&free(blurs.bright)||target(w,h);w=Math.round(w/2);h=Math.round(h/2)}
+  var base=Math.min(s.h,s.w*.75),list=[],X=40,Y=32
+  function put(i,j){var p=place(i/X*256,j/Y*200);list.push(p[0]*base/(s.w/2),-p[1]*base/(s.h/2),i/X,j/Y)}
+  for(var j=0;j<Y;j++)for(var i=0;i<X;i++){put(i,j);put(i+1,j);put(i,j+1);put(i+1,j);put(i+1,j+1);put(i,j+1)}
+  count=list.length/4
+  gl.bindVertexArray(mesh);gl.bindBuffer(gl.ARRAY_BUFFER,grid);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(list),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,4,gl.FLOAT,false,0,0)
+ }
+ function pass(p,values,to,clear){
+  p.set(values);gl.bindFramebuffer(gl.FRAMEBUFFER,to?to.b:null);gl.viewport(0,0,to?to.w:W,to?to.h:H)
+  if(clear){gl.clearColor(0,0,0,clear===2?0:1);gl.clear(gl.COLOR_BUFFER_BIT)}
+  gl.bindVertexArray(quad);gl.drawArrays(gl.TRIANGLES,0,3)
+ }
+ // ---- the page on the tube: letters first, then the phosphor of the game over them
+ var ink={warm:'#f3e9d3',amber:'#ff9a2e',blue:'#3f86ea',teal:'#35c9b8',pale:'#b9ae97',dim:'#1d8379',dot:'#1d8379',fill:'#35c9b8',dark:'#05070b',cell:'#35c9b8',empty:'rgba(40,120,112,.28)'}
+ var glass=glass450(sheet),flat=glass.plain,forms={},SPACE={plain:5,serif:1}
+ function across(t,size,face,space){var o=SPACE[face||'plain']+(space||0),s=-o;for(var r of t)s+=((data.glyphs[face||'plain'][r]||[0])[0])+o;return Math.max(0,s)*size/100}
+ var pen={ink:ink,wide:across,
+  text:function(t,x,y,size,color,align,face,space){
+   var k=size/100
+   flat.save();flat.translate(x-(align==='right'?across(t,size,face,space):align==='center'?across(t,size,face,space)/2:0),y);flat.scale(k,k);flat.fillStyle=color
+   for(var r of t){var h=data.glyphs[face][r];if(!h)continue;if(h[1])flat.fill(forms[face+r]||(forms[face+r]=new Path2D(h[1])));flat.translate(h[0]+SPACE[face]+(space||0),0)}
+   flat.restore()
+  },
+  rect:function(x,y,w,h,c){flat.fillStyle=c;flat.fillRect(x,y,w,h)},
+  panel:function(list){list.forEach(function(l){if(l.sys){flat.fillStyle=ink[l.color];flat.font='600 '+l.size+'px '+data.font;flat.textAlign='left';flat.textBaseline='alphabetic';flat.fillText(l.text,16,l.y)}else pen.text(l.text,16,l.y,l.size,ink[l.color],'left','plain',l.space)})}
+ }
+ // ---- one picture
+ var state=null,born=0,due=0,told=null,order=Object.keys(P),stopped=false,timer=0,fence=null,began=0
+ function paint(now){
+  var clock=(now-born)/1000,drawn=state.id,t,a,b
+  if(now>=due){
+   due=now+data.rate*1000
+   glass.draw(clock,data.fit*state.safe,function(){page440(pen,state)})
+   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,picture);gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,gl.RGBA,gl.UNSIGNED_BYTE,glass.canvas);gl.generateMipmap(gl.TEXTURE_2D)
+  }
+  gl.disable(gl.BLEND)
+  P.tube.set({map:picture,gain:data.gain,shine:F.shine});gl.bindFramebuffer(gl.FRAMEBUFFER,main.b);gl.viewport(0,0,W,H);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.bindVertexArray(mesh);gl.drawArrays(gl.TRIANGLES,0,count)
+  // What is bright, five times smaller and softer, and back over the picture.
+  pass(P.bright,{tDiffuse:main.t,defaultColor:[0,0,0],defaultOpacity:0,luminosityThreshold:F.threshold,smoothWidth:.01},blurs.bright,2)
+  t=blurs.bright.t
+  kernels.forEach(function(n,k){
+   var g=[],i;for(i=0;i<n;i++)g.push(.39894*Math.exp(-.5*i*i/(n*n))/n)
+   a=blurs[k][0];b=blurs[k][1]
+   pass(P['blur'+n],{colorTexture:t,invSize:[1/a.w,1/a.h],direction:[1,0],gaussianCoefficients:g},a,2)
+   pass(P['blur'+n],{colorTexture:a.t,invSize:[1/a.w,1/a.h],direction:[0,1],gaussianCoefficients:g},b,2);t=b.t
+  })
+  pass(P.mix,{blurTexture1:blurs[0][1].t,blurTexture2:blurs[1][1].t,blurTexture3:blurs[2][1].t,blurTexture4:blurs[3][1].t,blurTexture5:blurs[4][1].t,filmDirt:dirt,lensMix:F.lensMix,bloomStrength:data.bloom,bloomRadius:.42,
+   bloomFactors:[1,.8,.6,.4,.2],bloomTintColors:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]},blurs[0][0],2)
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);pass(P.copy,{tDiffuse:blurs[0][0].t,opacity:1},main);gl.disable(gl.BLEND)
+  a=main;b=swap
+  function go(p,values){values.tDiffuse=a.t;pass(p,values,b);var c=a;a=b;b=c}
+  go(P.look,{uVignette:F.vignette});go(P.out,{toneMappingExposure:1});go(P.edge,{resolution:[1/W,1/H]})
+  if(F.grade)go(P.grade,{colour:F.grade[0],warm:F.grade[1],paint:0,mask:dirt})
+  var x=wide.w/wide.h,frame=[Math.min(1,4/3/x),Math.min(1,x*.75)]
+  if(!F.on)pass(P.matte,{map:a.t,frame:frame})
+  else{
+   var r=Math.max(.68,H/720),f=F.uniforms,all={tDiffuse:a.t,pixel:[r/W,r/H],time:clock,aspect:x,frame347:frame,edges347:0,legacyMask:false,uVignetteOffset:[0,0],sweep:[0,0]}
+   pass(P.meter,{source:a.t,prev:eye[0].t,dt:Math.min(.08,began?(now-began)/1000:.016),rates:[1/F.bright,1/F.dark]},eye[1]);eye.reverse();all.meter=eye[0].t
+   for(var k in f)all[k]=f[k]
+   pass(P.film,all)
+  }
+  began=now
+  // The light this camera is set for goes to the camera of the game, or the picture would step a little at the change.
+  if(state.done&&half&&F.on){var q=new Float32Array(4);gl.bindFramebuffer(gl.FRAMEBUFFER,eye[0].b);gl.readPixels(0,0,1,1,gl.RGBA,gl.FLOAT,q);if(q[0]>.5&&q[0]<1.5)tell({light:q[0]})}
+  if(told!==drawn){told=drawn;tell({drawn:drawn})}
+ }
+ // Never more than a third of the time of a slow graphics chip: the car is being built on it as well.
+ var parallel=gl.getExtension('KHR_parallel_shader_compile'),sent=0
+ function turn(){
+  clearTimeout(timer);if(stopped)return
+  var now=performance.now(),wait=8,k
+  try{
+   if(gl.isContextLost()){tell({lost:true});return}
+   if(order.length){
+    while(order.length&&(!parallel||gl.getProgramParameter(P[order[0]],parallel.COMPLETION_STATUS_KHR)))P[order.shift()].ready()
+    if(!order.length)tell({up:true})
+   }else if(state&&state.w&&(!fence||gl.clientWaitSync(fence,0,0)!==gl.TIMEOUT_EXPIRED)){
+    if(fence){gl.deleteSync(fence);fence=null;turn.rest=sent+Math.max(33,(now-sent)*3)}
+    if(now>=(turn.rest||0)||told!==state.id&&now-sent>33){
+     if(!born)born=now-(state.at||0)*1000
+     size(state);paint(now);sent=now;fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush()
+    }
+   }
+  }catch(e){tell({lost:true,why:String(e&&e.message||e)});return}
+  // A frame of the screen where there is one, and the clock for a tab in the background.
+  var once=false,next=function(){if(!once){once=true;turn()}}
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(next)
+  timer=setTimeout(next,typeof requestAnimationFrame==='function'?60:wait)
+ }
+ turn()
+ return {state:function(s){state=s},stop:function(){stopped=true;clearTimeout(timer);var x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();if(own)canvas.width=canvas.height=1}}
+}
+// The page finds the best place for it: a worker, else itself. Answers with null where the flat drawing has to do.
+function open450(box,data,tell){
+ var c=document.createElement('canvas'),one,w
+ c.className='glass450';c.setAttribute('aria-hidden','true');c.style.visibility='hidden';box.insertBefore(c,box.querySelector('strong'))
+ function here(){
+  var d=document.createElement('canvas');d.className=c.className;d.style.cssText=c.style.cssText;d.setAttribute('aria-hidden','true');c.replaceWith(d);c=d;one.canvas=c
+  try{one.run=front450(c,data,tell,true)}catch(e){one.run=null}
+  if(!one.run)tell({lost:true})
+ }
+ one={canvas:c,run:null,
+  state:function(s){if(one.run)one.run.state(s)},
+  stop:function(){if(one.run)one.run.stop();one.run=null;one.canvas.remove()}}
+ if(c.transferControlToOffscreen&&typeof Worker==='function'&&!/[?&]front=page/.test(location.search))try{
+  var url=URL.createObjectURL(new Blob(['var ROWS440='+JSON.stringify(ROWS440)+';'+[page440,dirt450,glass450,front450].join(';\n')+
+   ';var run;onmessage=function(e){var d=e.data;if(d.canvas){try{run=front450(d.canvas,d.data,function(m){postMessage(m)})}catch(x){run=null}if(!run)postMessage({none:true})}else if(d.stop){if(run)run.stop();postMessage({gone:true})}else if(run)run.state(d.state)}'],{type:'text/javascript'}))
+  w=new Worker(url);var off=c.transferControlToOffscreen(),open=false
+  one.run={state:function(s){w.postMessage({state:s})},stop:function(){w.postMessage({stop:true});setTimeout(function(){w.terminate()},400);URL.revokeObjectURL(url)}}
+  w.onmessage=function(e){if(e.data.gone){w.terminate();return}if(e.data.none){w.terminate();here();return}open=true;tell(e.data)}
+  w.onerror=function(e){e.preventDefault();if(!open){w.terminate();here()}else tell({lost:true})}
+  w.postMessage({canvas:off,data:data},[off])
+  return one
+ }catch(e){}
+ here()
+ return one
+}
+
+// Where there is no WebGL 2: a flat canvas that looks as much like the tube as it can. Every outline goes through the bend of the real
+// tube and lens, measured on the game at six window sizes, so the letters already lie where the real screen puts them.
+function tube440(box,phone){
+ var G=DATA450.glyphs,WARP=DATA450.warp,SPACE={plain:5,serif:1},LENS=.174
+ var ink={warm:'#f4eee2',amber:'#f2ab45',blue:'#4f8fea',teal:'#45d3ba',pale:'#cfc8bb',dim:'#1f8a78',dot:'#187063',fill:'#f0f2ec',dark:'#1f9685',cell:'#8fe9d8',empty:'rgba(40,120,112,.28)'}
+ var c=box.querySelector('canvas'),field=box.querySelector('.field440'),film=box.querySelector('.grain440'),g=c.getContext('2d'),glow=[0,0,0,0,0].map(function(){return document.createElement('canvas')})
+ var W=0,H=0,P=1,base=1,safe=1,stale=true,still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ // From the units of the page to points on the glass.
+ function at(x,y){
+  var f=DATA450.fit*safe,u=(x-128)/128*f,v=(y-100)/100*f,a=0,b=0,n=0,i,j,m
+  for(i=0;i<6;i++)for(j=0;j<6-i;j++,n++){m=Math.pow(u,i)*Math.pow(v,j);a+=WARP[0][n]*m;b+=WARP[1][n]*m}
+  var X=a,Y=b
+  for(i=0;i<9;i++){m=1-LENS*(1-(X*X*2.25+Y*Y*4)/2);X=a/m;Y=b/m}
+  return [W/2+X*base,H/2+Y*base]
+ }
+ function wide(t,size,face,space){var o=SPACE[face||'plain']+(space||0),s=-o;for(var r of t)s+=((G[face||'plain'][r]||[0])[0])+o;return Math.max(0,s)*size/100}
+ var pen={ink:ink,wide:wide,
+  text:function(t,x,y,size,color,align,face,space){
+   var k=size/100
+   x-=align==='right'?wide(t,size,face,space):align==='center'?wide(t,size,face,space)/2:0
+   g.fillStyle=color;g.beginPath()
+   for(var r of t){
+    var h=G[face][r];if(!h)continue
+    var px=0,py=0,sx=0,sy=0,p
+    h[1].replace(/([A-Z])([^A-Z]*)/g,function(_,op,rest){
+     var v=(rest.match(/-?[\d.]+/g)||[]).map(Number),n=0
+     function to(a,b){
+      var m=Math.max(1,Math.ceil(Math.hypot(a-px,b-py)*k/7))
+      for(var i=1;i<=m;i++){p=at(x+(px+(a-px)*i/m)*k,y+(py+(b-py)*i/m)*k);g.lineTo(p[0],p[1])}
+      px=a;py=b
+     }
+     if(op==='Z'){to(sx,sy);g.closePath();return}
+     while(n<v.length){
+      if(op==='M'&&!n){px=sx=v[n++];py=sy=v[n++];p=at(x+px*k,y+py*k);g.moveTo(p[0],p[1])}
+      else if(op==='H')to(v[n++],py)
+      else if(op==='V')to(px,v[n++])
+      else if(op==='Q'){var a=at(x+v[n]*k,y+v[n+1]*k);px=v[n+2];py=v[n+3];n+=4;p=at(x+px*k,y+py*k);g.quadraticCurveTo(a[0],a[1],p[0],p[1])}
+      else to(v[n++],v[n++])
+     }
+    })
+    x+=(h[0]+SPACE[face]+(space||0))*k
+   }
+   g.fill()
+  },
+  panel:function(list){list.forEach(function(l){
+   if(!l.sys){pen.text(l.text,16,l.y,l.size,ink[l.color],'left','plain',l.space);return}
+   var p=at(16,l.y);g.fillStyle=ink[l.color];g.font='600 '+l.size*base/204*safe+'px '+DATA450.font;g.fillText(l.text,p[0],p[1])
+  })},
+  rect:function(x,y,w,h,color){
+   var i,n=Math.max(1,Math.ceil(w/8)),p
+   g.fillStyle=color;g.beginPath()
+   for(i=0;i<=n;i++){p=at(x+w*i/n,y);g.lineTo(p[0],p[1])}
+   for(i=n;i>=0;i--){p=at(x+w*i/n,y+h);g.lineTo(p[0],p[1])}
+   g.fill()
+  }
+ }
+ // The picture is 4:3 in the middle of the window. The edge of the tube is an ellipse wider than it: that cuts the corners.
+ function shape(t,w,h){
+  var r=h*.023
+  t.beginPath();t.moveTo((W-w)/2+r,(H-h)/2);t.arcTo((W+w)/2,(H-h)/2,(W+w)/2,(H+h)/2,r);t.arcTo((W+w)/2,(H+h)/2,(W-w)/2,(H+h)/2,r);t.arcTo((W-w)/2,(H+h)/2,(W-w)/2,(H-h)/2,r);t.arcTo((W-w)/2,(H-h)/2,(W+w)/2,(H-h)/2,r);t.closePath()
+ }
+ function size(s){
+  var dpr=Math.min(2,window.devicePixelRatio||1)
+  if(W===s.w&&H===s.h&&P===dpr)return false
+  W=s.w;H=s.h;P=dpr;base=Math.min(H,W*.75);safe=1
+  if(phone&&W>H){var inset=Math.max(58,Math.min(106,H*.17));safe=W/H>1.68?1.045:Math.max(.65,Math.min(1,(W-2*inset)/Math.min(W,H*4/3)))}
+  stale=true
+  c.style.width=W+'px';c.style.height=H+'px'
+  film.style.cssText=field.style.cssText='left:'+(W-base*4/3)/2+'px;top:'+(H-base)/2+'px;width:'+base*4/3+'px;height:'+base+'px'
+  return true
+ }
+ // open: 0 to 1, from the bright line to the whole picture.
+ function draw(s,open,t){
+  if(stale){stale=false;c.width=Math.round(W*P);c.height=Math.round(H*P)}
+  var w=base*4/3,h=base
+  g.setTransform(P,0,0,P,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,W,H)
+  g.save()
+  if(open<1){
+   g.globalAlpha=1-open;pen.rect(0,99.2,256*Math.min(1,t/.1),1.6,ink.warm);g.globalAlpha=1
+   g.beginPath();g.rect(0,H/2-H/2*open,W,H*open);g.clip()
+  }
+  if(open>.01)page440(pen,s)
+  g.restore()
+  // The beam writes in rows, which shows in the letters only.
+  g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.2)'
+  for(var y=(H-h)/2,d=Math.max(2,base/204);y<(H+h)/2;y+=d)g.fillRect(0,y,W,d*.4)
+  g.globalCompositeOperation='source-over'
+  // The light in the glass: the picture halved four times, and two of the small ones drawn large behind it. Works without canvas filters.
+  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-over';g.imageSmoothingQuality='high'
+  for(var k=0,m=c,mx=(W-w)/2*P,my=(H-h)/2*P,mw=w*P,mh=h*P;k<5;k++){
+   var n=glow[k],u=Math.max(8,Math.round(w/Math.pow(2,k+1))),v=Math.max(6,Math.round(h/Math.pow(2,k+1))),z=n.getContext('2d')
+   n.width=u;n.height=v;z.drawImage(m,mx,my,mw,mh,0,0,u,v);m=n;mx=my=0;mw=u;mh=v
+  }
+  if(s.done){g.setTransform(P,0,0,P,0,0);g.shadowColor='#12b391';g.shadowBlur=base*.06*P;pen.rect(17,171,222,14,'#12b391');pen.rect(17,171,222,14,'#12b391');g.shadowBlur=0;g.shadowColor='transparent';g.setTransform(1,0,0,1,0,0)}
+  g.globalAlpha=.38;g.drawImage(glow[1],(W-w)/2*P,(H-h)/2*P,w*P,h*P)
+  g.globalAlpha=.42;g.drawImage(glow[4],(W-w)/2*P,(H-h)/2*P,w*P,h*P)
+  // Outside of the tube everything is black.
+  g.globalAlpha=1;g.setTransform(P,0,0,P,0,0);g.globalCompositeOperation='source-over'
+  g.fillStyle='#000';g.beginPath();g.rect(0,0,W,H);g.ellipse(W/2,H/2,w*.5966,h*.795,0,0,7);g.fill('evenodd')
+  g.beginPath();g.rect(0,0,W,(H-h)/2);g.rect(0,(H+h)/2,W,(H-h)/2);g.rect(0,0,(W-w)/2,H);g.rect((W+w)/2,0,(W-w)/2,H);g.fill()
+  g.save();shape(g,w,h);g.clip();g.strokeStyle='rgba(52,70,140,.16)';g.lineWidth=base*.006;g.beginPath();g.ellipse(W/2,H/2,w*.5925,h*.789,0,0,7);g.stroke();g.restore()
+ }
+ // Small letters are made once as a picture for the button.
+ function face(t){var x=0,s='';for(var r of t){var h=G.plain[r]||[30,''];s+='<path transform="translate('+x+')" d="'+h[1]+'"/>';x+=h[0]+17}
+  return '<svg aria-hidden="true" viewBox="0 -106 '+(x-17)+' 108" style="height:.82em;width:'+((x-17)/108*.82).toFixed(2)+'em;fill:currentColor">'+s+'</svg>'}
+ // Noise from one small picture. It moves on the graphics thread, also while the car is being put together.
+ ;(function(){
+  var n=document.createElement('canvas'),m=n.getContext('2d'),d,i,v;n.width=n.height=160;d=m.createImageData(160,160)
+  for(i=0;i<d.data.length;i+=4){v=Math.random()+Math.random()-1;d.data[i]=d.data[i+1]=d.data[i+2]=v>0?255:0;d.data[i+3]=Math.abs(v)*62}
+  m.putImageData(d,0,0);film.firstElementChild.style.backgroundImage='url('+n.toDataURL()+')'
+ })()
+ return {pen:pen,size:size,draw:draw,at:at,wide:wide,face:face,still:still,get unit(){return base/204*safe},get safe(){return safe}}
+}
+
 // 1.36. Independent of WebGL and the game bundle. It paints at once, fetches the
 // game and the models by itself, and tells everybody how far they are.
 window.MR348=(function(){
- var FILES=[{"u":"assets/game.25c97f964c.js?v=mp143","b":1640856},{"u":"assets/cockpit.853a83a9a0.bin","b":1180513},{"u":"assets/cabin.6a441cb948.bin","b":2125783},{"u":"assets/dash.d103f1bfd3.bin","b":624741},{"u":"assets/steering.859e5c97d5.bin","b":1099682},{"u":"assets/body.c0c8ba953e.bin","b":4057761},{"u":"assets/wheels.4b19583440.bin","b":780156}],VERSION='1.39.2'
+ var FILES=[{"u":"assets/game.25c97f964c.js?v=mp155","b":2631960},{"u":"assets/cockpit.853a83a9a0.bin","b":1180513,"mobile":{"u":"assets/cockpit-mobile.e500b55c9d.bin","b":1083052},"lite":{"u":"assets/cockpit-lite.3e7851ea3e.bin","b":822616}},{"u":"assets/cabin.6a441cb948.bin","b":2125783,"mobile":{"u":"assets/cabin-mobile.22d2b47474.bin","b":1587492},"lite":{"u":"assets/cabin-lite.4d48a87d5f.bin","b":1241477}},{"u":"assets/dash.d103f1bfd3.bin","b":624741,"lite":{"u":"assets/dash-lite.9ced1fb989.bin","b":438241}},{"u":"assets/steering.859e5c97d5.bin","b":1099682,"lite":{"u":"assets/steering-lite.004fcd199b.bin","b":913051}},{"u":"assets/body.c0c8ba953e.bin","b":4057761,"mobile":{"u":"assets/body-mobile.d7925e1da1.bin","b":2760181},"lite":{"u":"assets/body-lite.6355f237a1.bin","b":2540208}},{"u":"assets/wheels.4b19583440.bin","b":780156,"mobile":{"u":"assets/wheels-mobile.6128ab1e9f.bin","b":313418},"lite":{"u":"assets/wheels-lite.a8952622ff.bin","b":215208}}],VERSION='1.5.5'
  var box=document.getElementById('init348'),canvas=document.getElementById('game-canvas'),
- bar=box.querySelector('i'),percent=box.querySelector('em'),name=box.querySelector('span'),
  head=box.querySelector('strong'),note=box.querySelector('small'),btn=box.querySelector('button'),
  vp=window.visualViewport,query=new URLSearchParams(location.search),
  phone=matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0&&Math.min(innerWidth,innerHeight)<850,
  manual=query.has('manual'),retry=query.has('compat348'),
  busy=true,fault=false,deadline=0,saved=null,seen=false,lang=0,api
+ // Do not switch desktop assets just because a laptop also has a touch screen.
+ var mobileAssets=phone&&(!matchMedia('(hover: hover) and (pointer: fine)').matches||
+     /iPhone|iPad|iPod|Android/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ if(mobileAssets)FILES=FILES.map(function(src){
+  var file=src[retry?'lite':'mobile']
+  return file?{u:file.u,b:file.b,alias:src.u}:src
+ })
  function keep(key,value){try{if(value===undefined)return localStorage.getItem(key);localStorage.setItem(key,value)}catch(e){return null}}
  try{var p=JSON.parse(keep('moon-rally-profile-134'));if(p&&[0,1,2].indexOf(p.lang)>=0&&typeof p.name==='string'&&(p.name===''||/^[\p{L}\p{N}][\p{L}\p{N} _.-]{0,11}$/u.test(p.name)))saved=p}catch(e){}
  // The first language of the device that the game speaks. The choice in SETUP goes before it.
@@ -295,7 +658,6 @@ window.MR348=(function(){
  seen=keep('moon-rally-trained')==='1'||!!saved&&!(phone&&keep('moon-rally-hand')==='1')
  document.documentElement.lang=['en','zh-Hans','ja'][lang]
  function tr(a,b,c){return [a,b,c][lang]}
- name.textContent='VEHICLE LINK'
 
  // Only suppress native actions on the game surface. Do not disable page
  // zoom globally or intercept selection/paste inside the callsign editor.
@@ -342,12 +704,15 @@ window.MR348=(function(){
  function retryLabel(){return tr('RETRY','重新加载','再読み込み')}
  function hint(text,action){
   note.hidden=!text;if(text)note.textContent=text
-  btn.hidden=!action;if(action)btn.textContent=action
+  btn.hidden=!action
+  if(action){btn.innerHTML=lang?'':tube.face(action);var word=document.createElement('span');word.textContent=action;if(lang)btn.textContent=action;else btn.append(word)}
+  wake440()
  }
  function fail(code){
   if(fault)return
+  if(suspended403){fallback403();return}
   fault=true;clearTimeout(deadline);step('fail')
-  box.hidden=false;box.dataset.state='error';head.textContent=code+'  /  '+VERSION
+  hold=false;box.hidden=false;box.dataset.state='error';head.textContent=code+'  /  '+VERSION
   hint(code==='WEBGL 2'?tr('Graphics unavailable. Close other tabs and retry, or use another browser.','无法启动图形加速。请关闭其他标签页后重试，或换用其他浏览器。','描画機能を利用できません。他のタブを閉じて再試行するか、別のブラウザでお試しください。'):
   code==='CONTEXT LOST'?tr('Graphics interrupted. Reload to restart.','图形连接已中断，请重新加载游戏。','描画が中断されました。再読み込みしてください。'):
   tr('Unable to start. Check your connection and retry.','启动未完成，请检查网络后重新加载。','起動できませんでした。通信環境を確認して再読み込みしてください。'),retryLabel())
@@ -359,47 +724,159 @@ window.MR348=(function(){
 
  // One bar for all: nine tenths for what comes over the line, one for putting it together.
  var total=0,got=0,built=0,shown=-1
+ // ---- the self test on the glass. Every row stands for files that are really here, the last one for putting the car together.
+ var tube=tube440(box,phone),GROUPS=[0,1,2,3],BUILT=[.38,.5,.6,.8,.92],rows=[],part=0,handed=false,born=0,ran=0,key440='',
+ hold=phone&&!manual&&(innerHeight>innerWidth||!seen||!saved)
+ for(var k440=0;k440<6;k440++)rows.push({on:false,dots:0,ok:false,at:0})
+ function work440(k){
+  if(k===5)return busy?[Math.min(.96,total?built:Math.max(0,(built-.92)/.08)),false]:[1,true]
+  // The shaders and pictures on the way to the graphics chip.
+  if(k===4)return [Math.min(1,Math.max(0,(built-(total?.2:BUILT[3]))/(.92-(total?.2:BUILT[3])))),built>=.92]
+  if(!total)return [Math.min(1,Math.max(0,(built-(k?BUILT[k-1]:0))/(BUILT[k]-(k?BUILT[k-1]:0)))),built>=BUILT[k]]
+  var f=FILES[GROUPS[k]]
+  return [f.here?1:Math.min(1,(f.got||0)/f.b),!!f.here]
+ }
+ function rows440(e){
+  for(var k=0;k<6;k++){
+   var r=rows[k],w=work440(k)
+   if(!r.on){if(e<.42||k&&!rows[k-1].ok)return;r.on=true;r.at=e}
+   if(r.ok)continue
+   // Never a ready car held back: what is still open then runs through in less than half a second.
+   r.dots=Math.max(r.dots,Math.min(w[0],(e-r.at)/(busy?.14:.05)))
+   if(!w[1]||e-r.at<(busy?.16:.06))return
+   r.dots=1;r.ok=true
+  }
+ }
+ // The words of a fault or a long wait, line by line, for whoever draws them.
+ var measure=document.createElement('canvas').getContext('2d')
+ function panel440(){
+  var u=tube.unit,size=Math.min(12,Math.max(7.6,13.5/u)),y=80,line=size*1.5,list=[],out=[],s='',plain=function(t){return /^[\x20-\x7e]*$/.test(t)}
+  if(head.textContent)list.push({text:head.textContent,y:y,size:size*1.15,color:'amber',sys:!plain(head.textContent),space:8})
+  if(note.hidden)return list
+  measure.font='600 '+size*4+'px '+DATA450.font
+  ;(lang?Array.from(note.textContent):note.textContent.toUpperCase().split(' ')).forEach(function(w){
+   var t=s?s+(lang?'':' ')+w:w
+   if((lang?measure.measureText(t).width/4:tube.wide(t,size,'plain',3))>216&&!/[，。、]/.test(w)){out.push(s);s=w}else s=t
+  })
+  out.push(s)
+  if(head.textContent)y+=line*1.25
+  out.forEach(function(t,k){list.push({text:t,y:y+k*line,size:size,color:'pale',sys:!!lang,space:3})})
+  y+=(out.length-1)*line+size*.9
+  var p=tube.at(16,y);btn.style.left=p[0]+'px';btn.style.top=p[1]+'px'
+  btn.style.height=Math.max(46,17*u)+'px';btn.style.fontSize=Math.max(16,6.4*u)+'px';btn.style.minWidth=Math.max(132,48*u)+'px'
+  return list
+ }
+ // ---- the glass in front: the real look of the screen in the car. 'front' is null until it is wanted, false where there is none.
+ var front=null,glass=false,asked=0,id450=0,seen450=-1,up450=0,light450=0,film450n=3
+ try{var b450=JSON.parse(localStorage.getItem('moon-rally-before')||'{}')||{};if([0,1,2,3,4].indexOf(b450.film)>=0)film450n=b450.film}catch(e){}
+ // As many dots as the game will draw for this page, so that grain and dots keep their size.
+ function dots450(s){
+  var q=null;try{q=localStorage.getItem('moon-rally-graphics')}catch(e){}
+  q=/^[012]$/.test(q||'')?+q:phone?0:2
+  return Math.min(window.devicePixelRatio||1,2,Math.sqrt((retry?35e4:phone&&q===0?78e4:15e5)/(s.w*s.h)))
+ }
+ function start450(now){
+  asked=now;glass=false;seen450=-1
+  DATA450.film=film450(film450n);DATA450.basic=false
+  front=open450(box,DATA450,function(m){
+   if(m.up){up450=performance.now()/1000;return}
+   if(m.lost){flat450();return}
+   if(m.light)light450=m.light
+   if(m.drawn!==undefined){seen450=m.drawn;if(!glass&&front){glass=true;front.canvas.style.visibility='';box.classList.add('real450');key440=''}}
+  })
+ }
+ function stop450(){if(front)front.stop();front=null;glass=false;box.classList.remove('real450')}
+ // No glass: the flat drawing takes over at once.
+ function flat450(){stop450();front=false;box.classList.add('flat450');key440='';if(!born)born=performance.now()/1000;wake440()}
+ function over440(){handed=true;box.hidden=true;stop450()}
+ function frame440(){
+  if(!ran||box.hidden){ran=0;return}
+  var t=performance.now()/1000,s,e,open,k,state
+  // The handheld takes an upright phone. If it does not come, this page is the one.
+  if(hold&&(api&&api.hand&&!api.hand.up||t-ran>1.6))hold=false
+  box.classList.toggle('hold440',hold)
+  if(hold){again440();return}
+  s=api?api.size():{w:innerWidth,h:innerHeight}
+  var fresh=tube.size(s),talk=!note.hidden||fault||!!suspended403,view={w:s.w,h:s.h,dpr:dots450(s),safe:tube.safe}
+  if(front===null)start450(t)
+  // Shaders that take this long will not get better: then flat.
+  if(front&&!glass&&t-asked>4)flat450()
+  if(!born&&glass)born=t
+  if(!born){if(front){view.id=-1;view.rows=rows;view.part=part;view.at=tube.still?1:0;view.link=true;front.state(view)}again440();return}
+  e=t-born;open=tube.still?1:Math.min(1,Math.max(0,(e-.1)/.32));open=open*open*(3-2*open)
+  if(!talk||!fault)rows440(e)
+  var done=!busy&&rows[5].ok&&!talk
+  key440=fresh||!front&&open<1?'':key440
+  state=[done,Math.floor(part*100),lang,talk,head.textContent,note.textContent,fault,view.w,view.h,view.dpr].concat(rows.map(function(r){return r.on+'/'+Math.floor(r.dots*36)+r.ok})).join()
+  if(state!==key440){
+   key440=state
+   view.rows=rows;view.part=part;view.link=!fault&&busy||!talk;view.panel=talk?panel440():null;view.done=done?(api.pilot||saved?'VEHICLE READY':'SELF TEST PASSED'):'';view.id=++id450;view.at=tube.still?1:0
+   if(front)front.state(view);else tube.draw(view,open,e)
+   if(done)done440=t
+  }
+  // The same picture stands behind by now. The glass goes, and nobody sees it.
+  if(done&&t-done440>.1&&!suspended403&&(!front||seen450===id450||t-done440>1))over440()
+  // A page that stands still because of a fault needs no more pictures.
+  if(!handed)again440()
+ }
+ var done440=0,next440=0
+ function again440(){
+  // A tab in the background gets no frames. The start goes on there by the clock.
+  var once=false;function go(){if(!once){once=true;clearTimeout(next440);frame440()}}
+  requestAnimationFrame(go);next440=setTimeout(go,120)
+ }
+ function wake440(){if(!ran&&!box.hidden&&!handed||!ran&&!box.hidden&&(fault||suspended403)){ran=performance.now()/1000;again440()}}
  FILES.forEach(function(f){total+=f.b})
  function link(){return Math.min(1,(total?.9*got/total:.2)+(total?.1:.8)*built+1e-9)}
+ // The screen in the car needs the game, the cockpit, the cabin and the dash. Steering, body and wheels come in behind the
+ // menu and do not hold the start back, so this page does not count them. The handheld hands over the whole car and does.
+ function way440(){
+  if(!total||api&&api.hand&&api.hand.up)return link()
+  var all=0,here=0
+  GROUPS.forEach(function(n){var f=FILES[n];all+=f.b;here+=f.here?f.b:Math.min(f.b,f.got||0)})
+  return Math.min(1,.9*here/all+.1*built+1e-9)
+ }
  function paint(){
-  var p=link(),n=Math.round(p*100)
-  if(n===shown)return
+  // A break in the line takes bytes back. What has been shown stays.
+  part=Math.max(part,busy?Math.min(.99,way440()):1)
+  var n=Math.floor(part*100)
+  wake440()
+  if(n<=shown)return
   shown=n
-  percent.textContent=n+' %';bar.style.width=Math.round(p*27)*12+'px'
   clearTimeout(deadline)
-  if(busy&&!fault){
+  if(busy&&!fault&&!suspended403){
    if(!note.hidden)hint()
    deadline=setTimeout(function(){
     if(busy&&!fault)hint(tr('Still loading. You can wait or retry.','仍在加载，可以继续等待或重新加载。','読み込み中です。しばらく待つか、再読み込みしてください。'),retryLabel())
    },20000)
   }
  }
- function grow(n){got+=n;paint()}
+ function grow(n,f){got+=n;if(f)f.got=(f.got||0)+n;paint()}
 
  // Reads one file, tells how much of it is there and tries again after a break in the line.
  function read(f,tries){
   var mine=0
   return fetch(f.u).then(function(res){
    if(!res.ok)throw Error(f.u+' '+res.status)
-   if(!res.body||!res.body.getReader)return res.arrayBuffer().then(function(all){grow(f.b);return all})
+   if(!res.body||!res.body.getReader)return res.arrayBuffer().then(function(all){mine=f.b;grow(f.b,f);f.here=true;return all})
    var reader=res.body.getReader(),parts=[]
    return reader.read().then(function next(r){
-    if(r.done){grow(f.b-mine);return new Blob(parts).arrayBuffer()}
+    if(r.done){grow(f.b-mine,f);mine=f.b;return new Blob(parts).arrayBuffer().then(function(all){f.here=true;return all})}
     parts.push(r.value)
-    var n=Math.min(r.value.length,f.b-mine);mine+=n;grow(n)
+    var n=Math.min(r.value.length,f.b-mine);mine+=n;grow(n,f)
     return reader.read().then(next)
    })
   }).catch(function(err){
-   grow(-mine)
+   grow(-mine,f)
    if(tries<1)throw err
    return new Promise(function(ok){setTimeout(ok,(8-tries)*800)}).then(function(){return read(f,tries-1)})
   })
  }
  // The game code is a script, the rest are models. Three at a time, in the order in which the car needs them.
  var files={},queue=FILES.slice(1),line=0
- FILES.slice(1).forEach(function(f){f.job=new Promise(function(ok,no){f.ok=ok;f.no=no});f.job.catch(function(){});files[f.u]=f})
+ FILES.slice(1).forEach(function(f){f.job=new Promise(function(ok,no){f.ok=ok;f.no=no});f.job.catch(function(){});files[f.alias||f.u]=f})
  function pump(){
-  while(line<3&&queue.length)(function(f){
+  while(line<(mobileAssets?2:3)&&queue.length)(function(f){
    line++
    read(f,7).then(f.ok,f.no).then(function(){line--;pump()})
   })(queue.shift())
@@ -412,7 +889,7 @@ window.MR348=(function(){
  function script(f,tries){
   var el=document.createElement('script')
   el.src=f.u;el.async=true
-  el.onload=function(){grow(f.b)}
+  el.onload=function(){f.here=true;grow(f.b,f)}
   el.onerror=function(){
    el.remove()
    if(tries<1){fail('STARTUP');return}
@@ -424,7 +901,66 @@ window.MR348=(function(){
 
  function onError(e){if(busy&&api.started)fail('STARTUP')}
  window.addEventListener('error',onError)
- canvas.addEventListener('webglcontextlost',function(ev){ev.preventDefault();fail('CONTEXT LOST')})
+ // Mobile: do not turn a recoverable context loss into a terminal startup error.
+ // The renderer resets its own caches in its event listener. Rebuild the scene
+ // on the next turn of the event loop, then let the same game clock resume.
+ var suspended403=null, generation403=0, restart403=0, timer403=0
+ function report403(title,noteText){
+  clearTimeout(deadline);hold=false;box.hidden=false;box.dataset.state='recover'
+  head.textContent=title;hint(noteText)
+ }
+ function fallback403(){
+  if(!suspended403||fault)return
+  clearTimeout(timer403)
+  if(retry){
+   suspended403=null
+   fail('CONTEXT LOST')
+   return
+  }
+  if(restart403)return
+  // Only one automatic fallback. The compat URL is the guard even if storage is blocked.
+  report403(tr('LOW MEMORY MODE','切换轻量模式','軽量モード'),
+            tr('Restarting with smaller textures.','正在用更小的贴图重新启动。','軽いテクスチャで再起動します。'))
+  restart403=setTimeout(function(){
+   var u=new URL(location.href);u.searchParams.set('compat348','1');location.replace(u.href)
+  },600)
+ }
+ function watch403(){
+  clearTimeout(timer403)
+  if(suspended403&&!document.hidden&&!fault)timer403=setTimeout(fallback403,8000)
+ }
+ canvas.addEventListener('webglcontextlost',function(ev){
+  ev.preventDefault()
+  if(!mobileAssets){fail('CONTEXT LOST');return}
+  if(fault||restart403)return
+  if(!suspended403){
+   var release,gate=new Promise(function(resolve){release=resolve})
+   suspended403={gate:gate,release:release}
+  }
+  if(api.discard403)api.discard403()
+  generation403++
+  report403(tr('RESTORING DISPLAY','正在恢复画面','画面を復旧中'),
+            tr('Please wait.','请稍候。','お待ちください。'))
+  watch403()
+  if(api.interrupt403)api.interrupt403()
+ })
+ canvas.addEventListener('webglcontextrestored',function(){
+  if(!suspended403||fault||restart403)return
+  var id=generation403
+  setTimeout(async function(){
+   if(id!==generation403||fault||restart403)return
+   try{
+    if(api.restore403)await api.restore403()
+    if(id!==generation403||fault||restart403)return
+    if(canvas.getContext('webgl2').isContextLost())return
+    var task=suspended403;suspended403=null;clearTimeout(timer403)
+    hint();box.dataset.state='wait';box.hidden=!busy||!!api.hand?.up
+    task.release();if(busy){shown=-1;paint()}
+   }catch(e){if(id===generation403)fallback403()}
+  },0)
+ })
+ document.addEventListener('visibilitychange',watch403)
+
 
  // Audio is made once. Phones only let it sound after a touch, and the first touch may come before the game.
  var audio
@@ -434,15 +970,20 @@ window.MR348=(function(){
    if(![0,1,2].includes(value))return
    lang=api.lang=value
    document.documentElement.lang=['en','zh-Hans','ja'][value]
-   name.textContent=tr('VEHICLE LINK','车辆连接','車両リンク')
    if(api.languageChanged)api.languageChanged(value)
   },
-  lang:lang,phone:phone,manual:manual,safe:retry,seen:seen,started:false,hand:null,
+  lang:lang,phone:phone,mobileAssets:mobileAssets,manual:manual,safe:retry,seen:seen,started:false,hand:null,
   tr:tr,keep:keep,step:step,asset:asset,fail:fail,
   // True while the first drive starts in the hand and goes on in the car.
   get first(){return phone&&!manual&&!api.seen&&!!api.hand},
   get link(){return link()},
   get failed(){return fault},
+  // True from the moment the screen in the car stands where the loading page stood.
+  get handed(){return handed},
+  // What the camera of the glass is set for, and the seconds on it: the screen in the car goes on from there.
+  get light450(){return handed?0:light450},
+  get glass450(){return born?performance.now()/1000-born:0},get rows(){return rows},get part(){return part},
+  get recovering(){return !!suspended403},
   get audio(){
    if(audio===undefined&&!manual){
     var Audio=window.AudioContext||window.webkitAudioContext
@@ -468,7 +1009,7 @@ window.MR348=(function(){
    if(part!==undefined){built=Math.max(built,part);paint()}
    return new Promise(function(ok){
     var done=false
-    function go(){if(!done){done=true;setTimeout(ok,api.hand&&api.hand.up?30:0)}}
+    function go(){if(!done){done=true;setTimeout(function(){ok(suspended403?.gate)},api.hand&&api.hand.up?30:0)}}
     requestAnimationFrame(go);setTimeout(go,150)
    })
   },
@@ -481,10 +1022,12 @@ window.MR348=(function(){
   ready:function(){
    if(!busy||fault)return
    busy=false;built=1;got=total;clearTimeout(deadline);window.removeEventListener('error',onError)
-   paint();box.hidden=true;step('linked')
+   paint();step('linked')
+   // The handheld is in use, or nobody is to see the start: nothing to hand over.
+   if(manual||box.hidden||hold)over440()
   },
   // The boot page stands in when neither the handheld nor the car is on.
-  cover:function(on){if(!fault)box.hidden=!on||!busy}
+  cover:function(on){if(!fault&&!suspended403){box.hidden=!on||!busy;if(on)hold=false;wake440()}}
  }
  function lie(){
   var el=document.documentElement,typing=/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName||'')
@@ -506,6 +1049,7 @@ window.MR348=(function(){
  }
  ;['pointerdown','pointermove','pointerup','pointercancel','mousemove','mousedown','mouseup'].forEach(function(n){window.addEventListener(n,bend,true)})
  paint()
+ ran=0;ran=performance.now()/1000;frame440()
  requestAnimationFrame(function(){setTimeout(fetchAll,0)})
  return api
 })()
@@ -527,13 +1071,59 @@ html.turned371.other{--st:env(safe-area-inset-left);--sr:env(safe-area-inset-top
 html.turned371{overflow:hidden;background:#000}
 html.turned371 body{position:fixed;left:0;top:0;overflow:hidden;transform-origin:0 0}
 #hand360 .flat360{border-radius:7%/9%}
+#hand360 .tube403{position:absolute;overflow:hidden;border-radius:7%/9%;background:#05070b}
+#hand360 .tube403 canvas{inset:0;width:100%;height:100%}
+#hand360 .tube403:after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(0deg,rgba(4,11,16,.12) 0 .65px,transparent .65px 2.2px);
+ box-shadow:inset 0 0 26px rgba(0,0,0,.47)}
+
+/* 1.43. The keys beside the plates: the same ground, the same line, words in plain letters. */
+#touch343.glass01 button,#touch343.glass01.quiet01 .top button:not(.down){opacity:1;color:#dfe9e9;background:rgba(9,19,25,.76);border:1px solid rgba(188,208,210,.62);transition:none}
+#touch343.glass01 .top{gap:0;top:max(12px,var(--st))}
+#touch343.glass01 .left.top{left:calc(var(--sl) + max(12px,min(30px,2vw)));top:max(12px,var(--st))}
+#touch343.glass01 .right.top{right:calc(var(--sr) + max(12px,min(30px,2vw)))}
+#touch343.glass01 .top button{min-width:46px;height:42px;opacity:1}
+#touch343.glass01 .top button+button{border-left:0}
+#touch343.glass01 .top button svg,#touch343.glass01 .top button .optic011{filter:none}
+#touch343.glass01 .top button svg{width:20px;height:20px;stroke-width:1.5}
+#touch343.glass01 .top button .optic011{width:24px;height:22px;stroke:#dfe9e9;stroke-width:1.7}
+#touch343.glass01 .optic011 .frame,#touch343.glass01 .optic011 .lens{stroke-width:1.9}
+#touch343.glass01 .optic011 .tally{stroke:#8fa6aa}
+#touch343.glass01 .optic011 .position{stroke:#a4efe4}
+#touch343.glass01 button.down,#touch343.glass01.quiet01 .top button.down{background:#dcebe9;color:#0b1a21}
+#touch343.glass01 button.main[data-code=KeyE]{color:#a4efe4;border:1px solid #a4efe4;background:rgba(9,30,34,.84);text-shadow:none;font-weight:500;letter-spacing:.1em;min-width:clamp(112px,16vw,150px);height:clamp(44px,13vh,54px);animation:none}
+#touch343.glass01 button.main[data-code=KeyE]::before{filter:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 23' fill='none' stroke='%23a4efe4' stroke-width='1.9'%3E%3Cpath d='M11 1v11M6 5a9 9 0 1 0 10 0'/%3E%3C/svg%3E")}
+#touch343.glass01 button.main[data-code=KeyE]::after{display:none}
+#touch343.glass01 button.main[data-code=KeyE].down{background:#a4efe4;color:#0b1a21}
+#touch343.glass01:not(.lesson013) .top button[data-code=Escape] svg{display:none}
+#touch343.glass01:not(.lesson013) .top button[data-code=Escape]::before{content:"";width:8px;height:15px;border:solid currentColor;border-width:0 2px}
+/* Words in plain letters on the plates, the dotted ones stay for the pages of the screen. */
+#touch343 .plain143{display:none}
+#touch343.glass01 .plain143{display:inline;font:500 13px/1 "Helvetica Neue",Arial,"PingFang SC","Hiragino Sans",sans-serif;letter-spacing:.06em}
+#touch343.glass01 button:has(.plain143)>:not(.plain143){display:none}
+#touch343.glass01 .top button:has(.plain143){padding:0 14px}
+#touch343.glass01 .top button:has(.plain143)::before{display:none}
+#touch343.glass01 button.main .plain143{font-size:clamp(13px,3.7vmin,17px);letter-spacing:.1em}
 </style>
 <script>
-// Moon Rally 1.39.2 — phosphor instruments. The 1.39.1 deck alone processes touch.
-// Bake local illumination, scan lines and a fixed mask into a handful of small canvases.
-// The running compositor blits only changed instrument regions at 12 Hz plus input edges.
-// Layout resolves both the hit region and the drawing anchor. No visual-only shifts.
-window.fitDeck013=function(b,top,mobile=false,training=false){
+// Moon Rally 1.43: the controls of the phone as plates, after the buttons of 1.35.1. deck.js alone reads the fingers.
+// Plates that touch belong to one slide: brake or gas up into JET, steering up into the handbrake. A plate that stands
+// alone is a key of its own: REWIND on the left, DOWN on the right.
+// Dual Touch UI Switcher (v1.5.5): classic (default) vs official 1.5 plate
+window.__mr399TouchStyle = (function(){
+  try { return localStorage.getItem("moonrally_touch_style") === "plate" ? "plate" : "classic"; } catch { return "classic"; }
+})();
+window.__mr399SetTouchStyle = function(st) {
+  var v = st === "plate" ? "plate" : "classic";
+  window.__mr399TouchStyle = v;
+  try { localStorage.setItem("moonrally_touch_style", v); } catch {}
+  var el = document.getElementById("touch343");
+  if (el) el.setAttribute("data-touch-style", v);
+  if (typeof window.__mr399OnTouchStyleChange === "function") window.__mr399OnTouchStyleChange(v);
+  return v;
+};
+(function(){
+window.fitDeck013_classic=function(b,top,mobile=false,training=false){
  const h=b.h,k=b.arc
  let scale=h>535?1.17:h<330?.88:1
  if(mobile)scale=Math.max(.78,Math.min(scale,b.gas.w/69,(b.gas.b-b.link[1])/215))
@@ -552,7 +1142,7 @@ window.fitDeck013=function(b,top,mobile=false,training=false){
   b.stop.y=b.gas.y=b.jet+8
  }
 }
-window.makeGlass013=function(){
+window.makeGlass013_classic=function(){
  let lang134=0,priorCue=''
  const active=true
  const blue='#a7ceff',bright='#e5f1ff',white='#fcfeff',deep='#071124',steel='#79adf4'
@@ -1001,6 +1591,269 @@ var DOT={
 // second. What the thumbs do is read as finely as ever. The handheld and the car use the same ones: the left half steers from wherever the thumb
 // lands, the right half is the pedals. How high the finger stands on a pedal is how far the pedal is down.
 // Up past the end of a pedal are the jets. Above the steering lies the handbrake: touch it, or push up while steering.
+
+})();
+(function(){
+window.fitDeck013_plate=function(b,top,mobile=false,training=false){
+ const upright=b.upright,right=b.gas.x+b.gas.w,left=mobile?b.link[0]:b.back[0],base=b.gas.b
+ const foot=mobile?base+(upright?Math.min(18,(b.foot-base)*.42):12):base+14*(b.text||1)
+ const head=mobile?b.link[1]+20:training?Math.max(4,top)+52:Math.max(4,top)+52
+ // All of it in points at scale 1: 212 high, two stacks of 164 and 148 wide.
+ const s=b.plate=Math.min(mobile?1.1:Math.max(1,Math.min(1.25,b.h/430)),(foot-head)/212,(right-left-14)/312,mobile&&!upright?Math.min((right-b.stop.x)/146,b.link[2]/166):9)
+ const w=164*s,wide=74*s,gap=10*s
+ const steer=b.steer={x:left,y:foot-66*s,w,h:66*s}
+ b.hand={x:left,y:steer.y-42*s,w,b:steer.y}
+ b.sill=-5*s
+ const back=b.rewind={x:left,y:b.hand.y-gap-42*s,w:110*s,h:42*s}
+ b.stop={x:right-wide*2,y:foot-114*s,w:wide,b:foot}
+ b.gas={x:right-wide,y:b.stop.y,w:wide,b:foot}
+ b.jet=b.gas.y
+ const jet=b.fire={x:b.stop.x,y:b.jet-42*s,w:wide*2,h:42*s}
+ const down=b.land={x:right-110*s,y:jet.y-gap-42*s,w:110*s,h:42*s}
+ b.press012={x:down.x+down.w/2,y:down.y+down.h/2,w:down.w+6,h:down.h+8}
+ b.glassScale=s
+ if(!upright)b.half=Math.min(b.half,b.w/2)
+ return back
+}
+window.makeGlass013_plate=function(){
+ const TEXT='#dfe9e9',LINE='rgba(188,208,210,.62)',RULE='rgba(160,186,190,.5)',PLATE='rgba(9,19,25,.76)',INK='#0b1a21',ON='#dcebe9',TEAL='#a4efe4',AMBER='#ffb24d'
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const ROWS=8,icon=(d,w=1.5)=>[new Path2D(d),w]
+ const icons={
+  rewind:icon('M4 5v6h6 M4.4 11a8 8 0 1 1 1.9 6.8 M12 8v4.6l3.2 2'),
+  hand:icon('M19 12a7 7 0 1 1-14 0 7 7 0 0 1 14 0z M10.3 15.5v-7h2.2a2 2 0 0 1 0 4.1h-2.2 M3.9 5.4a10.4 10.4 0 0 0 0 13.2 M20.1 5.4a10.4 10.4 0 0 1 0 13.2'),
+  jet:icon('M9 3h6l2.6 8.5H6.4z M9 15l-1.6 5 M12 15v6 M15 15l1.6 5'),
+  down:icon('M12 3v12 M6.5 10l5.5 5.5L17.5 10 M4 20.5h16'),
+  brake:icon('M3.5 7.5h17v10.5h-17z M12 3.5v4 M8 10.5v4.5 M12 10.5v4.5 M16 10.5v4.5'),
+  gas:icon('M9.2 3.5h8.6L14.8 20.5H6.2z M12.6 7.2L11 16.8'),
+  up:icon('M7.5 14l4.5-4.5 4.5 4.5',1.7)
+ }
+ const words={brake:['BRAKE','刹车','制動'],gas:['GAS','油门','加速'],jet:['JET','喷气','噴射'],down:['DOWN','下压','下降'],hand:['H-BRK','手刹','サイド'],rewind:['REWIND','回溯','巻き戻し']}
+ let B=null,H=null,G=null,P=1,lang134=0,s=1,line=1,flags='',next=0
+ const seen=new Map(),sn=v=>Math.round(v*P)/P
+ function rect(r,fill,edge,cut=''){
+  const x=sn(r.x),y=sn(r.y),w=sn(r.x+r.w)-x,h=sn(r.y+r.h)-y
+  G.fillStyle=fill;G.fillRect(x,y,w,h)
+  if(!edge)return
+  // The border lies inside, one even line. Plates that touch share theirs.
+  G.fillStyle=edge
+  if(!cut.includes('t'))G.fillRect(x,y,w,line)
+  if(!cut.includes('b'))G.fillRect(x,y+h-line,w,line)
+  if(!cut.includes('l'))G.fillRect(x,y,line,h)
+  G.fillRect(x+w-line,y,line,h)
+ }
+ function mark(name,x,y,size,color){
+  const [path,w]=icons[name],k=size/24
+  G.save();G.translate(sn(x-size/2),sn(y-size/2));G.scale(k,k);G.strokeStyle=color;G.lineWidth=w/k*Math.max(.9,s);G.lineCap='butt';G.lineJoin='miter';G.stroke(path);G.restore()
+ }
+ const face=px=>'500 '+px+'px "Helvetica Neue",Arial,"PingFang SC","Hiragino Sans",sans-serif'
+ function write(t,x,y,px,color,align='center',space=.7){
+  G.font=face(px);G.fillStyle=color;G.textAlign=align;G.textBaseline='alphabetic'
+  if('letterSpacing' in G)G.letterSpacing=space+'px'
+  G.fillText(t,x+(align==='center'?space/2:0),sn(y+px*.36))
+ }
+ const say=k=>words[k][lang134]
+ // A picture and its word, in the middle of a plate.
+ function key(r,name,t,color){
+  const px=(lang134?13:12.5)*s,size=19*s,gap=7*s
+  G.font=face(px);if('letterSpacing' in G)G.letterSpacing='.7px'
+  const w=G.measureText(t).width,x=r.x+(r.w-size-gap-w)/2,y=r.y+r.h/2
+  mark(name,x+size/2,y,size,color);write(t,x+size+gap,y,px,color,'left')
+ }
+ // What is asked for: its border and a light ground come and go in steps. Everything else steps back.
+ function ask(r,on){
+  const x=sn(r.x),y=sn(r.y),w=sn(r.x+r.w)-x,h=sn(r.y+r.h)-y,t=line*2
+  G.fillStyle='rgba(126,226,212,'+(on?.3:.1)+')';G.fillRect(x,y,w,h)
+  G.fillStyle=on?TEAL:'rgba(164,239,228,.5)';G.fillRect(x,y,w,t);G.fillRect(x,y+h-t,w,t);G.fillRect(x,y,t,h);G.fillRect(x+w-t,y,t,h)
+ }
+ function finger(x,y){
+  G.globalAlpha=1;G.beginPath();G.arc(x,y,9*s,0,7);G.fillStyle='rgba(164,239,228,.55)';G.fill();G.lineWidth=2;G.strokeStyle='#fff';G.stroke()
+ }
+ function region(name,state,x,y,w,h,run){
+  if(seen.get(name)===state)return false
+  seen.set(name,state)
+  const a=Math.floor(x*P),b=Math.floor(y*P)
+  G.setTransform(1,0,0,1,0,0);G.clearRect(a,b,Math.ceil((x+w)*P)-a,Math.ceil((y+h)*P)-b)
+  G.setTransform(P,0,0,P,0,0);G.globalAlpha=1;run();G.globalAlpha=1
+  return true
+ }
+ const mid=r=>r.x+r.w/2
+ // The ruler: fifteen marks, lit from the middle to the slide.
+ function steering(q,held){
+  const r=B.steer,y=r.y+r.h*.5,half=r.w*.5-25*s,x=mid(r),n=10
+  rect(r,PLATE,LINE)
+  write('L',r.x+11*s,y,11*s,q<0?TEAL:'#9fb2b5','center',0);write('R',r.x+r.w-11*s,y,11*s,q>0?TEAL:'#9fb2b5','center',0)
+  for(let k=-n;k<=n;k++){
+   const big=k%5===0,h=(k===0?26:big?16:9)*s,at=k/n,lit=q>0?at>0&&at<=q+.02:at<0&&at>=q-.02
+   G.fillStyle=lit?TEAL:big?'rgba(206,222,223,.85)':RULE
+   G.fillRect(sn(x+at*half-line/2),sn(y+(k===0?-h/2:13*s-h)),k===0?line*1.5:line,sn(h))
+  }
+  G.fillStyle=RULE;G.fillRect(sn(x-half),sn(y+13*s),sn(half*2),line)
+  const w=13*s,h=34*s,c=x+q*half
+  G.fillStyle=held?TEAL:ON;G.fillRect(sn(c-w/2),sn(y-h/2),sn(w),sn(h))
+  G.fillStyle=INK;G.fillRect(sn(c-line),sn(y-h*.27),line*2,sn(h*.54))
+  // It goes on upwards, into the handbrake.
+  mark('up',x,r.y+8*s,14*s,'#9fb2b5')
+ }
+ function handbrake(on,q){
+  const c=B.hand,r={x:c.x,y:c.y,w:c.w,h:c.b-c.y},col=on?INK:TEXT,y=r.y+r.h/2,full=G.globalAlpha
+  rect(r,on?ON:PLATE,on?ON:LINE,'b')
+  key(r,'hand',say('hand'),col)
+  for(const d of [-1,1])for(let k=0;k<2;k++){
+   const x=mid(r)+d*(r.w/2-(11+k*7)*s),lit=on&&d*q>(k?.12:.55)
+   G.strokeStyle=on?INK:TEXT;G.globalAlpha=full*(on?lit?1:.28:k?.42:.85);G.lineWidth=(lit?2.4:1.6)*s;G.beginPath()
+   G.moveTo(x-d*2.5*s,y-5*s);G.lineTo(x+d*2.5*s,y);G.lineTo(x-d*2.5*s,y+5*s);G.stroke()
+  }
+  G.globalAlpha=full
+ }
+ function back(on,seconds){
+  rect(B.rewind,on?AMBER:PLATE,on?AMBER:LINE)
+  key(B.rewind,'rewind',on?'−'+seconds.toFixed(1)+' s':say('rewind'),on?INK:TEXT)
+ }
+ // The lower part is the key, over it stands how far the foot is down.
+ function pedal(c,name,count,outer){
+  const r={x:c.x,y:c.y,w:c.w,h:c.b-c.y},on=count>0,low=48*s,x=mid(r),top=r.y+17*s,base=c.b-low,step=(base-top)/ROWS
+  rect(r,PLATE,LINE,(outer?'':'l')+'')
+  if(on){G.fillStyle=ON;G.fillRect(sn(r.x),sn(base),sn(r.x+r.w)-sn(r.x),sn(c.b)-sn(base))}
+  for(let k=0;k<ROWS;k++){
+   const y=base-(k+1)*step,lit=on&&k<count,w=r.w-(lit?0:22*s)
+   if(lit){G.fillStyle=ON;G.fillRect(sn(r.x),sn(y),sn(r.x+r.w)-sn(r.x),sn(y+step)-sn(y)-line)}
+   else{G.fillStyle=k%4===3?'rgba(206,222,223,.6)':'rgba(160,186,190,.3)';const z=(k%4===3?24:14)*s;G.fillRect(sn(x-z/2),sn(y),sn(z),line)}
+  }
+  const col=on?INK:TEXT
+  mark(name,x,base+15*s,21*s,col);write(say(name),x,base+35*s,(lang134?13:12)*s,col)
+  mark('up',x,r.y+8*s,14*s,count>=ROWS?INK:'#9fb2b5')
+ }
+ function jet(on,side,beat){
+  const r=B.fire,y=r.y+r.h/2
+  rect(r,on?AMBER:PLATE,on?AMBER:LINE,'b')
+  key(r,'jet',say('jet'),on?INK:TEXT)
+  // Over the pedal that fires them: forward or back.
+  if(on&&side)for(let k=0;k<2;k++){G.globalAlpha=beat===k?1:.4;mark('up',mid(r)+side*r.w*.38,y-3*s+k*6*s,17*s,INK)}
+  G.globalAlpha=1
+ }
+ function land(ready,on){
+  G.globalAlpha*=ready?1:.5
+  rect(B.land,on?AMBER:PLATE,on?AMBER:LINE);key(B.land,'down',say('down'),on?INK:TEXT)
+ }
+ function paint(L,c,t,backOn,undone,phase,lang,panel,showPress,air,jetDown,cue='',step=-1,rewind=true){
+  const again=B!==L.box||H!==c||lang134!==lang
+  lang134=lang
+  if(again){
+   B=L.box;H=c;G=c.getContext('2d');P=c.width/B.w;s=B.plate;line=Math.max(1,Math.round(P))/P;seen.clear();next=0;flags=''
+   G.setTransform(1,0,0,1,0,0);G.clearRect(0,0,c.width,c.height)
+  }
+  const on=k=>L.down.has(k),W=on('KeyW'),S=on('KeyS'),J=on('ShiftLeft'),h=on('Space'),r=on('KeyR'),held=L.wheel.id!==null,d=!!L.pressDown012||jetDown&&!backOn&&J&&!W&&!S
+  const now=[W,S,J,h,r,held,d,backOn,showPress,cue,step,rewind].join()
+  // A finger that comes or goes shows at once, the rest a dozen times a second.
+  if(now===flags&&t<next)return
+  flags=now;next=t+.081
+  const q=Math.round(L.wheel.x*20)/20,count=(k,a)=>k?Math.max(1,Math.round((a-.36)/.64*ROWS)):0
+  const gas=count(W,L.amount.KeyW),stop=count(S,L.amount.KeyS),fire=J&&!L.pressDown012,side=fire?W&&!S?1:S?-1:0:0
+  const beat=fire&&!reduced?Math.floor(t*8)%2:0,seconds=backOn?Math.floor((undone||0)*10)/10:0,rew=backOn||r
+  const turn=reduced?7:Math.floor(t*9)%12,lit=reduced||turn<8,slide=Math.min(1,turn/7),teach=step>=0&&!!cue
+  const landing=cue==='DownJet012'||cue==='ShiftLeft'&&(step===5||!showPress&&step<0),pull=cue==='ShiftLeft'&&!landing
+  const leftCue=['left','right','Space','KeyR'].includes(cue),rightCue=landing||pull||cue==='KeyW'||cue==='KeyS'
+  const rest=(mine,used)=>teach&&!mine&&!used?.5:1
+  const A=B.rewind,Z=B.steer,F=B.land,K=B.fire,C=B.hand,E=3
+  let dirty=region('left',[q,held,h,rew,seconds,rewind,leftCue?cue+turn:'',teach,cue].join(),Z.x-E,A.y-E,Z.w+2*E,Z.y+Z.h-A.y+2*E,()=>{
+   G.globalAlpha=rest(cue==='left'||cue==='right'||cue==='Space',held);steering(q,held)
+   G.globalAlpha=rest(cue==='Space',h);handbrake(h,q)
+   if(rewind){G.globalAlpha=rest(cue==='KeyR',rew);back(rew,seconds)}
+   G.globalAlpha=1
+   const x=mid(Z),y=Z.y+Z.h/2,half=Z.w*.5-25*s
+   if((cue==='left'||cue==='right')&&!held){const v=cue==='left'?-1:1;ask(Z,lit);finger(x+v*half*.8*slide,y)}
+   if(cue==='Space'&&!h){ask({x:C.x,y:C.y,w:C.w,h:C.b-C.y},lit);finger(x,y+(C.y+(C.b-C.y)/2-y)*slide)}
+   // Let go of it again: back down onto the ruler, the steering stays where it is.
+   if(cue==='Space'&&h){ask(Z,lit);const from=C.y+(C.b-C.y)/2;finger(x+q*half,from+(y-from)*slide)}
+   if(cue==='KeyR'&&!rew)ask(A,lit)
+  })
+  dirty=region('right',[gas,stop,fire,side,beat,d,showPress,rightCue?cue+step+turn:'',teach,cue].join(),B.stop.x-E,F.y-E,K.w+2*E,B.gas.b-F.y+2*E,()=>{
+   G.globalAlpha=rest(cue==='KeyS'||pull&&step===7,S);pedal(B.stop,'brake',stop,true)
+   G.globalAlpha=rest(cue==='KeyW'||pull&&step!==7,W);pedal(B.gas,'gas',gas,false)
+   G.globalAlpha=rest(pull,fire);jet(fire,side,beat)
+   G.globalAlpha=rest(landing,d);land(showPress,d)
+   G.globalAlpha=1
+   const from=step===7||S&&!W?B.stop:B.gas,all=b=>({x:b.x,y:b.y,w:b.w,h:b.b-b.y})
+   if(landing&&!d)ask(F,lit)
+   if(cue==='KeyW'&&!W)ask(all(B.gas),lit)
+   if(cue==='KeyS'&&!S)ask(all(B.stop),lit)
+   if(pull&&!fire){ask(K,lit);const y=from.y+(from.b-from.y)*.5;finger(mid(from),y+(K.y+K.h/2-y)*slide)}
+  })||dirty
+  if(dirty)L.painted=(L.painted||0)+1
+ }
+ return {active:true,paint}
+}
+
+// Letters of the phone controls, 12 dots high. Made by glyphs.cjs from the Fusion Pixel Font (c) 2022 TakWolf,
+// SIL Open Font License 1.1, https://openfontlicense.org
+var DOTS={high:11,base:10,set:"0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZ%-+.:/手刹车油门喷气回溯转向点火返跳过继续重试暂停榜单登记输入访客确认已连接辆立即上サイド制動加速噴射巻き戻し操舵始るスキップ再開リトラ止順位録力ゲ決定完了車両ンクすぐ乗",all:"GAAOARARAZAVATARARAOAAAGAAEAGAEAEAEAEAEAEAOAAAGAAOARAQAQAIAEACABAfAAAGAAOARAQAQAMAQAQARAOAAAGAAIAMAMAKAKAJAfAIAIAAAGAAfABABABAPAQAQARAOAAAGAAOARABABAPARARARAOAAAGAAfAQAQAIAIAEAEAEAEAAAGAAOARARARAOARARARAOAAAGAAOARARARAeAQAQARAOAAAGAAAAAAAAAAAAAAAAAAAAAAIAAIAIAUAUAiA-AiABBBBAAHAAfAhAhAhAfAhAhAhAfAAAHAAcAiABABABABABAiAcAAAHAAPARAhAhAhAhAhARAPAAAHAA_ABABABAfABABABA_AAAHAA_ABABABAfABABABABAAAHAAcAiABABABAxAhAiA8AAAHAAhAhAhAhA_AhAhAhAhAAAEAAHACACACACACACACAHAAAGAAQAQAQAQAQAQARARAOAAAHAAhARAJAFADAFAJARAhAAAGAABABABABABABABABAfAAAIAABBBBjBjBVBVBJBJBJBAAHAAhAjAlAlApApAxAxAhAAAIAAcAiABBBBBBBBBBiAcAAAHAAfAhAhAhAfABABABABAAAIAAcAiABBBBBBBBRBiAcBAAHAAfAhAhAhAfAJARARAhAAAHAAeAhABACAMAQAgAhAeAAAIAA_BIAIAIAIAIAIAIAIAAAHAAhAhAhAhAhAhAhAhAeAAAIAABBBBiAiAiAUAUAIAIAAAKAAREREREqCqCqCEBEBEBAAIAABBiAiAUAIAUAiAiABBAAIAABBiAiAUAUAIAIAIAIAAAHAA_AgAQAIAEAEACABA_AAAIAAiAlASAQAIAEAkASBiAAAGAAAAAAAAAAAAfAAAAAAAAAGAAAAAAAAEAEAfAEAEAAAAAEAAAAAAAAAAAAAAAAAACAAAEAAAAAAAACAAAAAAAAACAAAGQAQAIAIAEAEAEACACABABAMAP-AgAgA-PgAgA_fgAgA4AMiQUSISUSjSIS_SMSaQpQIYMQA_fIAkAiA-PgAgA_fgAgAMBCCC4fJSKSIS4fKSKSJS5fM5fCQAQBQBQBQBQBQBQBQBcMAC3flK1flI1fVQVSXSAFwYMCA-PBA-HAA_HAEAEAUAUAIM_fBQBQ5TJSJSJS5TBQBQ_fMkeVS-TQeVSWS8fQSUSKRJZMECvPCCFC1fPBkPMIHFECEEMQAIA_fBQ5TJSJSJS5TBQBcMgAgfgAgA-PCICI-PAAKJRSMgAgAkIkIiEgAQBQBICEEDYMBcyDQAQAzfyQSJSGqZFA5fMPFJFZVvNEFEFtNVVFFtUTcMBECE4fAETEiEiECECHFA5fMSESVROVETfSEROXVQEUAzfMCCiPBC1fjQSFhE3fACEJzQM-PgA_fiI-PiI-PgA-PgA_fMBKCS4fACDC6DiEiEiUmbaQMEYfHCBFffJkI-PCI-PCI-PMEB8fSIyPDA6fKQyPCCCCiDMEC0fvI0fUQGC2fNBEfkQUMMEEIC-PiI-PiI-PgA_fgAgAMeJQFKCEU-PBQ8HEE8HIC_fMxPCIAIAIDIyPSASAaQWQifMECPFiIVXFA_VUV8VXV0RUZMIAQAgAgAQBQBICICEECIBQMBBCC4fgAjAiPiIiISIWIKGMgA_fRQ5TOCwBMG_fEEEE8HMPBEPkIyfuSrfqSqfqSuSQaMCCECACACHCECEFEFkIsIUQM-PAIAICICI-PCACACQCQ8fMBB6fgAQCTCyfCC6fCCFC5fMCCyfnICFyfGCzfCJiECHzYM0fPFCF1fVVfVUV8aXQUQUYMQAgA_fAAEEEEIEICICAB_fMffRRRRfRRRRRfRJRJRVdTBMgAgAgAgAgPgAgAgAgAgA_fMAAECEC_PECECECACACAB8AMAEACABwAsAjAgAgAgAgAgAMEAEKEKEAcAkBEGEAEAEAEAMKQ-VJUIU_VIU_VJVJRpRIcM-EIE_fqU-UqU-UIU-SIS_ZMEAEe_SkSkSkSkSkSiSiSZeMBC6fACwfTSyfCHiKaSFC5fMAC3flK1flI1fVQ1fXQwfYQMEIeISfeISIeJSKfKUISIZOMkEoC-PQB_fIC8HDa4DIIwPMQA-HgA_fABAC8HCICAEA4HM_fAA-fCQ-fCACB-fCByGNYMCACACACACACACACICIEE4DMiPiInPydSV2dDCyfCHiKTSMEC-fKQuAqIvEqDuAqQqQNfMECECPJqI6XKApfqQkQqQhfM-HACABgAwHMIDQYQkQkM4DMAA_HAEAEACACABgCQEMIDQMQAQAQA_PgAgAgA_PABABABMAAAAAASIkIkIAEAEACgBYAMAIAU_LAEAEAEACACABwAMAM_fgA-PiI-PiIiI_fCICICOMffRRffRRffBQ9XJS9XJSFaMCECECECECECEAEAEACAB4AMEAEAEAEAcAkBEGEAEAEAEAM-HAAAA_PAIAIAEAEACgBcAMgAgAgAkAkPkAkAkAkAkA_fMRfVEVfVRVfVRVfVRVfVKRRMECEC6fCATISIiIiEiECC6fMkPKIhPOI0fPCUStKGHsKTTMgAgA-fgQgQgQQQQQIQEQDOMEUEUEA8fCCBCACABABwAMAMCBEBwPBJCJAJ4fCBiCRENYMgA_fBQAA-PgAkAkPkA6ABfMgA_fBQ9XAAAA_fICICESDeM-PAIAEACABABABABABABwBMgA_fgA-PiI-PiI-PgA_fgAM_fgAgA_fhQlUlUlU9XBQBcMAAGAYIAIAIAEAEACABwAOAMIAIA4HEECEBCACABgAYAGAMABAB_fABwBIBIBwBABgAYAMAEACgBYUGUBAGAYAgBACAEMAP-AgA-PkE_fkE-PoCkEjY"}
+// Words and small pictures of whole dots. Works on its own and in the car.
+var DOT={
+ at:{},
+ // The width of a letter and its rows of dots, lowest bit on the left.
+ letter:function(c){
+  if(c in this.at)return this.at[c]
+  var A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',i=Array.from(DOTS.set).indexOf(c),n=1+DOTS.high*2,r=null,k
+  if(i>=0){r={w:A.indexOf(DOTS.all[i*n]),rows:[]};for(k=0;k<DOTS.high;k++)r.rows.push(A.indexOf(DOTS.all[i*n+1+k*2])|A.indexOf(DOTS.all[i*n+2+k*2])<<6)}
+  return this.at[c]=r
+ },
+ has:function(t){var me=this;return Array.from(t).every(function(c){return me.letter(c)})},
+ wide:function(t){var me=this;return Array.from(t).reduce(function(n,c){return n+(me.letter(c)||{w:0}).w},0)-1},
+ // Calls put(x, y, width) for every run of dots.
+ runs:function(t,put){
+  var x=0,me=this
+  Array.from(t).forEach(function(c){
+   var g=me.letter(c);if(!g)return
+   g.rows.forEach(function(v,y){for(var i=0;i<g.w;){if(!(v>>i&1)){i++;continue}var a=i;while(v>>i&1)i++;put(x+a,y,i-a)}})
+   x+=g.w
+  })
+ },
+ // Pictures for the buttons, one row after the other.
+ icons:{
+  pause:['###..###','###..###','###..###','###..###','###..###','###..###','###..###','###..###','###..###','###..###','###..###'],
+  view:['.....#####......','.....#####......','################','##............##','##...######...##','##..##....##..##','##..##....##..##','##..##....##..##','##...######...##','##............##','################'],
+  left:['.....###','....###.','...###..','..###...','.###....','###.....','.###....','..###...','...###..','....###.','.....###'],
+  right:['###.....','.###....','..###...','...###..','....###.','.....###','....###.','...###..','..###...','.###....','###.....']
+ },
+ // The same as a drawing for a button. One dot is --dot wide; the colour is the one of the button.
+ svg:function(t,size){
+  var d='',w,me=this,put=function(x,y,n){d+='M'+x+' '+y+'h'+n+'v1h-'+n+'z'}
+  if(this.icons[t]){
+   w=this.icons[t][0].length
+   this.icons[t].forEach(function(r,y){r.replace(/#+/g,function(s,x){put(x,y,s.length)})})
+  }else{w=me.wide(t);me.runs(t,put)}
+  return '<svg class="dots370" aria-hidden="true" viewBox="0 0 '+(w+1)+' '+(DOTS.high+1)+'" style="--n:'+(w+1)+';--k:'+(size||1)+'"><path d="'+d+'" transform="translate(1 1)" fill="#03090b" fill-opacity=".78"/><path d="'+d+'" fill="currentColor"/></svg>'
+ }
+}
+// The controls of the phone, like the glass of an old pocket game: whole blocks that are lit or dark, a dozen pictures a
+// second. What the thumbs do is read as finely as ever. The handheld and the car use the same ones: the left half steers from wherever the thumb
+// lands, the right half is the pedals. How high the finger stands on a pedal is how far the pedal is down.
+// Up past the end of a pedal are the jets. Above the steering lies the handbrake: touch it, or push up while steering.
+
+if (typeof DOT !== "undefined") window.DOT = DOT;
+})();
+window.fitDeck013 = function(b, top, mobile, training) {
+  var el = document.getElementById("touch343");
+  if (el) el.setAttribute("data-touch-style", window.__mr399TouchStyle);
+  if (window.__mr399TouchStyle === "plate") return window.fitDeck013_plate(b, top, mobile, training);
+  delete b.sill; delete b.rewind; delete b.down;
+  return window.fitDeck013_classic(b, top, mobile, training);
+};
+window.makeGlass013 = function() {
+  var gC = window.makeGlass013_classic();
+  var gP = window.makeGlass013_plate();
+  return new Proxy({}, {
+    get: function(_, k) {
+      var cur = window.__mr399TouchStyle === "plate" ? gP : gC;
+      var val = cur[k];
+      return typeof val === "function" ? val.bind(cur) : val;
+    },
+    set: function(_, k, val) {
+      gC[k] = val; gP[k] = val; return true;
+    }
+  });
+};
 function deck370(tr){
 var LIT='#7ff0de',AMBER='#ffa63e',WARM='#f3e9d3',DIM='#6f918c',OFF='rgba(24,92,86,.62)',ASK='rgba(150,92,30,.72)'
 var D={box:null,hands:new Map(),down:new Set(),amount:{KeyW:0,KeyS:0,Space:0},wheel:{id:null,x:0},at:null,LIT:LIT,AMBER:AMBER,WARM:WARM,DIM:DIM,OFF:OFF,
@@ -1041,10 +1894,11 @@ function pedal(f,x,y){
  codes()
 }
 // The left thumb pulls the handbrake on its bar, or from wherever it steers by going up. It steers on meanwhile.
-function onGrip(x,y){var c=D.box.hand;return x>c.x-30&&x<c.x+c.w+12&&y>c.y-24&&y<c.b+6}
+function onGrip(x,y){var c=D.box.hand,low=D.box.sill===undefined?6:D.box.sill;return x>c.x-30&&x<c.x+c.w+12&&y>c.y-24&&y<c.b+low}
 function pull(f,x,y){
  if(y>f.y)f.y=y
- var on=onGrip(x,y)||f.y-y>(f.codes?36:56)
+ // The handbrake touches the steering: only a thumb that came up on purpose, or began there, takes it.
+ var on=onGrip(x,y)&&(D.box.sill===undefined||f.codes||f.grip||f.y-y>22)||f.y-y>(f.codes?36:56)
  if(on===!!f.codes)return
  f.codes=on?['Space']:null;D.amount.Space=1;codes()
 }
@@ -1062,7 +1916,7 @@ D.press=function(id,x,y,code){
  if(x<(b.upright?Math.min(b.half,b.stop.x-8):b.half)){
   // A second finger on the left can still take the handbrake.
   if(D.wheel.id!==null)return onGrip(x,y)?D.press(id,x,y,'Space'):undefined
-  f.wheel=true;D.wheel.id=id;D.wheel.x=0;D.at=f;D.hands.set(id,f);pull(f,x,y);return f
+  f.wheel=true;f.grip=onGrip(x,y);D.wheel.id=id;D.wheel.x=0;D.at=f;D.hands.set(id,f);pull(f,x,y);return f
  }
  D.hands.set(id,f);pedal(f,x,y);return f
 }
@@ -1161,6 +2015,7 @@ function jets(b,m){
 }
 // Always there, always in the same place.
 D.backBox=function(b){
+ if(b.rewind)return [b.rewind.x,b.rewind.y,b.rewind.w,b.rewind.h]
  if(b.mobile013){var side=52*b.glassScale;return [b.arc.x-side/2,b.back[1]-side/2,side,side]}
  var w=(DOT.wide(tr('REWIND','回溯','巻き戻し'))+30)*D.dot(b);return [b.back[0],b.back[1]-10*q,w,20*q]}
 function rewind(b,m){
@@ -1233,7 +2088,7 @@ function Ue(i){let t=i>>>0;return()=>{t=t+1831565813|0;let e=Math.imul(t^t>>>15,
 var xg={"plain":{"0":[88,"M44 -106Q64 -106 73 -92Q81 -78 81 -53Q81 -29 73 -14Q64 0 44 0Q24 0 16 -14Q7 -29 7 -53Q7 -78 16 -92Q24 -106 44 -106ZM44 -87Q37 -87 33 -83Q29 -78 27 -71Q26 -64 26 -53Q26 -43 27 -35Q29 -28 33 -23Q37 -19 44 -19Q52 -19 56 -23Q60 -28 61 -35Q62 -43 62 -53Q62 -64 61 -71Q60 -78 56 -83Q52 -87 44 -87Z"],"1":[50,"M5 -86V-104H38V0H18V-86Z"],"2":[79,"M13 -23Q26 -34 34 -42Q42 -49 47 -57Q52 -66 52 -74Q52 -81 49 -85Q46 -89 39 -89Q32 -89 28 -85Q25 -80 25 -71H6Q7 -89 16 -97Q25 -106 39 -106Q55 -106 63 -98Q72 -89 72 -75Q72 -64 66 -54Q60 -44 53 -36Q45 -29 33 -18H74V-1H6V-16Z"],"3":[82,"M41 -106Q51 -106 58 -103Q65 -99 69 -93Q72 -87 72 -79Q72 -70 68 -64Q63 -57 57 -55V-55Q65 -52 70 -46Q74 -39 74 -29Q74 -20 70 -14Q67 -7 59 -3Q52 1 42 1Q26 1 16 -7Q7 -16 6 -31H25Q25 -24 29 -20Q34 -16 41 -16Q48 -16 52 -20Q56 -24 56 -31Q56 -39 51 -43Q45 -47 34 -47H30V-63H34Q54 -63 54 -76Q54 -83 50 -86Q47 -89 40 -89Q34 -89 30 -86Q27 -82 26 -77H8Q8 -91 17 -99Q26 -106 41 -106Z"],"4":[91,"M6 -20V-36L51 -103H74V-38H86V-20H74V0H54V-20ZM56 -81 28 -38H56Z"],"5":[88,"M74 -87H30V-62Q33 -66 38 -68Q44 -71 50 -71Q61 -71 68 -66Q74 -61 78 -53Q81 -45 81 -36Q81 -20 72 -10Q63 0 46 0Q31 0 21 -8Q12 -16 11 -29H29Q31 -24 35 -20Q39 -17 46 -17Q54 -17 58 -22Q62 -27 62 -36Q62 -45 58 -50Q54 -54 46 -54Q40 -54 36 -51Q32 -48 31 -43H12V-104H74Z"],"6":[88,"M45 -90Q35 -90 31 -82Q26 -74 26 -56Q29 -62 36 -65Q42 -68 49 -68Q58 -68 65 -64Q72 -60 76 -53Q80 -45 80 -35Q80 -24 76 -16Q72 -9 64 -4Q57 0 46 0Q32 0 24 -6Q16 -13 13 -25Q9 -36 9 -54Q9 -80 18 -93Q27 -106 45 -106Q60 -106 68 -98Q76 -90 77 -78H59Q58 -84 54 -87Q51 -90 45 -90ZM28 -35Q28 -26 33 -22Q37 -17 45 -17Q53 -17 57 -21Q61 -26 61 -34Q61 -42 57 -47Q53 -52 45 -52Q38 -52 33 -48Q28 -43 28 -35Z"],"7":[75,"M71 -89 34 0H15L52 -87H5V-104H71Z"],"8":[88,"M10 -78Q10 -86 14 -92Q18 -98 25 -102Q33 -106 44 -106Q55 -106 63 -102Q70 -98 74 -92Q78 -86 78 -78Q78 -70 74 -64Q70 -58 64 -55Q72 -52 76 -45Q80 -39 80 -30Q80 -20 75 -13Q71 -5 62 -2Q54 2 44 2Q34 2 26 -2Q17 -5 13 -13Q8 -20 8 -30Q8 -39 12 -45Q16 -52 24 -55Q10 -62 10 -78ZM44 -90Q37 -90 33 -86Q29 -82 29 -75Q29 -69 33 -65Q37 -61 44 -61Q51 -61 55 -65Q59 -69 59 -75Q59 -82 55 -86Q51 -90 44 -90ZM26 -30Q26 -23 31 -19Q36 -14 44 -14Q52 -14 57 -19Q61 -23 61 -30Q61 -38 57 -42Q52 -46 44 -46Q36 -46 31 -42Q26 -38 26 -30Z"],"9":[86,"M45 -16Q53 -16 57 -24Q61 -31 61 -48Q58 -44 52 -41Q47 -39 40 -39Q31 -39 24 -42Q17 -46 13 -54Q9 -61 9 -72Q9 -88 18 -97Q27 -106 43 -106Q62 -106 70 -93Q78 -80 78 -54Q78 -36 75 -24Q72 -12 64 -6Q57 0 44 0Q34 0 27 -4Q20 -8 16 -15Q12 -21 12 -29H29Q31 -23 34 -20Q38 -16 45 -16ZM59 -72Q59 -80 55 -85Q51 -89 43 -89Q36 -89 32 -85Q27 -80 27 -72Q27 -64 31 -60Q36 -55 44 -55Q51 -55 55 -59Q59 -64 59 -72Z"],"<":[80,"M70 -94L8 -55V-40L70 0V-20L26 -47L70 -74Z"]," ":[33,""],"A":[98,"M68 -19H30L24 0H4L38 -100H60L95 0H74ZM63 -35 49 -77 35 -35Z"],"B":[88,"M82 -27Q82 -19 78 -13Q75 -7 68 -3Q60 0 51 0H9V-100H49Q59 -100 66 -96Q73 -93 76 -87Q80 -81 80 -74Q80 -65 76 -59Q71 -53 64 -51Q72 -50 77 -43Q82 -36 82 -27ZM29 -58H46Q53 -58 57 -62Q60 -65 60 -71Q60 -77 57 -80Q53 -83 46 -83H29ZM63 -29Q63 -36 59 -39Q55 -43 48 -43H29V-16H48Q55 -16 59 -20Q63 -23 63 -29Z"],"C":[105,"M53 -101Q69 -101 81 -92Q93 -84 98 -69H76Q73 -76 67 -79Q61 -83 53 -83Q45 -83 38 -79Q32 -75 28 -67Q25 -60 25 -50Q25 -40 28 -33Q32 -25 38 -21Q45 -17 53 -17Q61 -17 67 -21Q73 -24 76 -31H98Q93 -16 81 -8Q69 1 53 1Q40 1 29 -6Q18 -12 11 -24Q5 -35 5 -50Q5 -65 11 -76Q18 -88 29 -94Q40 -101 53 -101Z"],"D":[98,"M93 -50Q93 -35 87 -23Q81 -12 69 -6Q58 0 43 0H9V-100H43Q58 -100 69 -93Q81 -87 87 -76Q93 -65 93 -50ZM74 -50Q74 -65 65 -74Q57 -83 42 -83H29V-17H42Q57 -17 65 -26Q74 -34 74 -50Z"],"E":[73,"M29 -83V-58H61V-43H29V-16H65V0H9V-100H65V-83Z"],"F":[73,"M68 -100V-83H29V-58H59V-42H29V0H9V-100Z"],"G":[105,"M76 -70Q73 -76 67 -79Q61 -82 54 -82Q45 -82 38 -78Q32 -74 28 -67Q25 -60 25 -50Q25 -40 28 -33Q32 -25 39 -21Q45 -17 54 -17Q65 -17 72 -23Q79 -29 81 -40H49V-55H100V-38Q98 -28 92 -19Q86 -10 76 -4Q66 1 54 1Q40 1 29 -6Q18 -12 11 -24Q5 -35 5 -50Q5 -65 11 -76Q18 -88 29 -94Q40 -101 54 -101Q70 -101 82 -93Q94 -84 98 -70Z"],"H":[98,"M89 -100V0H70V-42H29V0H9V-100H29V-59H70V-100Z"],"I":[38,"M29 -100V0H9V-100Z"],"J":[78,"M65 -100V-30Q65 -15 57 -7Q49 1 35 1Q22 1 13 -7Q5 -16 5 -30H24Q24 -24 27 -20Q30 -17 35 -17Q40 -17 43 -20Q46 -24 46 -30V-100Z"],"K":[91,"M63 0 29 -44V0H9V-100H29V-55L63 -100H87L47 -50L88 0Z"],"L":[63,"M29 -16H60V0H9V-100H29Z"],"M":[123,"M114 -100V0H94V-65L69 0H54L29 -65V0H9V-100H31L62 -26L92 -100Z"],"N":[101,"M91 0H72L29 -68V0H9V-100H29L72 -31V-100H91Z"],"O":[108,"M5 -50Q5 -65 11 -76Q18 -88 29 -94Q40 -101 54 -101Q67 -101 79 -94Q90 -88 96 -76Q103 -65 103 -50Q103 -35 96 -24Q90 -12 78 -6Q67 1 54 1Q40 1 29 -6Q18 -12 11 -24Q5 -35 5 -50ZM83 -50Q83 -60 79 -68Q76 -75 69 -79Q62 -83 54 -83Q45 -83 39 -79Q32 -75 28 -68Q25 -60 25 -50Q25 -40 28 -33Q32 -25 39 -21Q45 -17 54 -17Q62 -17 69 -21Q76 -25 79 -33Q83 -40 83 -50Z"],"P":[83,"M45 -38H29V0H9V-100H45Q56 -100 64 -96Q71 -92 75 -85Q79 -78 79 -69Q79 -61 76 -54Q72 -47 64 -43Q56 -38 45 -38ZM59 -69Q59 -83 44 -83H29V-54H44Q52 -54 56 -58Q59 -62 59 -69Z"],"Q":[108,"M81 18 66 -1Q60 1 54 1Q40 1 29 -6Q18 -12 11 -24Q5 -35 5 -50Q5 -65 11 -76Q18 -88 29 -94Q40 -101 54 -101Q67 -101 79 -94Q90 -88 96 -76Q103 -65 103 -50Q103 -37 97 -26Q92 -15 83 -8L104 18ZM54 -17Q62 -17 69 -21Q76 -25 79 -33Q83 -40 83 -50Q83 -60 79 -68Q76 -75 69 -79Q62 -83 54 -83Q45 -83 39 -79Q32 -75 28 -68Q25 -60 25 -50Q25 -40 28 -33Q32 -25 39 -21Q45 -17 54 -17Z"],"R":[88,"M59 0 38 -39H29V0H9V-100H45Q56 -100 64 -96Q72 -91 76 -85Q80 -78 80 -69Q80 -59 74 -51Q69 -43 58 -40L81 0ZM29 -54H45Q52 -54 56 -58Q60 -62 60 -69Q60 -75 56 -79Q52 -83 45 -83H29Z"],"S":[83,"M7 -29H28Q28 -23 32 -19Q35 -15 42 -15Q49 -15 53 -19Q56 -22 56 -28Q56 -32 54 -35Q51 -38 47 -39Q43 -41 37 -43Q27 -46 21 -49Q16 -51 11 -57Q7 -63 7 -72Q7 -81 12 -87Q16 -94 23 -98Q31 -101 41 -101Q56 -101 65 -94Q74 -86 75 -73H54Q54 -78 50 -81Q46 -84 40 -84Q34 -84 31 -81Q27 -78 27 -73Q27 -69 30 -66Q32 -63 36 -62Q40 -60 47 -58Q56 -55 62 -52Q68 -50 72 -44Q76 -38 76 -29Q76 -21 72 -14Q68 -7 61 -3Q53 1 42 1Q32 1 24 -3Q16 -6 12 -13Q7 -20 7 -29Z"],"T":[79,"M74 -100V-83H49V0H30V-83H4V-100Z"],"U":[95,"M28 -100V-38Q28 -28 33 -22Q38 -17 48 -17Q57 -17 62 -22Q67 -28 67 -38V-100H86V-38Q86 -25 81 -17Q76 -8 67 -3Q58 1 47 1Q37 1 28 -3Q19 -8 14 -17Q9 -25 9 -38V-100Z"],"V":[97,"M95 -100 60 0H37L2 -100H22L49 -20L75 -100Z"],"W":[140,"M137 -100 111 0H88L70 -71L51 0L29 0L3 -100H24L40 -22L60 -100H81L100 -23L117 -100Z"],"X":[94,"M67 0 46 -34 27 0H6L36 -50L5 -100H27L48 -66L67 -100H88L58 -50L89 0Z"],"Y":[87,"M85 -100 53 -35V0H34V-35L2 -100H23L44 -54L64 -100Z"],"Z":[79,"M29 -17H72V0H7V-15L50 -83H7V-100H72V-84Z"],".":[36,"M6 -11Q6 -16 9 -19Q13 -22 18 -22Q23 -22 26 -19Q30 -16 30 -11Q30 -6 26 -2Q23 1 18 1Q13 1 9 -2Q6 -6 6 -11Z"],",":[35,"M30 -21 14 19H2L11 -21Z"],":":[36,"M6 -11Q6 -16 9 -19Q13 -22 18 -22Q23 -22 26 -19Q30 -16 30 -11Q30 -6 26 -2Q23 1 18 1Q13 1 9 -2Q6 -6 6 -11ZM6 -70Q6 -75 9 -78Q13 -81 18 -81Q23 -81 26 -78Q30 -75 30 -70Q30 -65 26 -61Q23 -58 18 -58Q13 -58 9 -61Q6 -65 6 -70Z"],"/":[67,"M61 -135 24 26H5L42 -135Z"],"-":[80,"M68 -59V-43H10V-59Z"],"+":[92,"M81 -42H55V-14H37V-42H11V-59H37V-87H55V-59H81Z"],"%":[114,"M27 -102Q36 -102 43 -95Q49 -89 49 -78Q49 -67 43 -61Q36 -55 27 -55Q17 -55 11 -61Q5 -67 5 -78Q5 -89 11 -95Q17 -102 27 -102ZM93 -100 39 0H21L74 -100ZM19 -78Q19 -67 27 -67Q30 -67 32 -70Q35 -73 35 -78Q35 -90 27 -90Q19 -90 19 -78ZM87 -45Q97 -45 103 -39Q108 -33 108 -22Q108 -11 103 -4Q97 2 87 2Q77 2 71 -4Q65 -11 65 -22Q65 -33 71 -39Q77 -45 87 -45ZM79 -22Q79 -10 87 -10Q94 -10 94 -22Q94 -33 87 -33Q79 -33 79 -22Z"],"(":[66,"M15 -51Q15 -75 22 -97Q30 -118 45 -132H64V-130Q49 -115 41 -94Q33 -73 33 -51Q33 -29 41 -9Q48 11 62 26V28H43Q29 15 22 -6Q15 -27 15 -51Z"],")":[66,"M5 28V26Q18 11 26 -9Q33 -29 33 -51Q33 -73 25 -94Q18 -115 2 -130V-132H22Q36 -118 44 -97Q52 -75 52 -51Q52 -27 44 -6Q37 15 24 28Z"],"'":[27,"M22 -114 20 -84H7L5 -114Z"]},"serif":{"L":[72,"M5 1Q4 1 3 0Q3 -1 3 -2Q3 -3 3 -3Q4 -4 5 -5Q9 -6 11 -8Q13 -10 13 -15V-85Q13 -88 12 -90Q12 -92 10 -93Q8 -94 5 -95Q2 -96 2 -98Q2 -100 3 -100Q4 -101 5 -101Q8 -101 11 -101Q14 -100 17 -100Q20 -100 22 -100Q25 -100 28 -100Q31 -100 35 -100Q38 -101 41 -101Q42 -101 43 -100Q43 -100 43 -98Q43 -97 42 -96Q42 -96 40 -95Q35 -94 34 -92Q32 -90 32 -85V-16Q32 -12 33 -10Q35 -8 39 -8H51Q54 -8 56 -9Q58 -10 60 -12Q62 -14 64 -18Q65 -21 66 -24Q68 -27 68 -28Q69 -29 70 -29Q71 -29 71 -28Q71 -27 71 -26Q71 -26 71 -25Q71 -24 71 -23Q70 -18 69 -15Q69 -12 68 -9Q68 -6 67 -2Q67 -1 67 0Q66 1 65 1Q63 1 58 1Q53 0 47 0Q41 0 34 0Q28 0 23 0Q20 0 17 0Q13 0 10 1Q7 1 5 1Z"],"U":[92,"M46 2Q34 2 27 -3Q19 -8 15 -17Q11 -27 11 -39V-83Q11 -87 9 -91Q8 -94 5 -95Q1 -96 1 -98Q1 -100 2 -100Q3 -101 5 -101Q8 -101 13 -100Q17 -100 21 -100Q24 -100 29 -100Q34 -101 37 -101Q39 -101 40 -100Q40 -100 40 -98Q40 -97 39 -96Q37 -95 35 -94Q33 -93 32 -90Q30 -87 30 -82V-42Q30 -31 33 -24Q36 -18 40 -14Q45 -11 50 -11Q61 -11 67 -20Q72 -28 72 -45Q72 -49 72 -54Q72 -59 72 -64Q72 -70 72 -74Q72 -81 71 -85Q71 -89 69 -91Q68 -93 66 -95Q64 -96 63 -96Q61 -97 61 -98Q61 -100 62 -100Q63 -100 64 -100Q69 -100 71 -100Q73 -100 76 -100Q79 -100 80 -100Q82 -100 83 -101Q85 -101 87 -101Q89 -101 90 -100Q91 -100 91 -98Q91 -96 87 -95Q83 -94 82 -91Q80 -87 80 -82Q79 -70 79 -60Q79 -50 79 -40Q79 -28 75 -18Q70 -9 63 -3Q55 2 46 2Z"],"N":[100,"M84 3Q82 3 79 1Q75 -2 71 -8Q68 -12 65 -16Q62 -21 58 -25Q55 -30 51 -35Q47 -40 44 -45Q40 -50 37 -54Q33 -59 30 -64Q27 -68 24 -72Q24 -73 23 -73Q22 -74 22 -74Q22 -74 21 -73Q21 -72 21 -71Q21 -64 21 -54Q21 -45 22 -35Q22 -25 22 -17Q22 -12 24 -9Q27 -6 32 -5Q33 -5 34 -4Q35 -3 35 -2Q35 -1 34 0Q33 0 32 0Q29 0 26 0Q24 0 23 0Q21 0 18 0Q16 0 13 0Q11 0 9 0Q7 0 7 0Q6 0 5 0Q4 -1 4 -2Q4 -3 5 -4Q6 -4 7 -5Q10 -6 12 -10Q13 -13 13 -18Q14 -23 14 -33Q15 -42 15 -54Q16 -66 16 -78Q16 -86 13 -90Q9 -93 5 -95Q4 -96 2 -97Q1 -97 1 -99Q1 -100 2 -101Q3 -101 4 -101Q7 -101 9 -101Q12 -101 15 -101Q18 -101 22 -101Q25 -100 28 -100Q29 -100 30 -100Q30 -100 31 -99Q34 -95 37 -90Q40 -86 43 -81Q47 -76 50 -71Q54 -66 57 -61Q61 -56 64 -51Q68 -47 71 -42Q74 -38 77 -34Q77 -33 78 -33Q78 -32 79 -32Q80 -32 80 -34Q80 -39 80 -45Q80 -52 80 -59Q80 -66 80 -73Q80 -80 80 -85Q79 -90 77 -92Q75 -94 70 -95Q69 -95 68 -96Q67 -97 67 -98Q67 -99 68 -100Q69 -100 70 -100Q73 -100 75 -100Q77 -100 79 -100Q80 -100 82 -100Q85 -100 86 -100Q88 -100 90 -101Q92 -101 95 -101Q97 -101 98 -100Q98 -100 98 -98Q98 -96 95 -95Q91 -94 89 -92Q87 -90 87 -86Q87 -80 87 -74Q87 -68 87 -61Q86 -54 86 -48Q86 -41 86 -35Q86 -29 86 -24Q86 -21 86 -17Q87 -12 87 -9Q87 -5 87 -4Q87 0 86 1Q85 3 84 3Z"],"E":[71,"M5 1Q4 1 3 0Q2 -1 2 -2Q2 -4 5 -5Q9 -6 11 -8Q13 -10 13 -15V-85Q13 -90 11 -92Q10 -94 5 -95Q4 -96 3 -97Q2 -97 2 -98Q2 -99 3 -100Q4 -101 5 -101Q8 -101 11 -101Q15 -100 18 -100Q21 -100 24 -100Q30 -100 37 -100Q45 -100 50 -100Q54 -100 57 -101Q59 -102 60 -102Q61 -102 62 -101Q63 -100 63 -99Q63 -93 64 -88Q65 -83 65 -79Q65 -77 64 -76Q64 -76 63 -76Q63 -76 62 -76Q61 -77 61 -78Q60 -82 59 -85Q58 -88 56 -89Q55 -91 53 -92Q51 -94 48 -94H38Q36 -94 34 -92Q32 -90 32 -87V-58Q32 -56 33 -55Q33 -54 35 -54H46Q49 -54 50 -57Q52 -60 53 -64Q54 -67 55 -67Q56 -67 56 -66Q57 -65 57 -63Q57 -61 56 -59Q56 -57 56 -55Q56 -53 56 -51Q56 -49 56 -47Q56 -45 56 -42Q56 -40 57 -38Q57 -36 56 -35Q56 -34 55 -34Q53 -34 53 -38Q51 -43 50 -45Q49 -48 46 -48H35Q33 -48 33 -47Q32 -46 32 -44V-15Q32 -10 33 -8Q35 -7 38 -7H49Q52 -7 54 -7Q56 -8 58 -10Q60 -12 62 -15Q64 -19 65 -22Q66 -23 66 -24Q67 -24 68 -24Q68 -24 68 -23Q69 -22 69 -21Q69 -19 68 -15Q68 -12 67 -9Q66 -5 65 -1Q65 0 64 0Q63 1 62 1Q61 1 56 1Q52 0 46 0Q40 0 34 0Q27 0 22 0Q20 0 17 0Q14 0 11 1Q8 1 5 1Z"],"X":[92,"M3 1Q2 1 0 1Q-1 0 -1 -1Q-1 -3 0 -3Q1 -4 3 -5Q5 -5 8 -7Q10 -9 13 -12Q15 -15 18 -19L33 -43Q34 -46 35 -48Q35 -51 33 -54L15 -85Q14 -87 12 -89Q11 -91 9 -93Q8 -94 5 -95Q4 -96 3 -96Q2 -97 2 -98Q2 -100 3 -100Q4 -101 5 -101Q10 -101 16 -100Q22 -100 28 -100Q32 -100 36 -100Q40 -101 44 -101Q45 -101 46 -100Q47 -100 47 -98Q47 -97 46 -96Q45 -96 44 -95Q40 -94 38 -93Q36 -92 36 -89Q36 -87 38 -84L50 -64Q51 -62 52 -62Q53 -61 54 -63L64 -81Q66 -84 67 -86Q67 -88 67 -89Q67 -91 66 -93Q65 -94 62 -95Q61 -96 59 -96Q58 -97 58 -98Q58 -100 59 -100Q60 -100 62 -100Q64 -100 66 -100Q68 -100 69 -100Q71 -100 73 -100Q77 -100 80 -101Q82 -101 86 -101Q87 -101 88 -101Q90 -100 90 -99Q90 -97 89 -97Q87 -96 86 -96Q83 -94 80 -92Q77 -89 75 -85L58 -59Q57 -57 56 -55Q56 -54 58 -51L78 -15Q80 -11 83 -9Q85 -6 87 -5Q89 -5 90 -4Q92 -3 92 -1Q92 0 91 0Q90 1 88 1Q84 1 80 1Q76 0 72 0Q68 0 64 0Q61 0 57 0Q53 0 50 0Q49 0 48 0Q46 -1 46 -2Q46 -3 48 -4Q49 -5 50 -5Q52 -6 55 -7Q57 -9 57 -11Q57 -12 57 -13Q56 -14 56 -15L42 -39Q41 -41 40 -42Q39 -42 37 -39L25 -18Q24 -15 24 -13Q23 -11 23 -10Q24 -8 25 -7Q26 -5 29 -5Q30 -5 32 -4Q33 -3 33 -2Q33 0 32 0Q31 0 29 0Q26 0 22 0Q19 0 17 0Q13 0 10 1Q7 1 3 1Z"],"M":[113,"M5 0Q4 0 3 0Q2 -1 2 -2Q2 -3 4 -3Q5 -4 6 -4Q9 -6 11 -9Q13 -12 14 -17Q14 -24 15 -34Q16 -44 17 -56Q18 -68 18 -80Q18 -81 18 -82Q18 -83 18 -85Q18 -88 18 -89Q17 -91 15 -92Q14 -93 12 -94Q10 -95 8 -96Q7 -96 6 -97Q5 -98 5 -99Q5 -100 6 -101Q7 -101 9 -101Q10 -101 13 -101Q16 -101 19 -101Q22 -101 26 -100Q29 -100 32 -100Q33 -100 34 -99Q35 -99 35 -98Q36 -95 37 -92Q37 -89 38 -86L56 -32Q56 -32 57 -32Q57 -32 58 -32L75 -83Q76 -89 77 -92Q77 -96 78 -98Q78 -100 80 -100H85Q90 -100 96 -101Q101 -101 104 -101Q106 -101 107 -101Q108 -100 108 -99Q108 -98 107 -97Q106 -96 105 -96Q104 -96 103 -95Q102 -94 101 -94Q98 -92 97 -90Q95 -87 95 -82Q96 -71 96 -63Q96 -54 97 -47Q97 -40 97 -33Q98 -25 98 -15Q98 -11 101 -9Q103 -6 107 -5Q108 -4 109 -4Q110 -3 110 -2Q110 -1 109 0Q109 0 108 0Q105 0 101 0Q98 0 94 0Q91 0 89 0Q86 0 83 0Q80 0 77 0Q74 0 71 0Q70 0 69 0Q68 -1 68 -2Q68 -3 69 -4Q70 -5 71 -5Q76 -6 78 -8Q79 -10 79 -15Q79 -24 79 -34Q78 -43 78 -53Q78 -62 78 -70Q78 -71 77 -71Q77 -71 76 -70L53 0Q52 2 51 2Q50 1 49 0Q43 -18 37 -35Q30 -53 24 -70Q24 -71 23 -71Q23 -70 22 -69Q22 -61 22 -52Q22 -43 22 -33Q22 -24 22 -16Q22 -12 24 -9Q26 -6 31 -5Q32 -5 33 -4Q34 -3 34 -2Q34 -1 33 0Q32 0 31 0Q28 0 26 0Q24 0 23 0Q21 0 19 0Q16 0 13 0Q10 0 8 0Q6 0 5 0Z"],"o":[62,"M29 2Q22 2 16 -2Q10 -6 6 -13Q3 -21 3 -30Q3 -37 5 -44Q7 -51 11 -56Q15 -61 21 -64Q26 -67 32 -67Q40 -67 46 -62Q52 -58 55 -50Q59 -43 59 -34Q59 -25 56 -16Q52 -8 46 -3Q39 2 29 2ZM32 -5Q34 -5 36 -6Q38 -7 39 -10Q41 -13 41 -18Q42 -24 42 -31Q42 -39 40 -46Q39 -52 36 -56Q34 -60 30 -60Q28 -60 26 -59Q25 -58 24 -57Q22 -54 21 -48Q20 -42 20 -34Q20 -26 21 -20Q23 -13 26 -9Q28 -5 32 -5Z"],"n":[70,"M5 0Q4 0 3 0Q3 -1 3 -2Q3 -3 3 -4Q4 -4 5 -5Q7 -6 9 -7Q10 -8 10 -11V-46Q10 -49 9 -52Q8 -54 6 -54Q6 -55 5 -55Q5 -56 5 -57Q5 -59 6 -60Q10 -61 15 -63Q20 -65 24 -68Q24 -68 25 -68Q26 -69 26 -69Q27 -69 27 -68Q27 -68 27 -67Q27 -66 27 -63Q27 -60 27 -58Q27 -58 27 -57Q27 -56 27 -56Q31 -61 35 -64Q40 -66 45 -66Q52 -66 56 -61Q60 -55 60 -44V-11Q60 -8 62 -7Q63 -6 65 -5Q66 -4 67 -4Q68 -3 68 -2Q68 -1 67 0Q66 0 65 0Q63 0 61 0Q59 0 57 0Q55 0 52 0Q50 0 48 0Q46 0 44 0Q42 0 40 0Q39 0 38 0Q37 -1 37 -2Q37 -3 38 -4Q39 -4 40 -5Q42 -6 43 -7Q44 -8 44 -11V-41Q44 -47 42 -50Q40 -54 36 -54Q34 -54 32 -53Q29 -52 27 -50Q27 -49 26 -48Q26 -48 26 -47V-11Q26 -8 28 -7Q29 -6 31 -5Q33 -4 33 -2Q33 -1 32 0Q32 0 31 0Q29 0 26 0Q24 0 23 0Q21 0 18 0Q16 0 14 0Q12 0 10 0Q8 0 5 0Z"]," ":[29,""],"R":[94,"M79 3Q73 3 69 1Q64 -1 61 -4Q58 -7 56 -11Q53 -15 51 -20Q48 -24 46 -30Q43 -35 41 -42Q40 -45 37 -46Q36 -47 35 -48Q34 -48 33 -48Q33 -48 32 -47Q32 -46 32 -45V-15Q32 -11 34 -8Q36 -6 41 -5Q43 -5 43 -4Q44 -3 44 -2Q44 -1 43 0Q43 0 42 0Q39 0 35 0Q32 0 28 0Q25 0 23 0Q20 0 17 0Q14 0 11 0Q7 0 5 0Q4 0 3 0Q2 -1 2 -2Q2 -4 5 -5Q9 -6 11 -8Q13 -10 13 -15V-84Q13 -88 12 -90Q12 -92 10 -93Q9 -94 6 -95Q4 -96 3 -97Q3 -97 3 -98Q3 -99 3 -100Q4 -101 5 -101Q9 -101 12 -100Q14 -100 17 -100Q19 -100 22 -100Q25 -100 27 -100Q29 -100 32 -101Q35 -101 39 -101Q53 -101 61 -95Q69 -89 69 -76Q69 -69 67 -65Q64 -60 60 -57Q57 -54 53 -52Q53 -52 53 -52Q53 -51 53 -51Q57 -44 60 -37Q64 -31 67 -26Q71 -20 75 -16Q79 -11 84 -10Q88 -9 92 -9Q94 -9 94 -6Q94 -3 92 -1Q90 1 87 2Q84 3 79 3ZM37 -53Q41 -53 44 -55Q47 -58 49 -63Q51 -67 51 -73Q51 -80 49 -85Q48 -90 45 -92Q42 -94 37 -94Q34 -94 33 -92Q32 -89 32 -80Q32 -77 32 -71Q32 -66 32 -58Q32 -55 33 -54Q34 -53 37 -53Z"],"a":[54,"M16 2Q13 2 10 0Q7 -2 5 -5Q4 -8 4 -12Q4 -17 6 -21Q9 -24 14 -27L25 -33Q27 -35 28 -36Q29 -37 29 -40L29 -48Q29 -53 27 -55Q26 -58 23 -58Q22 -58 20 -57Q19 -56 18 -55Q17 -54 17 -54Q17 -53 17 -52Q17 -51 17 -50Q17 -48 17 -47Q17 -46 15 -45Q13 -44 11 -42Q8 -41 6 -41Q5 -41 5 -42Q4 -43 4 -44Q4 -47 5 -49Q7 -52 10 -55Q13 -58 17 -61Q21 -63 24 -65Q28 -66 31 -66Q37 -66 41 -61Q45 -56 45 -47L44 -16Q44 -12 45 -10Q47 -8 48 -8Q50 -8 52 -10Q53 -10 53 -10Q54 -10 54 -10Q54 -9 54 -8Q54 -6 52 -4Q50 -1 47 1Q45 2 42 2Q35 2 30 -7H30Q26 -2 23 0Q20 2 16 2ZM23 -8Q25 -8 25 -8Q26 -9 27 -10Q28 -11 28 -12Q28 -13 28 -14L28 -25Q28 -27 28 -27Q28 -28 27 -28Q27 -28 27 -28Q26 -27 26 -27Q22 -25 20 -23Q19 -20 19 -16Q19 -11 20 -9Q22 -8 23 -8Z"],"l":[35,"M4 0Q3 0 3 0Q2 -1 2 -2Q2 -3 3 -4Q3 -4 5 -5Q7 -6 8 -6Q9 -7 9 -11V-85Q9 -89 9 -92Q8 -95 5 -96Q3 -96 3 -98Q3 -100 4 -100Q8 -101 11 -103Q15 -104 18 -106Q22 -107 24 -108Q24 -108 25 -108Q26 -108 26 -108Q26 -107 26 -107Q26 -106 26 -103Q26 -100 26 -96V-11Q26 -8 27 -7Q28 -6 30 -5Q32 -4 32 -4Q33 -3 33 -2Q33 -1 32 0Q32 0 31 0Q28 0 26 0Q24 0 22 0Q19 0 17 0Q15 0 13 0Q11 0 9 0Q7 0 4 0Z"],"y":[59,"M10 44Q7 44 4 41Q1 38 1 34Q1 31 3 28Q4 25 6 25Q8 25 10 26Q12 27 14 27Q16 26 17 26Q18 25 19 22Q19 21 20 19Q21 17 22 14Q23 12 25 7Q26 3 26 0Q26 -2 26 -4Q25 -6 24 -8L9 -51Q8 -54 7 -57Q6 -59 3 -60Q2 -61 1 -61Q1 -62 1 -63Q1 -64 2 -65Q3 -65 4 -65Q7 -65 9 -65Q11 -65 13 -65Q14 -64 16 -64Q18 -64 20 -65Q22 -65 24 -65Q26 -65 29 -65Q30 -65 31 -65Q32 -64 32 -63Q32 -62 31 -61Q30 -61 29 -60Q28 -59 27 -58Q26 -57 26 -54Q26 -53 27 -51Q27 -50 28 -47L35 -24Q35 -23 36 -23Q36 -23 36 -24L42 -47Q43 -49 43 -50Q43 -52 43 -54Q43 -56 42 -58Q41 -59 40 -60Q39 -60 38 -61Q37 -62 37 -63Q37 -64 38 -65Q39 -65 40 -65Q43 -65 45 -65Q47 -64 48 -64Q50 -64 51 -65Q52 -65 53 -65Q55 -65 57 -65Q58 -65 59 -65Q60 -64 60 -63Q60 -62 59 -61Q59 -61 58 -60Q55 -59 53 -57Q52 -54 50 -50L32 5Q31 8 30 11Q29 15 27 19Q26 23 25 27Q23 31 22 34Q20 39 17 41Q14 44 10 44Z"]}};
 var Jx=new Map;
 var $x={console:7,plain:5,serif:1};
-var lex134={"SELF TEST PASSED":["自检通过","自己診断完了"],"DRIVER ALIAS":["驾驶员代号","ドライバー名"],"MAIN BUS":["主总线","メインバス"],"JET CONTROL":["喷气控制","噴射制御"],"VEHICLE READY":["车辆就绪","走行準備完了"],"ACCELERATE":["加速","加速"],"STEER LEFT":["向左转","左に曲がる"],"STEER RIGHT":["向右转","右に曲がる"],"BRAKE":["刹车","ブレーキ"],"DRIFT RIGHT":["向右漂移","右ドリフト"],"W TO PULL OUT":["按W驶出","W で脱出"],"JETS: LAND FASTER":["喷气加速落地","噴射で着地を早める"],"JETS: BOOST":["喷气加速","噴射で加速"],"JETS: HARD BRAKE":["喷气制动","噴射で急制動"],"HOLD TO REWIND":["按住回溯","長押しで巻き戻す"],"FREE RUN":["自由驾驶","フリー走行"],"PASSED +500":["超车 +500","追い越し +500"],"ALL SYSTEMS READY":["系统就绪","準備完了"],"SPEED":["速度","速度"],"SCORE":["得分","得点"],"TIME":["时间","時間"],"ONBOARD TRAINING SIMULATOR":["车载驾驶训练模拟器","車載訓練シミュレーター"],"ENTER SKIP TO COCKPIT":["回车 跳至座舱","Enter で操縦席へ"],"MENU SKIP TO COCKPIT":["Menu 跳至座舱","Menu で操縦席へ"],"HOLD R TO REWIND":["按住R回溯","R 長押しで巻き戻す"],"W TO DRIVE":["按W行驶","W で発進"],"PASSED":["超车","追い越し"],"TIME UP":["时间到","時間切れ"],"NEW BEST":["新纪录","自己ベスト"],"ESC MENU":["Esc 菜单","Esc 戻る"],"ENTER AGAIN":["回车重试","Enter 再挑戦"],"GO":["出发","スタート"]};
+var lex134={"SELF TEST PASSED":["自检通过","自己診断完了"],"G15 ZHANGCHA-ENCHENG":["张槎→恩城高速","張槎→恩城高速"],"DRIVER ALIAS":["驾驶员代号","ドライバー名"],"MAIN BUS":["主总线","メインバス"],"JET CONTROL":["喷气控制","噴射制御"],"VEHICLE READY":["车辆就绪","走行準備完了"],"ACCELERATE":["加速","加速"],"STEER LEFT":["向左转","左に曲がる"],"STEER RIGHT":["向右转","右に曲がる"],"BRAKE":["刹车","ブレーキ"],"DRIFT RIGHT":["向右漂移","右ドリフト"],"W TO PULL OUT":["按W驶出","W で脱出"],"JETS: LAND FASTER":["喷气加速落地","噴射で着地を早める"],"JETS: BOOST":["喷气加速","噴射で加速"],"JETS: HARD BRAKE":["喷气制动","噴射で急制動"],"HOLD TO REWIND":["按住回溯","長押しで巻き戻す"],"FREE RUN":["自由驾驶","フリー走行"],"PASSED +500":["超车 +500","追い越し +500"],"ALL SYSTEMS READY":["系统就绪","準備完了"],"SPEED":["速度","速度"],"SCORE":["得分","得点"],"TIME":["时间","時間"],"ONBOARD TRAINING SIMULATOR":["车载驾驶训练模拟器","車載訓練シミュレーター"],"ENTER SKIP TO COCKPIT":["回车 跳至座舱","Enter で操縦席へ"],"MENU SKIP TO COCKPIT":["Menu 跳至座舱","Menu で操縦席へ"],"HOLD R TO REWIND":["按住R回溯","R 長押しで巻き戻す"],"W TO DRIVE":["按W行驶","W で発進"],"PASSED":["超车","追い越し"],"TIME UP":["时间到","時間切れ"],"NEW BEST":["新纪录","自己ベスト"],"ESC MENU":["Esc 菜单","Esc 戻る"],"ENTER AGAIN":["回车重试","Enter 再挑戦"],"GO":["出发","スタート"]};
 var valid134=s=>typeof s==='string'&&/^[\p{L}\p{N}][\p{L}\p{N} _.-]{0,11}$/u.test(s);
 var choose134=(c,j)=>lang134===1?c:j;
 var checkEnglish346=false;
@@ -1438,7 +2293,7 @@ var race360=arcade360({lang:M.lang,pad:pad,wheel:deck.wheel,
 var arc=new race360.Arcade(function(){try{touched&&navigator.vibrate&&navigator.vibrate(14)}catch(e){}})
 var say=race360.say,first=!M.seen||!M.pilot
 arc.begin(true)
-// The first time: self test, explicit language choice, callsign, logo. Then the race until the car is ready.
+// The first time: self test, explicit language choice, callsign, logo. Hold the logo until the 3D menu is ready.
 // Later, with the car there, an upright phone only asks to be turned.
 var mode=first?'check':'race',linked=false,touched=false,clock=0,turned=0,ended=0,since=0,gone=0,steered=0,count=0,spun=false
 function intro(){return mode==='check'||mode==='language'||mode==='ident'||mode==='name'}
@@ -1447,14 +2302,13 @@ var root=document.createElement('div'),panel=document.createElement('canvas'),tu
 root.id='hand360';root.hidden=true;root.setAttribute('role','application');root.setAttribute('aria-label','LUNEX HS-1')
 var glass013=window.makeGlass013(),controls013=document.createElement('canvas'),panelKey013=''
 controls013.className='glass013';controls013.setAttribute('aria-hidden','true')
-LIT='#b3d3ff';DIM='#8cacd6';OFF='#253956';WARM='#f3f7ff';AMBER=WARM;TEAL=LIT
+LIT='#a4efe4';DIM='#93b3b3';OFF='#1c383c';WARM='#eef4f2';AMBER=WARM;TEAL=LIT
 panel.className='panel360';root.append(panel,controls013,tube);document.body.append(root)
 // The callsign is typed on the phone's own keyboard. What is typed shows on the tube.
 var field=document.createElement('input'),wrong=false
 field.type='text';field.maxLength=12;field.autocomplete='off';field.spellcheck=false;field.hidden=true;field.enterKeyHint='go'
 field.setAttribute('autocapitalize','characters');field.setAttribute('aria-label',tr('Driver alias','驾驶员代号','ドライバー名'))
 root.append(field)
-var version360=document.createElement('div');version360.className='version360';version360.textContent=document.querySelector('#init348 .version360').textContent;version360.hidden=true;root.append(version360)
 ;['pointerdown','pointermove','pointerup','touchstart'].forEach(function(n){field.addEventListener(n,function(e){e.stopPropagation();wake()})})
 field.addEventListener('focus',function(){setTimeout(function(){try{field.setSelectionRange(0,99)}catch(e){}},0)})
 field.addEventListener('input',function(){wrong=false})
@@ -1463,51 +2317,16 @@ field.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Ent
 sheet.width=512;sheet.height=400
 var ink=sheet.getContext('2d'),pen=panel.getContext('2d')
 
-// ---- the glass
-var gl=null,flat=null,glass=null
-function setGlass(){
- try{gl=tube.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'})}catch(e){}
- if(!gl){plain();return}
- var make=function(kind,text){var s=gl.createShader(kind);gl.shaderSource(s,text);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
- try{
-  var prog=gl.createProgram()
-  gl.attachShader(prog,make(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}'))
-  gl.attachShader(prog,make(gl.FRAGMENT_SHADER,[
-  'precision highp float;varying vec2 v;uniform sampler2D pic;uniform float t,px;',
-  'float h(vec2 p){p=fract(p*vec2(.1031,.1137));p+=dot(p,p.yx+33.3);return fract((p.x+p.y)*p.x);}',
-  'vec3 at(vec2 w){vec2 u=w*.5+.5;u.y=1.-u.y;vec2 a=step(vec2(0.),u)*step(u,vec2(1.));return texture2D(pic,u).rgb*a.x*a.y;}',
-  'void main(){',
-  ' vec2 w=v*(1.+vec2(.034,.048)*v.yx*v.yx)*1.045;',
-  ' vec3 c=at(w),g=vec3(0.);',
-  ' for(int i=0;i<8;i++){float a=float(i)*.7854;vec2 d=vec2(cos(a)*.78,sin(a));g+=at(w+d*.013)+.7*at(w+d*.031);}',
-  ' g/=8.;',
-  // the beam writes 200 lines, wider where it is bright
-  ' float light=dot(c,vec3(.35,.5,.15)),line=.5+.5*cos(w.y*628.32);',
-  ' c*=mix(.66+.34*light,1.16,line);',
-  ' float m=mod(floor(gl_FragCoord.x/px),3.);',
-  ' c*=vec3(m<.5?1.18:.9,m>.5&&m<1.5?1.14:.92,m>1.5?1.2:.9);',
-  ' c=c*.98+g*.26;',
-  ' float roll=fract(w.y*.5-t*.11);c*=1.+.035*smoothstep(.0,.06,roll)*smoothstep(.2,.06,roll);',
-  ' c+=(h(gl_FragCoord.xy+fract(t)*91.)-.5)*.045;',
-  ' vec2 q=abs(v)-vec2(.83,.80);float r=length(max(q,0.)*vec2(1.,1.))/.165;',
-  ' c*=1.-smoothstep(.86,1.,r);c*=1.-.34*pow(length(v*vec2(.72,.74)),3.);',
-  // a little of the room on the glass
-  ' float sheen=smoothstep(.55,0.,length((v-vec2(-.55,.95))*vec2(.55,1.5)));c+=vec3(.018,.024,.026)*sheen;',
-  ' gl_FragColor=vec4(max(c,0.)+vec3(.006,.008,.009)*(1.-smoothstep(.86,1.,r)),1.);}'].join('\n')))
-  gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error('link')
-  gl.useProgram(prog)
-  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)
-  gl.enableVertexAttribArray(0);gl.bindAttribLocation(prog,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(prog,'p'),2,gl.FLOAT,false,0,0)
-  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
-  for(var pair of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,pair[0],pair[1])
-  glass={t:gl.getUniformLocation(prog,'t'),px:gl.getUniformLocation(prog,'px')}
- }catch(e){console.warn('glass',e);gl=null;plain()}
+// A single 2D tube while the 3D renderer warms up. The scan mask is static CSS.
+var screen403=document.createElement('div')
+screen403.className='tube403'
+root.insertBefore(screen403,tube);screen403.append(tube)
+var flat=tube.getContext('2d',{alpha:false})
+function releasePanel403(){
+ if(api.up||fading)return
+ box=deck.box=null;panelKey013=''
+ for(const c of [tube,panel,controls013,sheet])c.width=c.height=1
 }
-// Without shaders the picture still stands, only flat.
-function plain(){
- var c=document.createElement('canvas');tube.replaceWith(c);tube=c;tube.className='flat360';flat=tube.getContext('2d');box=null
-}
-tube.addEventListener('webglcontextlost',function(e){e.preventDefault();if(gl){gl=null;plain()}})
 
 // ---- where everything is
 var box=null
@@ -1556,30 +2375,27 @@ function layout(){
  b.mobile013=true
  box=deck.box=b
  field.style.cssText='left:'+(b.tube[0]+b.tube[2]*.06)+'px;top:'+(b.tube[1]+b.tube[3]*.3)+'px;width:'+b.tube[2]*.88+'px;height:'+b.tube[3]*.36+'px'
- tube.style.cssText='left:'+b.tube[0]+'px;top:'+b.tube[1]+'px;width:'+b.tube[2]+'px;height:'+b.tube[3]+'px'
- var dpr=Math.min(3,window.devicePixelRatio||1),d=Math.min(dpr,Math.sqrt(4.5e6/(s.w*s.h)))
+ screen403.style.cssText='left:'+b.tube[0]+'px;top:'+b.tube[1]+'px;width:'+b.tube[2]+'px;height:'+b.tube[3]+'px'
+ var dpr=Math.min(M.safe?1.25:2,window.devicePixelRatio||1),d=Math.min(dpr,Math.sqrt(4.5e6/(s.w*s.h)))
  b.d=d;b.text=s.upright&&s.w>=600?1.35:1;panel.width=Math.round(s.w*d);panel.height=Math.round(s.h*d)
  var px=Math.min(d,1.8,Math.sqrt(1550000/(s.w*s.h)))
  controls013.width=Math.round(s.w*px);controls013.height=Math.round(s.h*px)
  panelKey013='';deck.syncDots01(b)
  b.fine=Math.max(1,Math.round(dpr/2))
  tube.width=Math.round(b.tube[2]*dpr);tube.height=Math.round(b.tube[3]*dpr)
- if(gl)gl.viewport(0,0,tube.width,tube.height)
- version360.style.left=b.link[0]+'px';version360.style.top=(b.link[1]+11*deck.dot(b)+8)+'px'
- version360.style.width=b.link[2]+'px'
- version360.style.fontSize=!b.upright&&b.link[2]<150?'10px':'12px'
+ if(sheet.width!==512){sheet.width=512;sheet.height=400}
  deck.to=null
 }
 
 // ---- fingers. The left half steers from wherever the thumb lands, the right half is the pedals.
 var tapped=null
 deck.changed=function(now,was){
- if(mode==='turn'||intro())return
+ if(first||mode==='turn'||intro())return
  was.forEach(function(c){if(!now.has(c))arc.release(c)})
  now.forEach(function(c){if(!was.has(c))arc.press(c)})
 }
 function letGo(){tapped=null;pick=null;deck.clear()}
-function rewindShown(){return mode!=='turn'&&!intro()}
+function rewindShown(){return !first&&mode!=='turn'&&!intro()}
 function wake(){var c=M.audio;if(c&&c.state!=='running'&&!document.hidden)try{c.resume().catch(function(){})}catch(e){}}
 function start(e){
  e.preventDefault();wake()
@@ -1587,6 +2403,7 @@ function start(e){
  var b=box,x=e.clientX,y=e.clientY,f
  try{root.setPointerCapture(e.pointerId)}catch(err){}
  var t=b.tube,onTube=x>t[0]&&x<t[0]+t[2]&&y>t[1]&&y<t[1]+t[3]
+ if(first&&(mode==='link'||mode==='ready'))return
  if(mode==='ready'&&x>b.w-120&&(b.upright?y>b.foot-34:y<b.link[1]+18)){M.step('skip');go();return}
  if(mode==='check'||mode==='ident'){next();return}
  if(mode==='language'){
@@ -1664,6 +2481,7 @@ function named(){
 function play(){
  since=clock;deck.to=null
  if(linked){touched=false;ready();return}
+ if(first){letGo();mode='link';return}
  mode='race';ended=0;arc.begin(true);deck.down.forEach(function(c){arc.press(c)})
 }
 // Whoever is driving gets three seconds and keeps the points. The race goes on under the count.
@@ -1678,6 +2496,7 @@ function go(){
 function race(dt){
  if(mode==='check'&&clock-since>2.25||mode==='ident'&&clock-since>3.1)next()
  if(mode==='turn'||intro())return
+ if(first){if(mode==='ready'&&clock-since>.25)go();return}
  if(deck.down.has('KeyW'))gone+=dt
  if(Math.abs(deck.wheel.x)>.2)steered+=dt
  arc.tick(dt)
@@ -1725,7 +2544,6 @@ function drawPanel(){
   arc.air>0,arc.jet==='down',idle?'KeyW':cue,-1,live)
  // Only the link text changes as the game loads. Reuse the idle panel between changes.
  var id=[mode,linked,Math.round(M.link*100)].join()
- version360.hidden=linked
  if(id!==panelKey013){
   panelKey013=id
   deck.begin(b)
@@ -1734,7 +2552,7 @@ function drawPanel(){
    deck.word('LUNEX HS-1',b.link[0],b.foot,DIM)
   }
   linkBar(b)
-  if(mode==='ready'){
+  if(!first&&mode==='ready'){
    var end=b.upright?[b.link[0]+b.link[2],b.foot]:[b.w-b.link[0],b.link[1]]
    deck.word(tr('DRIVE NOW','立即上车','すぐ乗車'),end[0],end[1],WARM,'right')
   }
@@ -1831,16 +2649,18 @@ function drawTube(){
  else if(mode==='language')drawLanguage(ink)
  else if(mode==='ident'){ink.fillStyle=DARK;ink.fillRect(0,0,256,200);ink.save();race360.ident(ink,clock-since+.35);ink.restore()}
  else if(mode==='name')drawName(ink)
- else if(mode==='turn'&&!root.classList.contains('spin'))drawTurn(ink);else drawRace(ink)
- if(!gl){if(flat){flat.imageSmoothingEnabled=true;flat.drawImage(sheet,0,0,tube.width,tube.height)}return}
- gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,sheet)
- gl.uniform1f(glass.t,clock%64);gl.uniform1f(glass.px,box.fine);gl.drawArrays(gl.TRIANGLES,0,3)
+ else if(mode==='turn'&&!root.classList.contains('spin'))drawTurn(ink)
+ else if(first){ink.fillStyle=DARK;ink.fillRect(0,0,256,200);ink.save();race360.ident(ink,3.25);ink.restore()}
+ else drawRace(ink)
+ flat.imageSmoothingEnabled=true
+ flat.drawImage(sheet,0,0,tube.width,tube.height)
+
 }
 
 // ---- sound: the same little speaker as in the car, on the same audio context
 var speaker=null
 function sound(){
- var ctx=M.audio,noise=mode==='turn'||intro()?null:arc.noise
+ var ctx=M.audio,noise=first||mode==='turn'||intro()?null:arc.noise
  if(!ctx||ctx.state!=='running')return
  var now=ctx.currentTime
  if(!speaker){
@@ -1872,36 +2692,37 @@ function frame(now){
  requestAnimationFrame(frame)
  var dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;clock+=dt
  if(api.up&&beat++%12===0)look()
- if(!box)return
+ if(!box||M.recovering||M.failed)return
  if(api.up)race(dt)
  drawTube();drawPanel();sound()
 }
 function show(){
  if(api.up)return
+ var repeat=!!fading
  api.up=true;clearTimeout(fading);fading=0;root.classList.remove('gone');root.hidden=false;M.cover(false)
- if(!gl&&!flat)setGlass()
- layout();last=performance.now();requestAnimationFrame(frame)
+
+ layout();last=performance.now();if(!repeat)requestAnimationFrame(frame)
  turned=clock;if(linked)mode='turn'
  else if(mode==='turn')play()
 }
 function hide(){
  if(!api.up)return
  letGo();api.up=false;silence()
- if(!linked){root.hidden=true;M.cover(true);return}
- if(spun){spun=false;root.hidden=true;root.classList.remove('spin');leave();return}
- root.classList.add('gone');fading=setTimeout(function(){fading=0;root.hidden=true},420)
+ if(!linked){root.hidden=true;M.cover(true);releasePanel403();return}
+ if(spun){spun=false;root.hidden=true;root.classList.remove('spin');releasePanel403();leave();return}
+ root.classList.add('gone');fading=setTimeout(function(){fading=0;root.hidden=true;releasePanel403()},420)
  leave()
 }
 function leave(){var go=api.leave;go&&go()}
 function look(){
  if(M.failed||/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName||''))return
  if(clock<calm)return
- var want=M.size().upright||mode==='ready'||(first||touched)&&(intro()||mode==='race')
+ var want=M.size().upright||mode==='ready'||(first||touched)&&(intro()||mode==='race'||mode==='link')
  if(want){show();layout()}else hide()
 }
 var api=M.hand={up:false,leave:null,look:look,
  // The car is ready to be driven.
- link:function(){linked=true;if(!api.up){mode='turn';leave()}else if(mode==='race')ready()},
+ link:function(){linked=true;if(!api.up){mode='turn';leave()}else if(mode==='race'||mode==='link')ready()},
  get mode(){return mode},get count(){return count},arcade:arc,get box(){return box},deck:deck}
 for(var name of ['resize','orientationchange','pageshow'])window.addEventListener(name,look)
 window.visualViewport&&window.visualViewport.addEventListener('resize',look)
@@ -1914,7 +2735,7 @@ look()
 })()
 </script>
 
-  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=mp143').catch(()=>{});});}</script></body>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=mp155').catch(()=>{});});}</script></body>
 </html>
 
 <!-- The MIT License

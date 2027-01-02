@@ -1,4 +1,4 @@
-const CACHE_NAME = "moonrally-v1.4.3-mp143";
+const CACHE_NAME = "moonrally-v1.5.5-mp155";
 const CORE_SHELL = [
   "./",
   "./index.html",
@@ -27,6 +27,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/mp-signal")) return;
 
   // Cache-first with background refresh for static assets & HTML shell
   event.respondWith(
